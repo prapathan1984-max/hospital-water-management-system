@@ -92,37 +92,37 @@
 
     [data-theme="dark"] {
       color-scheme: dark;
-      --bg: #080D1A;
-      --surface: #0F172A;
-      --surface-2: #141F36;
-      --surface-hover: #1A2844;
+      --bg: #070C17;
+      --surface: #0C1424;
+      --surface-2: #0A1120;
+      --surface-hover: #132038;
       --text: #F1F5F9;
       --text-secondary: #CBD5E1;
-      --text-muted: #8BA0BC;
-      --border: #1E2E4A;
-      --border-strong: #2C4166;
-      --primary-soft: rgba(14, 165, 233, 0.20);
-      --royal-soft: rgba(59, 130, 246, 0.20);
-      --mint-soft: rgba(16, 185, 129, 0.20);
-      --purple-soft: rgba(168, 85, 247, 0.22);
-      --orange-soft: rgba(249, 115, 22, 0.22);
-      --indigo-soft: rgba(99, 102, 241, 0.22);
-      --danger-soft: rgba(244, 63, 94, 0.22);
+      --text-muted: #7F95B5;
+      --border: rgba(148, 163, 184, 0.14);
+      --border-strong: rgba(148, 163, 184, 0.24);
+      --primary-soft: rgba(34, 211, 238, 0.15);
+      --royal-soft: rgba(59, 130, 246, 0.16);
+      --mint-soft: rgba(16, 185, 129, 0.16);
+      --purple-soft: rgba(192, 132, 252, 0.16);
+      --orange-soft: rgba(245, 158, 11, 0.17);
+      --indigo-soft: rgba(99, 102, 241, 0.17);
+      --danger-soft: rgba(244, 63, 94, 0.17);
 
-      /* Signature Midnight Emerald Sidebar in Dark Mode (Image 2) */
-      --sidebar-bg: linear-gradient(180deg, #0A1020 0%, #0B1224 100%);
-      --sidebar-border: #1B2942;
-      --sidebar-text: #9FB2CC;
-      --sidebar-muted: #647A99;
-      --sidebar-hover-bg: rgba(16, 185, 129, 0.11);
-      --sidebar-active-bg: linear-gradient(135deg, #10B981 0%, #059669 100%);
-      --sidebar-active-text: #FFFFFF;
-      --sidebar-active-shadow: 0 6px 20px rgba(16, 185, 129, 0.36);
-      --sidebar-footer-bg: rgba(15, 23, 42, 0.65);
+      /* Signature GREEN & CLEAN Obsidian Emerald Sidebar */
+      --sidebar-bg: linear-gradient(180deg, #08101E 0%, #070D19 100%);
+      --sidebar-border: rgba(56, 189, 248, 0.12);
+      --sidebar-text: #94A8C4;
+      --sidebar-muted: #607592;
+      --sidebar-hover-bg: rgba(16, 185, 129, 0.09);
+      --sidebar-active-bg: linear-gradient(90deg, rgba(16, 185, 129, 0.24) 0%, rgba(16, 185, 129, 0.06) 100%);
+      --sidebar-active-text: #34D399;
+      --sidebar-active-shadow: inset 0 0 0 1px rgba(16, 185, 129, 0.42), 0 4px 18px rgba(16, 185, 129, 0.14);
+      --sidebar-footer-bg: rgba(7, 12, 23, 0.92);
 
-      --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.36);
-      --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.48);
-      --shadow-lg: 0 24px 56px rgba(0, 0, 0, 0.62);
+      --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.42);
+      --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.55);
+      --shadow-lg: 0 24px 56px rgba(0, 0, 0, 0.7);
     }
 
     /* Reset & Base */
@@ -1731,6 +1731,607 @@
     }
     [data-theme="dark"] .cl-section-divider { color: #7DD3FC; }
 
+    /* Drinking Water Quality (DOH 2563 — 21+1 Parameters) */
+    .dw-cat-header {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 13px;
+      margin-top: 8px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.11) 0%, rgba(14, 165, 233, 0.09) 100%);
+      border: 1px solid rgba(37, 99, 235, 0.24);
+      font-family: var(--font-display);
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--royal);
+    }
+    [data-theme="dark"] .dw-cat-header { color: #93C5FD; border-color: rgba(59, 130, 246, 0.35); }
+    .dw-cat-header.toxic {
+      background: linear-gradient(135deg, rgba(244, 63, 94, 0.11) 0%, rgba(245, 158, 11, 0.09) 100%);
+      border-color: rgba(244, 63, 94, 0.28);
+      color: #BE123C;
+    }
+    [data-theme="dark"] .dw-cat-header.toxic { color: #FDA4AF; }
+    .dw-cat-header.bio {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.13) 0%, rgba(6, 182, 212, 0.10) 100%);
+      border-color: rgba(16, 185, 129, 0.28);
+      color: #047857;
+    }
+    [data-theme="dark"] .dw-cat-header.bio { color: #6EE7B7; }
+    .dw-std-pill {
+      display: inline-block;
+      margin-left: 6px;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--primary-dark);
+    }
+    [data-theme="dark"] .dw-std-pill { color: #7DD3FC; }
+    .dw-input-fail { border-color: var(--danger) !important; box-shadow: 0 0 0 3px var(--danger-soft) !important; }
+    .dw-input-warn { border-color: var(--orange) !important; box-shadow: 0 0 0 3px var(--orange-soft) !important; }
+    .dw-input-pass { border-color: var(--mint) !important; }
+    .dw-subtabs {
+      display: inline-flex;
+      gap: 6px;
+      padding: 4px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+    .dw-subtab {
+      padding: 8px 14px;
+      border-radius: 9px;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all var(--transition);
+    }
+    .dw-subtab.active {
+      background: var(--grad-blue);
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);
+    }
+
+    /* ========================================================================
+       GREEN & CLEAN HOSPITAL — DARK EMERALD COMMAND CENTER COMPONENTS
+       ======================================================================== */
+    .sidebar-brand-stack {
+      padding: 16px 14px 14px;
+      border-bottom: 1px solid var(--sidebar-border);
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      flex-shrink: 0;
+    }
+    .sidebar-brand-stack .sidebar-logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #34D399 0%, #059669 65%, #064E3B 100%);
+      border: 2px solid rgba(52, 211, 153, 0.55);
+      box-shadow: 0 0 22px rgba(16, 185, 129, 0.45);
+    }
+    .sidebar-meta-pills {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-top: 5px;
+      align-items: flex-start;
+    }
+    .sb-pill-green {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-family: var(--font-display);
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.38);
+      color: #34D399;
+    }
+    .sb-pill-online {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-family: var(--font-display);
+      font-size: 10px;
+      font-weight: 600;
+      background: rgba(6, 78, 59, 0.55);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      color: #6EE7B7;
+      cursor: pointer;
+    }
+    .sidebar-user-card {
+      margin: 12px 12px 4px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: rgba(15, 25, 45, 0.72);
+      border: 1px solid rgba(16, 185, 129, 0.24);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+    .sidebar-user-card:hover {
+      border-color: rgba(16, 185, 129, 0.55);
+      background: rgba(16, 185, 129, 0.10);
+    }
+    .sidebar-user-card .avatar {
+      width: 36px;
+      height: 36px;
+      background: rgba(16, 185, 129, 0.16);
+      border: 1.5px solid rgba(52, 211, 153, 0.55);
+      color: #34D399;
+      box-shadow: 0 0 12px rgba(16, 185, 129, 0.22);
+    }
+    .sidebar-role-dot {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      color: #34D399 !important;
+      font-weight: 600;
+    }
+    .sidebar-role-dot::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #10B981;
+      box-shadow: 0 0 8px #10B981;
+    }
+    [data-theme="dark"] .nav-icon-box {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      background: transparent !important;
+      box-shadow: none !important;
+      color: #7D94B4;
+    }
+    [data-theme="dark"] .nav-item:hover .nav-icon-box {
+      color: #E2E8F0;
+    }
+    [data-theme="dark"] .nav-item.active .nav-icon-box {
+      color: #34D399;
+      background: rgba(16, 185, 129, 0.18) !important;
+    }
+    [data-theme="dark"] .nav-item.active::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 20%;
+      bottom: 20%;
+      width: 3px;
+      border-radius: 0 4px 4px 0;
+      background: #10B981;
+      box-shadow: 0 0 10px #10B981;
+    }
+    .sidebar-logout-btn {
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 9px 12px;
+      border-radius: 11px;
+      border: 1px solid rgba(244, 63, 94, 0.38);
+      background: rgba(244, 63, 94, 0.08);
+      color: #FB7185;
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+    .sidebar-logout-btn:hover {
+      background: rgba(244, 63, 94, 0.22);
+      border-color: #F43F5E;
+      color: #FFF1F2;
+    }
+    .sidebar-logout-btn svg { width: 16px; height: 16px; }
+    .sidebar-credit {
+      text-align: center;
+      font-size: 11px;
+      color: var(--sidebar-muted);
+      margin-bottom: 9px;
+      line-height: 1.35;
+    }
+    .sidebar-credit strong {
+      display: block;
+      color: #38BDF8;
+      font-weight: 600;
+    }
+
+    /* Topbar Command Buttons matching Reference Screenshot */
+    .topbar-cmd-amber {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 10px;
+      border: none;
+      background: linear-gradient(135deg, #FBBF24 0%, #F59E0B 55%, #EA580C 100%);
+      color: #0B1120;
+      font-family: var(--font-display);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 16px rgba(245, 158, 11, 0.34);
+      white-space: nowrap;
+      transition: all var(--transition);
+    }
+    .topbar-cmd-amber:hover { transform: translateY(-1px); filter: brightness(1.06); }
+    .topbar-cmd-amber svg { width: 14px; height: 14px; }
+    .topbar-cmd-green {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+      color: #FFFFFF;
+      font-family: var(--font-display);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all var(--transition);
+    }
+    .topbar-cmd-green:hover { filter: brightness(1.08); transform: translateY(-1px); }
+    .topbar-cmd-green svg { width: 14px; height: 14px; }
+    .topbar-cmd-slate {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-2);
+      color: var(--text);
+      font-family: var(--font-display);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all var(--transition);
+    }
+    .topbar-cmd-slate:hover { border-color: var(--mint); color: var(--mint); }
+    .topbar-cmd-slate svg { width: 14px; height: 14px; }
+
+    /* Command Center Filter Deck Card */
+    .cmd-deck {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+    .cmd-deck-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-bottom: 12px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .cmd-deck-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .cmd-deck-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      color: #10B981;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .cmd-deck-icon svg { width: 15px; height: 15px; }
+    .cmd-pill-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 13px;
+      border-radius: 999px;
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      background: rgba(16, 185, 129, 0.12);
+      color: #34D399;
+      font-family: var(--font-display);
+      font-size: 12px;
+      font-weight: 600;
+    }
+    [data-theme="light"] .cmd-pill-status { color: #047857; }
+    .cmd-pill-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .cmd-action-pills {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+    .cpill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: none;
+      color: #FFFFFF;
+      font-family: var(--font-display);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--transition);
+      white-space: nowrap;
+    }
+    .cpill svg { width: 14px; height: 14px; }
+    .cpill:hover { transform: translateY(-1px); filter: brightness(1.08); }
+    .cpill.emerald { background: linear-gradient(135deg, #10B981, #059669); }
+    .cpill.purple  { background: linear-gradient(135deg, #8B5CF6, #7C3AED); }
+    .cpill.green   { background: linear-gradient(135deg, #22C55E, #16A34A); }
+    .cpill.rose    { background: linear-gradient(135deg, #F43F5E, #E11D48); }
+    .cpill.orange  { background: linear-gradient(135deg, #F97316, #EA580C); }
+    .cpill.sky     { background: linear-gradient(135deg, #0EA5E9, #0284C7); }
+    .cpill.indigo  { background: linear-gradient(135deg, #6366F1, #4F46E5); }
+    .cpill.amber   { background: linear-gradient(135deg, #FBBF24, #F59E0B); color: #0B1120; font-weight: 700; box-shadow: 0 4px 14px rgba(245, 158, 11, 0.32); }
+
+    /* GREEN & CLEAN Hospital Standard Strip */
+    .gc-banner {
+      background: var(--surface);
+      border: 1px solid rgba(16, 185, 129, 0.25);
+      border-radius: 14px;
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .gc-banner-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+    .gc-emblem {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1.5px solid rgba(16, 185, 129, 0.45);
+      color: #10B981;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .gc-emblem svg { width: 18px; height: 18px; }
+    .gc-period-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+    .gc-period-btn {
+      padding: 5px 11px;
+      border-radius: 7px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: var(--font-display);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+    .gc-period-btn:hover { color: var(--text); }
+    .gc-period-btn.active {
+      background: linear-gradient(135deg, #10B981, #059669);
+      color: #FFFFFF;
+      box-shadow: 0 2px 10px rgba(16, 185, 129, 0.35);
+    }
+
+    /* Numbered Executive Section Headers & Neon KPI Metric Cards */
+    .exec-sec-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 18px 0 10px;
+    }
+    .exec-sec-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-display);
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .exec-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+    .exec-dot.cyan   { background: #22D3EE; box-shadow: 0 0 10px #22D3EE; }
+    .exec-dot.amber  { background: #FBBF24; box-shadow: 0 0 10px #FBBF24; }
+    .exec-dot.mint   { background: #10B981; box-shadow: 0 0 10px #10B981; }
+    .exec-sec-note { font-size: 12px; color: var(--text-muted); }
+
+    .neon-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+    .neon-card {
+      background: var(--surface);
+      border-radius: 14px;
+      padding: 15px 16px;
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+    }
+    .neon-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+    .neon-card.nc-cyan   { border-color: rgba(34, 211, 238, 0.28); }
+    .neon-card.nc-blue   { border-color: rgba(59, 130, 246, 0.28); }
+    .neon-card.nc-mint   { border-color: rgba(16, 185, 129, 0.30); }
+    .neon-card.nc-purple { border-color: rgba(192, 132, 252, 0.28); }
+    .neon-card.nc-amber  { border-color: rgba(251, 191, 36, 0.30); }
+    .neon-card.nc-rose   { border-color: rgba(251, 113, 133, 0.30); }
+    .neon-card.nc-sky    { border-color: rgba(56, 189, 248, 0.28); }
+    .neon-card.nc-teal   { border-color: rgba(52, 211, 153, 0.30); }
+
+    .neon-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .neon-card-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-display);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+    .neon-card-label svg { width: 15px; height: 15px; opacity: 0.85; }
+    .neon-tag {
+      font-family: var(--font-display);
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+    .nc-cyan   .neon-tag { background: rgba(34, 211, 238, 0.14); color: #22D3EE; border: 1px solid rgba(34, 211, 238, 0.3); }
+    .nc-blue   .neon-tag { background: rgba(59, 130, 246, 0.14); color: #60A5FA; border: 1px solid rgba(59, 130, 246, 0.3); }
+    .nc-mint   .neon-tag { background: rgba(16, 185, 129, 0.14); color: #34D399; border: 1px solid rgba(16, 185, 129, 0.3); }
+    .nc-purple .neon-tag { background: rgba(192, 132, 252, 0.14); color: #C084FC; border: 1px solid rgba(192, 132, 252, 0.3); }
+    .nc-amber  .neon-tag { background: rgba(251, 191, 36, 0.14); color: #FBBF24; border: 1px solid rgba(251, 191, 36, 0.3); }
+    .nc-rose   .neon-tag { background: rgba(251, 113, 133, 0.14); color: #FB7185; border: 1px solid rgba(251, 113, 133, 0.3); }
+    .nc-sky    .neon-tag { background: rgba(56, 189, 248, 0.14); color: #38BDF8; border: 1px solid rgba(56, 189, 248, 0.3); }
+    .nc-teal   .neon-tag { background: rgba(52, 211, 153, 0.14); color: #34D399; border: 1px solid rgba(52, 211, 153, 0.3); }
+    [data-theme="light"] .nc-cyan   .neon-tag { color: #0E7490; }
+    [data-theme="light"] .nc-blue   .neon-tag { color: #1D4ED8; }
+    [data-theme="light"] .nc-mint   .neon-tag { color: #047857; }
+    [data-theme="light"] .nc-purple .neon-tag { color: #6D28D9; }
+    [data-theme="light"] .nc-amber  .neon-tag { color: #B45309; }
+    [data-theme="light"] .nc-rose   .neon-tag { color: #BE123C; }
+    [data-theme="light"] .nc-sky    .neon-tag { color: #0369A1; }
+    [data-theme="light"] .nc-teal   .neon-tag { color: #047857; }
+
+    .neon-val {
+      font-family: var(--font-display);
+      font-size: 27px;
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+    .neon-val .unit { font-size: 13px; font-weight: 500; opacity: 0.78; margin-left: 3px; }
+    .nc-cyan   .neon-val { color: #22D3EE; }
+    .nc-blue   .neon-val { color: #60A5FA; }
+    .nc-mint   .neon-val { color: #34D399; }
+    .nc-purple .neon-val { color: #C084FC; }
+    .nc-amber  .neon-val { color: #FBBF24; }
+    .nc-rose   .neon-val { color: #FB7185; }
+    .nc-sky    .neon-val { color: #38BDF8; }
+    .nc-teal   .neon-val { color: #2DD4BF; }
+    [data-theme="light"] .nc-cyan   .neon-val { color: #0891B2; }
+    [data-theme="light"] .nc-blue   .neon-val { color: #2563EB; }
+    [data-theme="light"] .nc-mint   .neon-val { color: #059669; }
+    [data-theme="light"] .nc-purple .neon-val { color: #7C3AED; }
+    [data-theme="light"] .nc-amber  .neon-val { color: #D97706; }
+    [data-theme="light"] .nc-rose   .neon-val { color: #E11D48; }
+    [data-theme="light"] .nc-sky    .neon-val { color: #0284C7; }
+    [data-theme="light"] .nc-teal   .neon-val { color: #0D9488; }
+
+    .neon-sub-line {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+    .neon-card-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 9px;
+      border-top: 1px solid var(--border);
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+    .neon-card-foot strong { color: var(--text-secondary); font-weight: 600; }
+
+    /* Section 3 Eco/Standards Highlight Card (Bottom of Screenshot) */
+    .exec-eco-strip {
+      background: linear-gradient(90deg, rgba(16, 185, 129, 0.10) 0%, var(--surface) 45%, rgba(14, 165, 233, 0.08) 100%);
+      border: 1px solid rgba(16, 185, 129, 0.28);
+      border-radius: 14px;
+      padding: 13px 16px;
+      margin: 16px 0 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    @media (max-width: 1220px) {
+      .neon-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .topbar-cmd-hide-md { display: none; }
+    }
+    @media (max-width: 640px) {
+      .neon-kpi-grid { grid-template-columns: 1fr; }
+    }
+
     @keyframes spin { to { transform: rotate(360deg); } }
     @keyframes fadeSlideUp {
       from { opacity: 0; transform: translateY(10px); }
@@ -1860,7 +2461,7 @@
     <div id="sidebarBackdrop" class="sidebar-backdrop" data-action="close-sidebar"></div>
 
     <aside id="sidebar" class="sidebar" aria-label="เมนูหลัก">
-      <div class="sidebar-brand">
+      <div class="sidebar-brand-stack">
         <div class="sidebar-logo" id="sidebarLogoBox">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
             <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
@@ -1869,28 +2470,50 @@
           </svg>
         </div>
         <div class="sidebar-title">
-          <strong>HWMS HOSPITAL</strong>
+          <strong>ระบบน้ำประปา รพ.</strong>
           <span id="sidebarHospitalName">ระบบบริหารจัดการน้ำประปา</span>
+          <div class="sidebar-meta-pills">
+            <span class="sb-pill-green">GREEN HOSPITAL</span>
+            <button type="button" class="sb-pill-online" data-action="recheck-db" title="คลิกเพื่อตรวจสอบการเชื่อมต่อ Supabase">
+              <span class="status-dot online" id="appConnDot" style="width:6px;height:6px;"></span>
+              <span id="appConnLabel">Supabase Online</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- User Profile Card right under brand header (Reference UI) -->
+      <div class="sidebar-user-card" data-action="open-profile-modal" title="ข้อมูลบัญชีผู้ใช้และการตั้งค่าส่วนตัว">
+        <div id="sidebarAvatar" class="avatar">SA</div>
+        <div class="sidebar-user-info">
+          <strong id="sidebarUserName">ผู้ใช้งาน</strong>
+          <span id="sidebarUserMeta" class="sidebar-role-dot">Super Admin</span>
+        </div>
+      </div>
+
+      <!-- Compact Menu Search (Ctrl+K) -->
+      <div style="padding:8px 12px 2px;">
+        <div class="topbar-search" style="width:100%;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input id="topbarMenuSearch" type="search" placeholder="ค้นหาเมนู... (Ctrl+K)" autocomplete="off" />
         </div>
       </div>
 
       <nav id="sidebarNav" class="sidebar-nav"></nav>
 
       <div class="sidebar-footer">
-        <div class="sidebar-user">
-          <div id="sidebarAvatar" class="avatar">U</div>
-          <div class="sidebar-user-info">
-            <strong id="sidebarUserName">ผู้ใช้งาน</strong>
-            <span id="sidebarUserMeta">@username</span>
-          </div>
-          <button type="button" class="btn btn-ghost btn-icon" data-action="logout" title="ออกจากระบบ" aria-label="ออกจากระบบ">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
-              <polyline points="16 17 21 12 16 7"/>
-              <line x1="21" y1="12" x2="9" y2="12"/>
-            </svg>
-          </button>
+        <div class="sidebar-credit">
+          <span id="topbarClockDate">กำลังโหลดวันที่...</span>
+          <strong id="topbarClockTime" class="num">--:--:-- น.</strong>
         </div>
+        <button type="button" class="sidebar-logout-btn" data-action="logout" title="ออกจากระบบ" aria-label="ออกจากระบบ">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+            <polyline points="16 17 21 12 16 7"/>
+            <line x1="21" y1="12" x2="9" y2="12"/>
+          </svg>
+          <span>ออกจากระบบ</span>
+        </button>
       </div>
     </aside>
 
@@ -1903,28 +2526,25 @@
             </svg>
           </button>
           <div class="page-heading">
-            <h1 id="topbarTitle">แดชบอร์ดภาพรวมระบบ</h1>
-            <p id="topbarSubtitle">HOSPITAL WATER MANAGEMENT SYSTEM</p>
+            <h1 id="topbarTitle">ภาพรวมระบบบริหารจัดการน้ำประปา</h1>
+            <p id="topbarSubtitle">แดชบอร์ดสรุปผลการเดินระบบและดัชนีคุณภาพน้ำ</p>
           </div>
         </div>
 
         <div class="topbar-right">
-          <div class="topbar-search">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-            <input id="topbarMenuSearch" type="search" placeholder="ค้นหาเมนู... (Ctrl+K)" autocomplete="off" />
-          </div>
+          <button type="button" class="topbar-cmd-amber" data-action="open-autogen-hub" title="เลือกบันทึกข้อมูลอัตโนมัติประจำวันทุกโมดูล">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            <span>บันทึกข้อมูลอัตโนมัติ (ทุกมิติ)</span>
+          </button>
 
-          <div class="topbar-clock" title="วันที่และเวลาปัจจุบัน (พ.ศ.)">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--mint)" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-            <div>
-              <span id="topbarClockDate" class="topbar-clock-date">กำลังโหลดวันที่...</span>
-              <span id="topbarClockTime" class="topbar-clock-time num">--:--:-- น.</span>
-            </div>
-          </div>
+          <button type="button" class="topbar-cmd-green topbar-cmd-hide-md" data-action="topbar-export-excel" title="ส่งออกข้อมูลเป็นไฟล์ Excel / CSV">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span>Export Excel</span>
+          </button>
 
-          <button type="button" class="conn-pill" data-action="recheck-db" title="คลิกเพื่อทดสอบการเชื่อมต่อ Supabase อีกครั้ง">
-            <span class="status-dot online" id="appConnDot"></span>
-            <span class="conn-text" id="appConnLabel">เชื่อมต่อแล้ว</span>
+          <button type="button" class="topbar-cmd-slate topbar-cmd-hide-md" data-action="print-report" title="พิมพ์รายงาน / บันทึกเป็น PDF">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+            <span>Export PDF</span>
           </button>
 
           <div class="notif-wrap">
@@ -1944,22 +2564,21 @@
             </div>
           </div>
 
-          <button type="button" class="theme-switch-pill" data-action="toggle-theme" title="สลับระหว่างธีมสว่าง (Emerald Portal) และธีมมืด (Midnight Emerald)" aria-label="สลับโหมดธีม">
+          <button type="button" class="btn btn-outline btn-icon topbar-cmd-hide-md" data-action="open-db-config" title="ตั้งค่าการเชื่อมต่อฐานข้อมูล Supabase" aria-label="ตั้งค่าการเชื่อมต่อ">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          </button>
+
+          <button type="button" class="theme-switch-pill" data-action="toggle-theme" title="สลับระหว่างธีมมืด (GREEN & CLEAN) และธีมสว่าง" aria-label="สลับโหมดธีม">
             <span class="theme-icon-slot"></span>
-            <span class="theme-label-text">ธีมมืด</span>
+            <span class="theme-label-text">ธีมสว่าง</span>
           </button>
 
           <button type="button" class="topbar-user-chip" data-action="open-profile-modal" title="ข้อมูลบัญชีผู้ใช้">
             <span id="topbarAvatar" class="mini-avatar">SA</span>
             <span class="topbar-user-text">
               <strong id="topbarUserName">Sangtawan</strong>
-              <span id="topbarRoleBadge" class="badge badge-danger" style="padding:1px 7px;font-size:10.5px;">Super Admin</span>
+              <span id="topbarRoleBadge" class="badge badge-mint" style="padding:1px 7px;font-size:10px;">Super Admin</span>
             </span>
-          </button>
-
-          <button type="button" class="btn-logout-pill" data-action="logout" title="ออกจากระบบ" aria-label="ออกจากระบบ">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
-            <span class="logout-text">ออกจากระบบ</span>
           </button>
         </div>
       </header>
@@ -2014,7 +2633,7 @@
       };
 
       const CONFIG_STORAGE_KEY = 'hwms_supabase_config_v1';
-      const THEME_STORAGE_KEY = 'hwms_theme_v1';
+      const THEME_STORAGE_KEY = 'hwms_theme_v2';
 
       /* ----------------------------------------------------------------------
          2. GLOBAL APPLICATION STATE
@@ -2046,6 +2665,9 @@
         customFields: [],
         customTables: [],
         customMenus: [],
+        drinkingStandards: [],
+        dwTableMissing: false,
+        dwViewTab: 'records', // 'records' | 'standards'
         notifications: [],
         pendingUsersCount: 0,
 
@@ -2062,7 +2684,7 @@
         },
         modulePage: 1,
         modulePageSize: 25,
-        dashboardPeriod: '30d',
+        dashboardPeriod: 'all',
         reportPreset: 'this_month',
         reportFrom: '',
         reportTo: '',
@@ -2081,6 +2703,7 @@
         flask: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v7.31L4.89 18.2A2 2 0 0 0 6.62 21h10.76a2 2 0 0 0 1.73-2.8L14 9.31V2"/><path d="M8.5 2h7"/><path d="M7 16h10"/></svg>',
         syringe: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v6"/><path d="M5 10h14"/><path d="M6 10v8a4 4 0 0 0 4 4h4a4 4 0 0 0 4-4v-8"/><path d="M9 14h6"/></svg>',
         checkShield: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>',
+        glassWater: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14l-1.7 16.2A2 2 0 0 1 15.3 21H8.7a2 2 0 0 1-2-1.8L5 3z"/><path d="M6.2 10.5c1.8 1 3.8 1 5.8 0s4-1 5.8 0"/></svg>',
         report: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>',
         users: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
         history: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v5h5"/><path d="M3.05 13A9 9 0 1 0 6 5.3L3 8"/><path d="M12 7v5l4 2"/></svg>',
@@ -2274,7 +2897,7 @@
 
       function initTheme() {
         const saved = localStorage.getItem(THEME_STORAGE_KEY);
-        const preferred = saved === 'dark' || saved === 'light' ? saved : 'light';
+        const preferred = saved === 'dark' || saved === 'light' ? saved : 'dark';
         applyTheme(preferred);
       }
 
@@ -2581,11 +3204,12 @@
       }
 
       async function loadBootstrapMetadata() {
-        const [settingsRes, fieldsRes, tablesRes, menusRes] = await Promise.all([
+        const [settingsRes, fieldsRes, tablesRes, menusRes, dwStdRes] = await Promise.all([
           state.supabase.from('system_settings').select('*').eq('id', 1).maybeSingle(),
           state.supabase.from('custom_fields').select('*').eq('is_active', true).order('sort_order', { ascending: true }),
           state.supabase.from('custom_tables').select('*').eq('is_active', true).order('created_at', { ascending: true }),
           state.supabase.from('custom_menus').select('*').eq('is_active', true).order('sort_order', { ascending: true }),
+          state.supabase.from('drinking_water_standards').select('*').eq('is_active', true).order('sort_order', { ascending: true }),
         ]);
 
         if (settingsRes.data) {
@@ -2595,6 +3219,13 @@
         state.customFields = fieldsRes.data || [];
         state.customTables = tablesRes.data || [];
         state.customMenus = menusRes.data || [];
+        if (dwStdRes && !dwStdRes.error && Array.isArray(dwStdRes.data) && dwStdRes.data.length > 0) {
+          state.drinkingStandards = dwStdRes.data;
+          state.dwTableMissing = false;
+        } else {
+          state.drinkingStandards = [];
+          if (dwStdRes?.error) state.dwTableMissing = true;
+        }
 
         await loadLiveNotifications();
       }
@@ -2604,7 +3235,7 @@
         const sinceIso = new Date(Date.now() - 7 * 86400000).toISOString();
         const notifs = [];
 
-        const [wqRes, wmRes, cmRes, cdRes, miRes, pendingRes] = await Promise.all([
+        const [wqRes, dwRes, wmRes, cmRes, cdRes, miRes, pendingRes] = await Promise.all([
           state.supabase.from('water_quality')
             .select('id, sampling_point, residual_chlorine_mgl, ph_value, overall_status, recorded_at')
             .is('deleted_at', null)
@@ -2612,6 +3243,13 @@
             .gte('recorded_at', sinceIso)
             .order('recorded_at', { ascending: false })
             .limit(8),
+          state.supabase.from('drinking_water_quality')
+            .select('id, sampling_point, overall_status, failed_params, recorded_at')
+            .is('deleted_at', null)
+            .in('overall_status', ['fail', 'warning'])
+            .gte('recorded_at', new Date(Date.now() - 30 * 86400000).toISOString())
+            .order('recorded_at', { ascending: false })
+            .limit(6),
           state.supabase.from('water_meters')
             .select('id, meter_code, meter_location, meter_condition, recorded_at')
             .is('deleted_at', null)
@@ -2661,6 +3299,16 @@
             route: 'water_quality',
             title: `คุณภาพน้ำ${r.overall_status === 'fail' ? 'ไม่ผ่านเกณฑ์' : 'เฝ้าระวัง'}: ${r.sampling_point}`,
             desc: `Cl ${formatNumber(r.residual_chlorine_mgl, 2)} mg/L | pH ${formatNumber(r.ph_value, 2)}`,
+            time: formatDateTime(r.recorded_at),
+          });
+        });
+
+        (dwRes?.data || []).forEach((r) => {
+          notifs.push({
+            level: r.overall_status === 'fail' ? 'danger' : 'orange',
+            route: 'drinking_water_quality',
+            title: `น้ำประปาดื่มได้${r.overall_status === 'fail' ? 'ไม่ผ่านเกณฑ์ 2563' : 'เฝ้าระวัง'}: ${r.sampling_point}`,
+            desc: r.failed_params || 'พบพารามิเตอร์นอกเกณฑ์กรมอนามัย',
             time: formatDateTime(r.recorded_at),
           });
         });
@@ -3214,7 +3862,7 @@
         const initials = (p.username || p.full_name || 'U').trim().slice(0, 2).toUpperCase();
         document.getElementById('sidebarAvatar').textContent = initials;
         document.getElementById('sidebarUserName').textContent = p.full_name;
-        document.getElementById('sidebarUserMeta').textContent = `@${p.username} • ${roleMeta.label}`;
+        document.getElementById('sidebarUserMeta').textContent = roleMeta.label;
         const topAvatar = document.getElementById('topbarAvatar');
         const topUserName = document.getElementById('topbarUserName');
         if (topAvatar) topAvatar.textContent = initials;
@@ -3233,16 +3881,18 @@
       function renderSidebar(filterText = '') {
         const nav = document.getElementById('sidebarNav');
         const coreItems = [
-          { section: 'ภาพรวม' },
-          { id: 'dashboard', label: 'Dashboard ภาพรวม', icon: ICONS.dashboard, color: '' },
-          { section: 'ระบบงานน้ำประปา' },
+          { section: 'ภาพรวม & ข้อมูลรายงาน' },
+          { id: 'dashboard', label: 'แดชบอร์ดภาพรวม รพ.', icon: ICONS.dashboard, color: '' },
+          { section: 'ลงบันทึกข้อมูลประจำวัน' },
           { id: 'water_meters', label: 'มิเตอร์น้ำ / น้ำเข้า-แยกอาคาร', icon: ICONS.droplet, color: 'c-cyan' },
-          { id: 'electric_meters', label: 'ระบบมิเตอร์ไฟฟ้า', icon: ICONS.bolt, color: 'c-orange' },
+          { id: 'electric_meters', label: 'การใช้พลังงานไฟฟ้า รพ.', icon: ICONS.bolt, color: 'c-orange' },
           { id: 'chlorine_mixing', label: 'ระบบผสม & เติมคลอรีน', icon: ICONS.flask, color: 'c-purple' },
-          { id: 'water_quality', label: 'ตรวจสอบคุณภาพน้ำ & คลอรีน', icon: ICONS.checkShield, color: 'c-mint' },
-          { id: 'machine_inspections', label: 'ระบบตรวจเช็คเครื่องจักร', icon: ICONS.wrench, color: 'c-indigo' },
-          { section: 'รายงาน' },
-          { id: 'reports', label: 'รายงานภาพรวม', icon: ICONS.report, color: '' },
+          { section: 'คุณภาพน้ำ & น้ำดื่ม 2563' },
+          { id: 'water_quality', label: 'ตรวจคุณภาพน้ำ & คลอรีน', icon: ICONS.checkShield, color: 'c-mint' },
+          { id: 'drinking_water_quality', label: 'ตรวจคุณภาพน้ำประปาดื่มได้', icon: ICONS.glassWater, color: 'c-blue' },
+          { section: 'เครื่องจักร & รายงาน' },
+          { id: 'machine_inspections', label: 'ตรวจเช็คระบบเครื่องจักร', icon: ICONS.wrench, color: 'c-indigo' },
+          { id: 'reports', label: 'รายงานสรุปประจำเดือน', icon: ICONS.report, color: '' },
         ];
 
         // Dynamic Custom Menus created by Super Admin
@@ -3299,12 +3949,13 @@
       }
 
       const ROUTE_TITLES = {
-        dashboard: ['แดชบอร์ดภาพรวมระบบ', 'สรุปข้อมูลการใช้น้ำ พลังงานไฟฟ้า การจัดการคลอรีน และคุณภาพน้ำประปา'],
+        dashboard: ['ภาพรวมระบบบริหารจัดการน้ำประปา', 'แดชบอร์ดสรุปผลการเดินระบบ พลังงาน และดัชนีคุณภาพน้ำมาตรฐาน GREEN & CLEAN Hospital'],
         water_meters: ['ระบบมิเตอร์น้ำ', 'บันทึกเลขมิเตอร์ ปริมาณการใช้น้ำ แรงดัน และสถานะมิเตอร์แต่ละจุด'],
         electric_meters: ['ระบบมิเตอร์ไฟฟ้า', 'บันทึกหน่วยไฟฟ้าโรงสูบน้ำ คำนวณค่าไฟฟ้าประมาณการ และตรวจสอบอุปกรณ์'],
         chlorine_mixing: ['ระบบผสม & เติมคลอรีน', 'จัดการจุดผสม-เติมคลอรีน บันทึกสูตรสารละลาย ปริมาณการเติม อัตราปั๊มโดสซิ่ง และค่า Cl ต้นทางในหน้าเดียว'],
         chlorine_dosing: ['ระบบผสม & เติมคลอรีน', 'จัดการจุดผสม-เติมคลอรีน บันทึกสูตรสารละลาย ปริมาณการเติม อัตราปั๊มโดสซิ่ง และค่า Cl ต้นทางในหน้าเดียว'],
         water_quality: ['ระบบตรวจสอบคุณภาพน้ำ & คลอรีน', 'ตรวจคลอรีนอิสระคงเหลือ ค่า pH ความขุ่น และประเมินผลตามเกณฑ์โรงพยาบาล'],
+        drinking_water_quality: ['ระบบตรวจคุณภาพน้ำประปาดื่มได้ (กรมอนามัย พ.ศ. 2563)', 'บันทึกและประเมินผลคุณภาพน้ำประปาดื่มได้ครบทั้ง 21 พารามิเตอร์มาตรฐาน (กายภาพ เคมี โลหะหนัก สารพิษ แบคทีเรีย) + คลอรีนเฝ้าระวัง'],
         machine_inspections: ['ระบบตรวจเช็คเครื่องจักรประจำวัน', 'ตรวจเช็คปั๊มน้ำ ปั๊มโดสซิ่ง ระบบกรอง RO และตู้ไฟฟ้า รอบเช้า บ่าย ดึก'],
         reports: ['ระบบรายงานผลการดำเนินงาน', 'สรุปผลการดำเนินงานรายวัน/รายเดือน/กำหนดช่วงเวลา พิมพ์รายงาน และส่งออก CSV'],
         users: ['ระบบจัดการสมาชิกและกำหนดสิทธิ์', 'อนุมัติสมาชิกใหม่และจัดการสิทธิ์ผู้ใช้ 4 ระดับ (Super Admin / Admin / Staff / Viewer)'],
@@ -3678,6 +4329,262 @@
       }
 
       /* ----------------------------------------------------------------------
+         9C. OFFICIAL THAI DRINKING TAP WATER STANDARDS (DOH 2563 — 21+1 PARAMS)
+         ---------------------------------------------------------------------- */
+      const DRINKING_WATER_STANDARDS_DEFAULT = [
+        // 1. กายภาพ (3 พารามิเตอร์)
+        { param_key: 'apparent_color_ptco', category_key: 'physical', category_label: '1. ด้านกายภาพ (Physical)', name_th: 'สีปรากฏ', name_en: 'Apparent Color', unit: 'Pt-Co', min_value: 0, max_value: 15, rule_text: 'ไม่เกิน 15 Pt-Co', is_mandatory: true, typical: 2.0, step: '0.1', health_note: 'สีที่สูงอาจเกิดจากสารอินทรีย์ เหล็ก หรือสนิมในท่อส่งน้ำ' },
+        { param_key: 'turbidity_ntu', category_key: 'physical', category_label: '1. ด้านกายภาพ (Physical)', name_th: 'ความขุ่น', name_en: 'Turbidity', unit: 'NTU', min_value: 0, max_value: 5, rule_text: 'ไม่เกิน 5 NTU', is_mandatory: true, typical: 0.45, step: '0.01', health_note: 'ความขุ่นสูงลดประสิทธิภาพการฆ่าเชื้อของคลอรีนและอาจมีจุลินทรีย์เกาะติด' },
+        { param_key: 'ph_value', category_key: 'physical', category_label: '1. ด้านกายภาพ (Physical)', name_th: 'ความเป็นกรด-ด่าง', name_en: 'pH', unit: 'pH', min_value: 6.5, max_value: 8.5, rule_text: '6.5 – 8.5', is_mandatory: true, typical: 7.20, step: '0.01', health_note: 'ค่า pH เหมาะสมช่วยให้คลอรีนฆ่าเชื้อได้ดีและไม่กัดกร่อนท่อประปา' },
+        // 2. เคมีทั่วไป (7 พารามิเตอร์)
+        { param_key: 'tds_mgl', category_key: 'chemical_general', category_label: '2. ด้านเคมีทั่วไป (General Chemical)', name_th: 'ของแข็งละลายน้ำทั้งหมด', name_en: 'Total Dissolved Solids (TDS)', unit: 'mg/L', min_value: 0, max_value: 500, rule_text: 'ไม่เกิน 500 mg/L', is_mandatory: true, typical: 120, step: '1', health_note: 'ปริมาณเกลือแร่และสารละลายทั้งหมด มีผลต่อรสชาติและการเกิดตะกรัน' },
+        { param_key: 'hardness_mgl', category_key: 'chemical_general', category_label: '2. ด้านเคมีทั่วไป (General Chemical)', name_th: 'ความกระด้างทั้งหมด (CaCO3)', name_en: 'Total Hardness (as CaCO3)', unit: 'mg/L', min_value: 0, max_value: 300, rule_text: 'ไม่เกิน 300 mg/L', is_mandatory: true, typical: 68, step: '0.1', health_note: 'ความกระด้างสูงทำให้เกิดตะกรันในหม้อต้ม เครื่องนึ่งฆ่าเชื้อ และท่อน้ำ' },
+        { param_key: 'sulfate_mgl', category_key: 'chemical_general', category_label: '2. ด้านเคมีทั่วไป (General Chemical)', name_th: 'ซัลเฟต', name_en: 'Sulfate (SO4²⁻)', unit: 'mg/L', min_value: 0, max_value: 250, rule_text: 'ไม่เกิน 250 mg/L', is_mandatory: true, typical: 18, step: '0.1', health_note: 'ปริมาณสูงทำให้น้ำมีรสขมและอาจมีฤทธิ์ระบายท้องในผู้บริโภค' },
+        { param_key: 'chloride_mgl', category_key: 'chemical_general', category_label: '2. ด้านเคมีทั่วไป (General Chemical)', name_th: 'คลอไรด์', name_en: 'Chloride (Cl⁻)', unit: 'mg/L', min_value: 0, max_value: 250, rule_text: 'ไม่เกิน 250 mg/L', is_mandatory: true, typical: 24, step: '0.1', health_note: 'ปริมาณสูงทำให้น้ำมีรสกร่อยและเร่งการกัดกร่อนท่อโลหะ' },
+        { param_key: 'nitrate_mgl', category_key: 'chemical_general', category_label: '2. ด้านเคมีทั่วไป (General Chemical)', name_th: 'ไนเตรท (NO3⁻)', name_en: 'Nitrate (as NO3⁻)', unit: 'mg/L', min_value: 0, max_value: 50, rule_text: 'ไม่เกิน 50 mg/L', is_mandatory: true, typical: 2.5, step: '0.01', health_note: 'ปนเปื้อนจากน้ำเสีย/ปุ๋ย เสี่ยงภาวะ Methemoglobinemia ในทารก' },
+        { param_key: 'nitrite_mgl', category_key: 'chemical_general', category_label: '2. ด้านเคมีทั่วไป (General Chemical)', name_th: 'ไนไตรท์ (NO2⁻)', name_en: 'Nitrite (as NO2⁻)', unit: 'mg/L', min_value: 0, max_value: 3, rule_text: 'ไม่เกิน 3 mg/L', is_mandatory: true, typical: 0.02, step: '0.001', health_note: 'เป็นพิษเฉียบพลันต่อการลำเลียงออกซิเจนในเลือดหากเกินเกณฑ์' },
+        { param_key: 'fluoride_mgl', category_key: 'chemical_general', category_label: '2. ด้านเคมีทั่วไป (General Chemical)', name_th: 'ฟลูออไรด์', name_en: 'Fluoride (F⁻)', unit: 'mg/L', min_value: 0, max_value: 0.7, rule_text: 'ไม่เกิน 0.7 mg/L', is_mandatory: true, typical: 0.18, step: '0.01', health_note: 'เกินเกณฑ์เสี่ยงภาวะฟันตกกระและสะสมในกระดูก (เกณฑ์กรมอนามัย 2563)' },
+        // 3. โลหะหนักทั่วไป (4 พารามิเตอร์)
+        { param_key: 'iron_mgl', category_key: 'heavy_metals', category_label: '3. โลหะหนักทั่วไป (General Heavy Metals)', name_th: 'เหล็ก', name_en: 'Iron (Fe)', unit: 'mg/L', min_value: 0, max_value: 0.3, rule_text: 'ไม่เกิน 0.3 mg/L', is_mandatory: true, typical: 0.04, step: '0.001', health_note: 'ทำให้เกิดคราบสนิมสีน้ำตาลแดง กลิ่นคาวเหล็ก และตะกอนในสุขภัณฑ์' },
+        { param_key: 'manganese_mgl', category_key: 'heavy_metals', category_label: '3. โลหะหนักทั่วไป (General Heavy Metals)', name_th: 'แมงกานีส', name_en: 'Manganese (Mn)', unit: 'mg/L', min_value: 0, max_value: 0.3, rule_text: 'ไม่เกิน 0.3 mg/L', is_mandatory: true, typical: 0.02, step: '0.001', health_note: 'ทำให้เกิดคราบสีดำ รสชาติผิดปกติ และกระทบระบบประสาทเมื่อสะสมสูง' },
+        { param_key: 'copper_mgl', category_key: 'heavy_metals', category_label: '3. โลหะหนักทั่วไป (General Heavy Metals)', name_th: 'ทองแดง', name_en: 'Copper (Cu)', unit: 'mg/L', min_value: 0, max_value: 1.0, rule_text: 'ไม่เกิน 1.0 mg/L', is_mandatory: true, typical: 0.03, step: '0.001', health_note: 'อาจปนเปื้อนจากการกัดกร่อนท่อทองแดง ทำให้ระคายเคืองทางเดินอาหาร' },
+        { param_key: 'zinc_mgl', category_key: 'heavy_metals', category_label: '3. โลหะหนักทั่วไป (General Heavy Metals)', name_th: 'สังกะสี', name_en: 'Zinc (Zn)', unit: 'mg/L', min_value: 0, max_value: 3.0, rule_text: 'ไม่เกิน 3.0 mg/L', is_mandatory: true, typical: 0.08, step: '0.001', health_note: 'ปริมาณสูงทำให้น้ำมีรสฝาดและขุ่นขาวจากท่อเหล็กชุบสังกะสี' },
+        // 4. โลหะหนักที่เป็นพิษ (5 พารามิเตอร์)
+        { param_key: 'lead_mgl', category_key: 'toxic_metals', category_label: '4. โลหะหนักที่เป็นพิษ (Toxic Heavy Metals)', name_th: 'ตะกั่ว', name_en: 'Lead (Pb)', unit: 'mg/L', min_value: 0, max_value: 0.01, rule_text: 'ไม่เกิน 0.01 mg/L', is_mandatory: true, typical: 0.001, step: '0.0001', health_note: 'สารพิษสะสม กระทบระบบประสาท ไต และพัฒนาการสมองเด็ก' },
+        { param_key: 'chromium_mgl', category_key: 'toxic_metals', category_label: '4. โลหะหนักที่เป็นพิษ (Toxic Heavy Metals)', name_th: 'โครเมียมรวม', name_en: 'Total Chromium (Cr)', unit: 'mg/L', min_value: 0, max_value: 0.05, rule_text: 'ไม่เกิน 0.05 mg/L', is_mandatory: true, typical: 0.002, step: '0.0001', health_note: 'โลหะหนักอันตราย เสี่ยงต่อการระคายเคืองผิวหนัง ตับ และไต' },
+        { param_key: 'cadmium_mgl', category_key: 'toxic_metals', category_label: '4. โลหะหนักที่เป็นพิษ (Toxic Heavy Metals)', name_th: 'แคดเมียม', name_en: 'Cadmium (Cd)', unit: 'mg/L', min_value: 0, max_value: 0.003, rule_text: 'ไม่เกิน 0.003 mg/L', is_mandatory: true, typical: 0.0002, step: '0.0001', health_note: 'สารพิษสะสมในไตและกระดูกอย่างถาวร ต้องควบคุมเข้มงวด' },
+        { param_key: 'arsenic_mgl', category_key: 'toxic_metals', category_label: '4. โลหะหนักที่เป็นพิษ (Toxic Heavy Metals)', name_th: 'สารหนู', name_en: 'Arsenic (As)', unit: 'mg/L', min_value: 0, max_value: 0.01, rule_text: 'ไม่เกิน 0.01 mg/L', is_mandatory: true, typical: 0.001, step: '0.0001', health_note: 'สารก่อมะเร็งและพิษเรื้อรังต่อผิวหนังและระบบหลอดเลือด' },
+        { param_key: 'mercury_mgl', category_key: 'toxic_metals', category_label: '4. โลหะหนักที่เป็นพิษ (Toxic Heavy Metals)', name_th: 'ปรอท', name_en: 'Mercury (Hg)', unit: 'mg/L', min_value: 0, max_value: 0.001, rule_text: 'ไม่เกิน 0.001 mg/L', is_mandatory: true, typical: 0.0001, step: '0.0001', health_note: 'สารพิษร้ายแรงต่อระบบประสาทส่วนกลางและไต' },
+        // 5. ชีวภาพ / แบคทีเรีย (2 พารามิเตอร์)
+        { param_key: 'total_coliform_status', category_key: 'biological', category_label: '5. ด้านชีวภาพ / แบคทีเรีย (Biological)', name_th: 'โคลิฟอร์มแบคทีเรียทั้งหมด', name_en: 'Total Coliforms Bacteria', unit: 'MPN/100 มล.', min_value: null, max_value: null, rule_text: 'ต้องไม่พบ (< 1.1 MPN/100 มล.)', is_mandatory: true, isBio: true, typical: 'ไม่พบ (< 1.1 MPN/100 มล.)', health_note: 'ดัชนีบ่งชี้การปนเปื้อนเชื้อโรคและความสะอาดของระบบกรอง/ท่อส่งน้ำ' },
+        { param_key: 'ecoli_status', category_key: 'biological', category_label: '5. ด้านชีวภาพ / แบคทีเรีย (Biological)', name_th: 'แบคทีเรียอีโคไล', name_en: 'Escherichia coli (E. coli)', unit: 'MPN/100 มล.', min_value: null, max_value: null, rule_text: 'ต้องไม่พบ (< 1.1 MPN/100 มล.)', is_mandatory: true, isBio: true, typical: 'ไม่พบ (< 1.1 MPN/100 มล.)', health_note: 'บ่งชี้การปนเปื้อนอุจจาระโดยตรง ต้องเป็นศูนย์ในน้ำดื่มโรงพยาบาล' },
+        // 6. เฝ้าระวังระบบฆ่าเชื้อ (1 พารามิเตอร์)
+        { param_key: 'residual_chlorine_mgl', category_key: 'surveillance', category_label: '6. เฝ้าระวังการฆ่าเชื้อ (Disinfection Surveillance)', name_th: 'คลอรีนอิสระคงเหลือ (ปลายท่อประปา)', name_en: 'Free Residual Chlorine', unit: 'mg/L', min_value: 0.2, max_value: 0.5, rule_text: '0.2 – 0.5 mg/L (ปลายท่อ)', is_mandatory: false, typical: 0.32, step: '0.01', health_note: 'ใช้เฝ้าระวังประสิทธิภาพการฆ่าเชื้อในเส้นท่อน้ำประปาดื่มได้ (กรณีน้ำดื่มหลังเครื่องกรอง RO/Carbon เว้นว่างได้)' },
+      ];
+
+      function getDrinkingWaterStandards() {
+        const dbMap = new Map((state.drinkingStandards || []).map((s) => [s.param_key, s]));
+        return DRINKING_WATER_STANDARDS_DEFAULT.map((def) => {
+          const live = dbMap.get(def.param_key);
+          if (!live) return { ...def };
+          return {
+            ...def,
+            id: live.id,
+            name_th: live.name_th || def.name_th,
+            name_en: live.name_en || def.name_en,
+            unit: live.unit || def.unit,
+            min_value: live.min_value !== null && live.min_value !== undefined ? Number(live.min_value) : def.min_value,
+            max_value: live.max_value !== null && live.max_value !== undefined ? Number(live.max_value) : def.max_value,
+            rule_text: live.rule_text || def.rule_text,
+            is_mandatory: live.is_mandatory !== undefined ? Boolean(live.is_mandatory) : def.is_mandatory,
+            health_note: live.health_note || def.health_note,
+          };
+        });
+      }
+
+      function evaluateDrinkingWaterRecord(rec) {
+        const stds = getDrinkingWaterStandards();
+        let tested = 0;
+        let passed = 0;
+        const mandatoryFails = [];
+        const surveillanceWarns = [];
+        const details = [];
+
+        stds.forEach((st) => {
+          const raw = rec?.[st.param_key];
+          if (st.isBio || st.category_key === 'biological') {
+            if (!raw || raw === 'ไม่ได้ตรวจ') {
+              details.push({ ...st, value: raw || 'ไม่ได้ตรวจ', status: 'na' });
+              return;
+            }
+            tested++;
+            if (raw === 'ไม่พบ (< 1.1 MPN/100 มล.)') {
+              passed++;
+              details.push({ ...st, value: raw, status: 'pass' });
+            } else {
+              mandatoryFails.push(`${st.name_th}: ${raw}`);
+              details.push({ ...st, value: raw, status: 'fail' });
+            }
+            return;
+          }
+
+          if (raw === null || raw === undefined || raw === '') {
+            details.push({ ...st, value: null, status: 'na' });
+            return;
+          }
+          const v = Number(raw);
+          if (!Number.isFinite(v)) {
+            details.push({ ...st, value: null, status: 'na' });
+            return;
+          }
+          tested++;
+          const belowMin = st.min_value !== null && st.min_value !== undefined && v < Number(st.min_value);
+          const aboveMax = st.max_value !== null && st.max_value !== undefined && v > Number(st.max_value);
+          if (!belowMin && !aboveMax) {
+            passed++;
+            details.push({ ...st, value: v, status: 'pass' });
+          } else if (st.is_mandatory) {
+            mandatoryFails.push(`${st.name_th} ${v} ${st.unit} (เกณฑ์ ${st.rule_text})`);
+            details.push({ ...st, value: v, status: 'fail' });
+          } else {
+            surveillanceWarns.push(`${st.name_th} ${v} ${st.unit} (เกณฑ์ ${st.rule_text})`);
+            details.push({ ...st, value: v, status: 'warning' });
+          }
+        });
+
+        const overall = mandatoryFails.length > 0 ? 'fail' : (surveillanceWarns.length > 0 ? 'warning' : 'pass');
+        const allIssues = [...mandatoryFails, ...surveillanceWarns];
+        return {
+          tested,
+          passed,
+          overall,
+          mandatoryFails,
+          surveillanceWarns,
+          failedText: allIssues.join(' | '),
+          details,
+        };
+      }
+
+      function renderDrinkingWaterStandardsTableHtml() {
+        const stds = getDrinkingWaterStandards();
+        const groups = [];
+        const map = new Map();
+        stds.forEach((s) => {
+          if (!map.has(s.category_key)) {
+            const g = { key: s.category_key, label: s.category_label, items: [] };
+            map.set(s.category_key, g);
+            groups.push(g);
+          }
+          map.get(s.category_key).items.push(s);
+        });
+
+        const syncedBadge = state.drinkingStandards.length > 0
+          ? '<span class="badge badge-mint">✓ ซิงก์จากตาราง Supabase: drinking_water_standards</span>'
+          : '<span class="badge badge-orange">ใช้เกณฑ์มาตรฐานในตัว (รัน 05_drinking_water_quality.sql เพื่อซิงก์ Supabase)</span>';
+
+        return `
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3>📜 ตารางเกณฑ์มาตรฐานคุณภาพน้ำประปาดื่มได้ กรมอนามัย พ.ศ. 2563 (ครบทั้ง 21 + 1 พารามิเตอร์)</h3>
+                <div style="font-size:12.5px;color:var(--text-muted);margin-top:2px;">อ้างอิง: ประกาศกรมอนามัย เรื่อง เกณฑ์คุณภาพน้ำประปาดื่มได้ กรมอนามัย พ.ศ. 2563 (กระทรวงสาธารณสุข)</div>
+              </div>
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                ${syncedBadge}
+                <button type="button" class="btn btn-rose btn-sm no-print" data-action="print-report">${ICONS.printer} พิมพ์ตารางเกณฑ์</button>
+              </div>
+            </div>
+            <div class="card-body" style="display:flex;flex-direction:column;gap:18px;">
+              ${groups.map((g) => `
+                <div>
+                  <div class="dw-cat-header ${g.key === 'toxic_metals' ? 'toxic' : (g.key === 'biological' ? 'bio' : '')}" style="margin-top:0;margin-bottom:8px;">
+                    <span>${escapeHtml(g.label)}</span>
+                    <span class="badge badge-blue">${g.items.length} พารามิเตอร์</span>
+                  </div>
+                  <div class="table-wrap">
+                    <table class="data-table">
+                      <thead>
+                        <tr>
+                          <th style="width:46px;">#</th>
+                          <th>พารามิเตอร์ (ภาษาไทย / อังกฤษ)</th>
+                          <th>เกณฑ์มาตรฐาน</th>
+                          <th>หน่วย</th>
+                          <th>ประเภทเกณฑ์</th>
+                          <th>ความสำคัญด้านสุขภาพ / หมายเหตุ</th>
+                          ${isSuperAdmin() && state.drinkingStandards.length > 0 ? '<th style="text-align:right;" class="no-print">แก้ไข</th>' : ''}
+                        </tr>
+                      </thead>
+                      <tbody>
+                        ${g.items.map((st, idx) => `
+                          <tr>
+                            <td class="num" style="color:var(--text-muted);">${idx + 1}</td>
+                            <td>
+                              <strong>${escapeHtml(st.name_th)}</strong>
+                              <div style="font-size:12px;color:var(--text-muted);">${escapeHtml(st.name_en)}</div>
+                            </td>
+                            <td><span class="badge ${st.is_mandatory ? 'badge-blue' : 'badge-orange'} num">${escapeHtml(st.rule_text)}</span></td>
+                            <td>${escapeHtml(st.unit)}</td>
+                            <td>${st.is_mandatory ? '<span class="badge badge-mint">เกณฑ์บังคับ</span>' : '<span class="badge badge-purple">เฝ้าระวังปลายท่อ</span>'}</td>
+                            <td style="font-size:12.5px;color:var(--text-secondary);">${escapeHtml(st.health_note || '-')}</td>
+                            ${isSuperAdmin() && state.drinkingStandards.length > 0 ? `
+                              <td style="text-align:right;" class="no-print">
+                                ${!st.isBio ? `<button type="button" class="btn btn-ghost btn-sm" data-action="edit-dw-standard" data-key="${escapeHtml(st.param_key)}" title="ปรับปรุงเกณฑ์มาตรฐาน">${ICONS.edit}</button>` : '<span style="font-size:11px;color:var(--text-muted);">คงที่</span>'}
+                              </td>
+                            ` : ''}
+                          </tr>
+                        `).join('')}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      function openEditDrinkingStandardModal(paramKey) {
+        if (!isSuperAdmin()) return;
+        const st = getDrinkingWaterStandards().find((s) => s.param_key === paramKey);
+        if (!st || !st.id) return;
+        openModal(
+          `แก้ไขเกณฑ์มาตรฐาน: ${st.name_th}`,
+          `
+            <form id="editDwStdForm" class="form-grid">
+              <div class="form-group">
+                <label class="form-label" for="dwStdMin">ค่าต่ำสุดที่ยอมรับ (เว้นว่างได้)</label>
+                <input id="dwStdMin" class="input num" type="number" step="0.0001" value="${st.min_value ?? ''}" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="dwStdMax">ค่าสูงสุดที่ยอมรับ</label>
+                <input id="dwStdMax" class="input num" type="number" step="0.0001" required value="${st.max_value ?? ''}" />
+              </div>
+              <div class="form-group form-span-full">
+                <label class="form-label" for="dwStdRule">ข้อความเกณฑ์ที่แสดง</label>
+                <input id="dwStdRule" class="input" type="text" required value="${escapeHtml(st.rule_text)}" />
+              </div>
+              <div class="form-group form-span-full">
+                <label class="form-label" for="dwStdNote">หมายเหตุ / ผลกระทบต่อสุขภาพ</label>
+                <textarea id="dwStdNote" class="textarea">${escapeHtml(st.health_note || '')}</textarea>
+              </div>
+            </form>
+          `,
+          `
+            <button type="button" class="btn btn-outline" data-action="close-modal" data-target="mainModal">ยกเลิก</button>
+            <button type="submit" form="editDwStdForm" class="btn btn-primary">${ICONS.check} บันทึกเกณฑ์มาตรฐาน</button>
+          `
+        );
+        document.getElementById('editDwStdForm')?.addEventListener('submit', async (ev) => {
+          ev.preventDefault();
+          const minRaw = document.getElementById('dwStdMin').value;
+          const maxRaw = document.getElementById('dwStdMax').value;
+          showLoading('กำลังอัปเดตเกณฑ์มาตรฐานลง Supabase...');
+          try {
+            const { error } = await state.supabase
+              .from('drinking_water_standards')
+              .update({
+                min_value: minRaw === '' ? null : Number(minRaw),
+                max_value: maxRaw === '' ? null : Number(maxRaw),
+                rule_text: document.getElementById('dwStdRule').value.trim(),
+                health_note: document.getElementById('dwStdNote').value.trim(),
+                updated_by: state.profile.id,
+                updated_at: new Date().toISOString(),
+              })
+              .eq('id', st.id);
+            if (error) throw error;
+            await loadBootstrapMetadata();
+            closeModal('mainModal');
+            showToast(`อัปเดตเกณฑ์มาตรฐาน "${st.name_th}" เรียบร้อยแล้ว`, 'success');
+            await renderOperationalModule('drinking_water_quality');
+          } catch (err) {
+            showToast(`อัปเดตเกณฑ์ไม่สำเร็จ: ${err.message}`, 'error');
+          } finally {
+            hideLoading();
+          }
+        });
+      }
+
+      /* ----------------------------------------------------------------------
          10. OPERATIONAL MODULE DEFINITIONS (UNIFIED HOSPITAL WATER MODULES)
          ---------------------------------------------------------------------- */
       const MODULE_SCHEMAS = {
@@ -3860,6 +4767,84 @@
           ],
         },
 
+        drinking_water_quality: {
+          table: 'drinking_water_quality',
+          title: 'ระบบตรวจคุณภาพน้ำประปาดื่มได้',
+          singular: 'ผลตรวจคุณภาพน้ำประปาดื่มได้',
+          accent: 'blue',
+          extraFilterField: 'overall_status',
+          extraFilterOptions: [
+            { value: 'pass', label: 'ผ่านเกณฑ์กรมอนามัย 2563' },
+            { value: 'warning', label: 'เฝ้าระวังคลอรีนปลายท่อ' },
+            { value: 'fail', label: 'ไม่ผ่านเกณฑ์มาตรฐาน' },
+          ],
+          fields: [
+            { key: 'recorded_at', label: 'วันและเวลาเก็บตัวอย่าง', type: 'datetime-local', required: true },
+            { key: 'sample_code', label: 'รหัสตัวอย่าง / เลขที่ใบรายงานแล็บ', type: 'text', placeholder: 'เช่น DW-2569-001' },
+            { key: 'sampling_point', label: 'จุดเก็บตัวอย่างน้ำดื่ม', type: 'text', required: true, suggestions: ['ตู้กดน้ำดื่ม ตึกใหม่ OPD 5 ชั้น (ชั้น 1)', 'ตู้กดน้ำดื่ม ตึก 9 ชั้น (หน้าอาคารซักรีด)', 'ตู้กดน้ำดื่ม ตึกชินกุง (หน้าคลินิกบริการ)', 'จุดน้ำดื่มโรงครัวและโภชนาการ', 'จุดน้ำดื่มหน่วยไตเทียม / RO', 'ตู้กดน้ำดื่ม ตึกสนับสนุน 8 ชั้น', 'ตู้กดน้ำดื่ม ตึกจ่ายกลาง', 'ตู้กดน้ำดื่ม ตึกพรหม', 'ตู้กดน้ำดื่ม ตึกเภสัช', 'ตู้กดน้ำดื่ม ตึกเอนกประสงค์'], placeholder: 'ระบุจุดเก็บตัวอย่างน้ำดื่ม' },
+            { key: 'water_source', label: 'แหล่งน้ำ / ระบบผลิตน้ำดื่ม', type: 'select', required: true, options: ['น้ำประปาดื่มได้ (หลังระบบกรอง/RO)', 'น้ำประปาปลายท่อโรงพยาบาล', 'ตู้กดน้ำดื่มเย็น-ร้อน (มีไส้กรอง UV/RO)', 'ถังพักน้ำดื่มหลักโรงพยาบาล', 'อื่นๆ'], default: 'น้ำประปาดื่มได้ (หลังระบบกรอง/RO)' },
+            { key: 'lab_name', label: 'ห้องปฏิบัติการ / หน่วยงานตรวจวิเคราะห์', type: 'text', suggestions: ['ศูนย์วิทยาศาสตร์การแพทย์', 'ห้องปฏิบัติการกลุ่มงานอาชีวเวชกรรมและสิ่งแวดล้อม', 'ศูนย์อนามัย กรมอนามัย', 'ห้องปฏิบัติการมาตรฐาน ISO/IEC 17025'], placeholder: 'ระบุชื่อห้องแล็บหรือหน่วยงานที่ตรวจ' },
+            { key: 'inspection_round', label: 'รอบการตรวจวิเคราะห์', type: 'select', required: true, options: ['ตรวจประจำเดือน', 'ตรวจประจำไตรมาส', 'ตรวจประจำปี (ครบ 21 พารามิเตอร์)', 'ตรวจติดตาม/ซ้ำ', 'ตรวจพิเศษ'], default: 'ตรวจประจำไตรมาส' },
+
+            // 1. กายภาพ (Physical — 3 พารามิเตอร์)
+            { key: 'apparent_color_ptco', label: 'สีปรากฏ (Pt-Co)', type: 'number', step: '0.1', min: 0, placeholder: 'เช่น 2.0', stdRule: '≤ 15 Pt-Co', sectionHeader: '1. คุณภาพน้ำทางกายภาพ (Physical — 3 พารามิเตอร์)' },
+            { key: 'turbidity_ntu', label: 'ความขุ่น (NTU)', type: 'number', step: '0.01', min: 0, placeholder: 'เช่น 0.45', stdRule: '≤ 5 NTU' },
+            { key: 'ph_value', label: 'ความเป็นกรด-ด่าง (pH)', type: 'number', step: '0.01', min: 0, max: 14, placeholder: 'เช่น 7.20', stdRule: '6.5 – 8.5' },
+
+            // 2. เคมีทั่วไป (General Chemical — 7 พารามิเตอร์)
+            { key: 'tds_mgl', label: 'ของแข็งละลายน้ำทั้งหมด TDS (mg/L)', type: 'number', step: '0.1', min: 0, placeholder: 'เช่น 120', stdRule: '≤ 500 mg/L', sectionHeader: '2. คุณภาพน้ำทางเคมีทั่วไป (General Chemical — 7 พารามิเตอร์)' },
+            { key: 'hardness_mgl', label: 'ความกระด้างทั้งหมด CaCO3 (mg/L)', type: 'number', step: '0.1', min: 0, placeholder: 'เช่น 68', stdRule: '≤ 300 mg/L' },
+            { key: 'sulfate_mgl', label: 'ซัลเฟต Sulfate (mg/L)', type: 'number', step: '0.1', min: 0, placeholder: 'เช่น 18', stdRule: '≤ 250 mg/L' },
+            { key: 'chloride_mgl', label: 'คลอไรด์ Chloride (mg/L)', type: 'number', step: '0.1', min: 0, placeholder: 'เช่น 24', stdRule: '≤ 250 mg/L' },
+            { key: 'nitrate_mgl', label: 'ไนเตรท Nitrate as NO3⁻ (mg/L)', type: 'number', step: '0.01', min: 0, placeholder: 'เช่น 2.5', stdRule: '≤ 50 mg/L' },
+            { key: 'nitrite_mgl', label: 'ไนไตรท์ Nitrite as NO2⁻ (mg/L)', type: 'number', step: '0.001', min: 0, placeholder: 'เช่น 0.02', stdRule: '≤ 3 mg/L' },
+            { key: 'fluoride_mgl', label: 'ฟลูออไรด์ Fluoride (mg/L)', type: 'number', step: '0.01', min: 0, placeholder: 'เช่น 0.18', stdRule: '≤ 0.7 mg/L' },
+
+            // 3. โลหะหนักทั่วไป (General Heavy Metals — 4 พารามิเตอร์)
+            { key: 'iron_mgl', label: 'เหล็ก Iron / Fe (mg/L)', type: 'number', step: '0.001', min: 0, placeholder: 'เช่น 0.04', stdRule: '≤ 0.3 mg/L', sectionHeader: '3. โลหะหนักทั่วไป (General Heavy Metals — 4 พารามิเตอร์)' },
+            { key: 'manganese_mgl', label: 'แมงกานีส Manganese / Mn (mg/L)', type: 'number', step: '0.001', min: 0, placeholder: 'เช่น 0.02', stdRule: '≤ 0.3 mg/L' },
+            { key: 'copper_mgl', label: 'ทองแดง Copper / Cu (mg/L)', type: 'number', step: '0.001', min: 0, placeholder: 'เช่น 0.03', stdRule: '≤ 1.0 mg/L' },
+            { key: 'zinc_mgl', label: 'สังกะสี Zinc / Zn (mg/L)', type: 'number', step: '0.001', min: 0, placeholder: 'เช่น 0.08', stdRule: '≤ 3.0 mg/L' },
+
+            // 4. โลหะหนักที่เป็นพิษ (Toxic Heavy Metals — 5 พารามิเตอร์)
+            { key: 'lead_mgl', label: 'ตะกั่ว Lead / Pb (mg/L)', type: 'number', step: '0.0001', min: 0, placeholder: 'เช่น 0.001', stdRule: '≤ 0.01 mg/L', sectionHeader: '4. โลหะหนักที่เป็นพิษ (Toxic Heavy Metals — 5 พารามิเตอร์)', sectionTone: 'toxic' },
+            { key: 'chromium_mgl', label: 'โครเมียมรวม Total Cr (mg/L)', type: 'number', step: '0.0001', min: 0, placeholder: 'เช่น 0.002', stdRule: '≤ 0.05 mg/L' },
+            { key: 'cadmium_mgl', label: 'แคดเมียม Cadmium / Cd (mg/L)', type: 'number', step: '0.0001', min: 0, placeholder: 'เช่น 0.0002', stdRule: '≤ 0.003 mg/L' },
+            { key: 'arsenic_mgl', label: 'สารหนู Arsenic / As (mg/L)', type: 'number', step: '0.0001', min: 0, placeholder: 'เช่น 0.001', stdRule: '≤ 0.01 mg/L' },
+            { key: 'mercury_mgl', label: 'ปรอท Mercury / Hg (mg/L)', type: 'number', step: '0.0001', min: 0, placeholder: 'เช่น 0.0001', stdRule: '≤ 0.001 mg/L' },
+
+            // 5. ชีวภาพ / แบคทีเรีย & เฝ้าระวังคลอรีน (2 + 1 พารามิเตอร์)
+            { key: 'total_coliform_status', label: 'โคลิฟอร์มแบคทีเรีย (Total Coliforms)', type: 'select', required: true, options: ['ไม่พบ (< 1.1 MPN/100 มล.)', 'พบ (เกินเกณฑ์)', 'ไม่ได้ตรวจ'], default: 'ไม่พบ (< 1.1 MPN/100 มล.)', stdRule: 'ต้องไม่พบ', sectionHeader: '5. ด้านชีวภาพ / แบคทีเรีย & คลอรีนเฝ้าระวัง (2 + 1 พารามิเตอร์)', sectionTone: 'bio' },
+            { key: 'ecoli_status', label: 'อีโคไล (Escherichia coli / E. coli)', type: 'select', required: true, options: ['ไม่พบ (< 1.1 MPN/100 มล.)', 'พบ (เกินเกณฑ์)', 'ไม่ได้ตรวจ'], default: 'ไม่พบ (< 1.1 MPN/100 มล.)', stdRule: 'ต้องไม่พบ' },
+            { key: 'residual_chlorine_mgl', label: 'คลอรีนอิสระคงเหลือปลายท่อ (mg/L)', type: 'number', step: '0.01', min: 0, placeholder: 'เว้นว่างได้หากเป็นน้ำ RO', stdRule: '0.2–0.5 เฝ้าระวัง' },
+
+            // 6. สรุปผลประเมิน & การแก้ไข
+            { key: 'overall_status', label: 'ผลการประเมินมาตรฐานกรมอนามัย 2563', type: 'select', required: true, options: [{ value: 'pass', label: 'ผ่านเกณฑ์มาตรฐานน้ำประปาดื่มได้ 2563' }, { value: 'warning', label: 'เฝ้าระวัง (คลอรีนปลายท่อนอกช่วง)' }, { value: 'fail', label: 'ไม่ผ่านเกณฑ์มาตรฐาน (ต้องแก้ไขด่วน)' }], default: 'pass', sectionHeader: '📊 สรุปผลการประเมินและมาตรการแก้ไข' },
+            { key: 'failed_params', label: 'พารามิเตอร์ที่ไม่ผ่าน/เฝ้าระวัง (สรุปอัตโนมัติ)', type: 'text', placeholder: 'ระบบสรุปให้อัตโนมัติหากมีค่าเกินเกณฑ์' },
+            { key: 'corrective_action', label: 'การดำเนินการแก้ไข (กรณีไม่ผ่านเกณฑ์/เฝ้าระวัง)', type: 'textarea', full: true, placeholder: 'เช่น ล้างถังพักน้ำ เปลี่ยนไส้กรอง UV/RO ปรับระดับคลอรีน และส่งตรวจซ้ำ' },
+            { key: 'notes', label: 'หมายเหตุเพิ่มเติม', type: 'textarea', full: true },
+          ],
+          columns: [
+            { key: 'recorded_at', label: 'วันที่ตรวจ / รอบ', render: (r) => `${formatDateTime(r.recorded_at)}<div style="font-size:11.5px;color:var(--text-muted);">${escapeHtml(r.inspection_round || '-')}</div>` },
+            { key: 'sampling_point', label: 'จุดเก็บตัวอย่าง / แหล่งน้ำ', render: (r) => `<strong>${escapeHtml(r.sampling_point)}</strong><div style="font-size:12px;color:var(--text-muted);">${escapeHtml(r.water_source || '-')}${r.sample_code ? ` • ${escapeHtml(r.sample_code)}` : ''}</div>` },
+            { key: 'physical_chem', label: 'กายภาพ / เคมีหลัก', render: (r) => `<span class="num">pH ${r.ph_value ?? '-'} | ขุ่น ${r.turbidity_ntu ?? '-'} NTU</span><div style="font-size:11.5px;color:var(--text-muted);">สี ${r.apparent_color_ptco ?? '-'} Pt-Co | TDS ${r.tds_mgl ?? '-'} | F⁻ ${r.fluoride_mgl ?? '-'}</div>` },
+            { key: 'bio_summary', label: 'แบคทีเรีย & ผ่านเกณฑ์', render: (r) => {
+              const ev = evaluateDrinkingWaterRecord(r);
+              const bioOk = r.total_coliform_status !== 'พบ (เกินเกณฑ์)' && r.ecoli_status !== 'พบ (เกินเกณฑ์)';
+              return `<span class="badge ${bioOk ? 'badge-mint' : 'badge-danger'}">${bioOk ? 'ปลอดโคลิฟอร์ม/E.coli' : 'พบเชื้อแบคทีเรีย!'}</span><div style="font-size:11.5px;color:var(--text-muted);margin-top:2px;">ผ่าน <strong>${ev.passed}/${ev.tested}</strong> พารามิเตอร์ที่ตรวจ</div>`;
+            } },
+            {
+              key: 'overall_status',
+              label: 'ผลเกณฑ์ 2563',
+              render: (r) => {
+                const map = { pass: ['badge-mint', 'ผ่านเกณฑ์ 2563'], warning: ['badge-orange', 'เฝ้าระวัง'], fail: ['badge-danger', 'ไม่ผ่านเกณฑ์'] };
+                const [cls, txt] = map[r.overall_status] || ['badge-muted', r.overall_status];
+                return `<span class="badge ${cls}">${txt}</span>`;
+              },
+            },
+          ],
+        },
+
         machine_inspections: {
           table: 'machine_inspections',
           title: 'ระบบตรวจเช็คเครื่องจักร',
@@ -3897,6 +4882,8 @@
          ---------------------------------------------------------------------- */
       function getPeriodStartIso(period) {
         const now = new Date();
+        if (period === 'all') return '2020-01-01T00:00:00.000Z';
+        if (period === 'today') return new Date(now.getFullYear(), now.getMonth(), now.getDate()).toISOString();
         if (period === '7d') return new Date(now.getTime() - 7 * 86400000).toISOString();
         if (period === '30d') return new Date(now.getTime() - 30 * 86400000).toISOString();
         if (period === 'this_month') return new Date(now.getFullYear(), now.getMonth(), 1).toISOString();
@@ -3904,75 +4891,392 @@
         return new Date(now.getFullYear(), 0, 1).toISOString();
       }
 
+      function openAutoGenHubModal() {
+        if (!canWriteOps()) {
+          showToast('คุณไม่มีสิทธิ์บันทึกข้อมูลอัตโนมัติ (Viewer ดูข้อมูลได้อย่างเดียว)', 'warning');
+          return;
+        }
+        const hubItems = [
+          { mod: 'water_meters', color: 'c-cyan', icon: ICONS.droplet, title: 'มิเตอร์น้ำ / น้ำเข้า-แยกอาคาร', desc: 'คำนวณค่าเฉลี่ยวันทำการ/วันหยุด พร้อมย้อนหลัง 1 ต.ค. 66 – ปัจจุบัน' },
+          { mod: 'electric_meters', color: 'c-orange', icon: ICONS.bolt, title: 'การใช้พลังงานไฟฟ้า รพ.', desc: 'ต่อเลขมิเตอร์ไฟฟ้าโรงสูบน้ำและอาคาร 8 ตึก คำนวณค่าไฟอัตโนมัติ' },
+          { mod: 'chlorine_mixing', color: 'c-purple', icon: ICONS.flask, title: 'ระบบผสม & เติมคลอรีน', desc: 'เลือกจุดผสม (ตึก 9 ชั้น / ตึกชินกุง / เพิ่มจุดใหม่) เว้นระยะ 30–40 นาที' },
+          { mod: 'water_quality', color: 'c-mint', icon: ICONS.checkShield, title: 'ตรวจคุณภาพน้ำ & คลอรีนปลายท่อ', desc: 'เลือกจุดปลายท่อได้ครบ 8 จุด พร้อมโหมดสุ่มวันทำการ 3 ครั้ง/สัปดาห์' },
+          { mod: 'drinking_water_quality', color: 'c-blue', icon: ICONS.glassWater, title: 'ตรวจคุณภาพน้ำประปาดื่มได้ 2563', desc: 'สร้างข้อมูลผลตรวจครบทั้ง 21+1 พารามิเตอร์ตามเกณฑ์กรมอนามัย' },
+          { mod: 'machine_inspections', color: 'c-indigo', icon: ICONS.wrench, title: 'ตรวจเช็คระบบเครื่องจักรประจำวัน', desc: 'ต่อชั่วโมงทำงานสะสม แรงดัน กระแสไฟ และอุณหภูมิมอเตอร์ทุกเวร' },
+        ];
+        openModal(
+          '⚡ ระบบบันทึกข้อมูลอัตโนมัติประจำวัน (ทุกมิติ)',
+          `
+            <p style="font-size:13.5px;color:var(--text-secondary);margin-bottom:14px;">เลือกโมดูลที่ต้องการสร้างและบันทึกข้อมูลอัตโนมัติจากค่าเฉลี่ยจริงในฐานข้อมูล Supabase (ทุกจุดเว้นระยะห่างอัตโนมัติ 30–40 นาที และสามารถแก้ไขตัวเลข/เวลาก่อนบันทึกได้)</p>
+            <div class="ag-hub-grid">
+              ${hubItems.map((it) => `
+                <button type="button" class="portal-mod-card ${it.color}" style="text-align:left;cursor:pointer;padding:14px;" data-action="open-autogen" data-module="${it.mod}">
+                  <div style="display:flex;align-items:center;gap:10px;">
+                    <div class="portal-mod-icon ${it.color}" style="width:40px;height:40px;">${it.icon}</div>
+                    <div>
+                      <div style="font-family:var(--font-display);font-weight:700;font-size:14px;color:var(--text);">${escapeHtml(it.title)}</div>
+                      <div style="font-size:12px;color:var(--text-muted);margin-top:2px;">${escapeHtml(it.desc)}</div>
+                    </div>
+                  </div>
+                </button>
+              `).join('')}
+            </div>
+          `,
+          `<button type="button" class="btn btn-outline" data-action="close-modal" data-target="mainModal">ปิดหน้าต่าง</button>`,
+          'xl'
+        );
+      }
+
       async function renderDashboard() {
         destroyCharts();
         const sinceIso = getPeriodStartIso(state.dashboardPeriod);
-        const [wmRes, emRes, cmRes, cdRes, wqRes, miRes] = await Promise.all([
-          state.supabase.from('water_meters').select('*').is('deleted_at', null).gte('recorded_at', sinceIso).order('recorded_at', { ascending: true }),
-          state.supabase.from('electric_meters').select('*').is('deleted_at', null).gte('recorded_at', sinceIso).order('recorded_at', { ascending: true }),
-          state.supabase.from('chlorine_mixing').select('*').is('deleted_at', null).gte('recorded_at', sinceIso).order('recorded_at', { ascending: true }),
-          state.supabase.from('chlorine_dosing').select('*').is('deleted_at', null).gte('recorded_at', sinceIso).order('recorded_at', { ascending: true }),
-          state.supabase.from('water_quality').select('*').is('deleted_at', null).gte('recorded_at', sinceIso).order('recorded_at', { ascending: true }),
-          state.supabase.from('machine_inspections').select('*').is('deleted_at', null).gte('recorded_at', sinceIso).order('recorded_at', { ascending: true }),
+        const dateFromStr = sinceIso.slice(0, 10);
+        const safeFetch = async (tbl) => {
+          try {
+            return await fetchAllActiveRows(tbl, { ascending: true, maxRows: 4000, dateFrom: state.dashboardPeriod === 'all' ? '' : dateFromStr });
+          } catch (_) {
+            return [];
+          }
+        };
+        const [wm, em, cm, cd, wq, dw, mi] = await Promise.all([
+          safeFetch('water_meters'),
+          safeFetch('electric_meters'),
+          safeFetch('chlorine_mixing'),
+          safeFetch('chlorine_dosing'),
+          safeFetch('water_quality'),
+          safeFetch('drinking_water_quality'),
+          safeFetch('machine_inspections'),
         ]);
 
-        const wm = wmRes.data || [];
-        const em = emRes.data || [];
-        const cm = cmRes.data || [];
-        const cd = cdRes.data || [];
-        const wq = wqRes.data || [];
-        const mi = miRes?.data || [];
+        const totalRecords = wm.length + em.length + cm.length + cd.length + wq.length + dw.length + mi.length;
+        const waterRate = Number(state.settings.water_unit_rate || 15);
+        const elecRate = Number(state.settings.electric_unit_rate || 4.5);
 
         const totalWater = wm.reduce((s, r) => s + Number(r.usage_m3 || 0), 0);
+        const waterDays = new Set(wm.map((r) => (r.recorded_at || '').slice(0, 10)).filter(Boolean)).size;
+        const avgWaterDay = waterDays ? totalWater / waterDays : 0;
+        const latestWater = wm.length ? Number(wm[wm.length - 1].usage_m3 || 0) : 0;
+        const estWaterCost = totalWater * waterRate;
+        const avgWaterCostDay = waterDays ? estWaterCost / waterDays : 0;
+        const wmNormalCnt = wm.filter((r) => r.meter_condition === 'ปกติ').length;
+
         const totalKwh = em.reduce((s, r) => s + Number(r.usage_kwh || 0), 0);
+        const elecDays = new Set(em.map((r) => (r.recorded_at || '').slice(0, 10)).filter(Boolean)).size;
+        const avgKwhDay = elecDays ? totalKwh / elecDays : 0;
+        const latestKwh = em.length ? Number(em[em.length - 1].usage_kwh || 0) : 0;
         const totalElecCost = em.reduce((s, r) => s + Number(r.estimated_cost || 0), 0);
+        const avgElecCostDay = elecDays ? totalElecCost / elecDays : 0;
+        const secRatio = totalWater > 0 ? totalKwh / totalWater : 0;
+        const emNormalCnt = em.filter((r) => r.equipment_status === 'ปกติ').length;
+        const totalUtilityCost = estWaterCost + totalElecCost;
+
         const totalDosingL = cm.reduce((s, r) => s + Number(r.extra_fields?.dosing_volume_l || 0), 0)
           + cd.reduce((s, r) => s + Number(r.dosing_volume_l || 0), 0);
+        const totalMixSolL = cm.reduce((s, r) => s + Number(r.water_volume_liters || 0), 0);
         const totalClOps = cm.length + cd.length;
+
         const avgCl = wq.length ? wq.reduce((s, r) => s + Number(r.residual_chlorine_mgl || 0), 0) / wq.length : null;
         const passCount = wq.filter((r) => r.overall_status === 'pass').length;
         const warnCount = wq.filter((r) => r.overall_status === 'warning').length;
         const failCount = wq.filter((r) => r.overall_status === 'fail').length;
         const passRate = wq.length ? (passCount / wq.length) * 100 : null;
+
+        const dwPass = dw.filter((r) => r.overall_status === 'pass').length;
+        const dwFail = dw.filter((r) => r.overall_status === 'fail').length;
+        const dwRate = dw.length ? (dwPass / dw.length) * 100 : null;
+        const miOk = mi.filter((r) => r.machine_status === 'ทำงานปกติ').length;
+        const miRate = mi.length ? (miOk / mi.length) * 100 : null;
+
         const thaiYear = new Date().getFullYear() + 543;
-        const roleLabel = ROLE_META[myRole()]?.label || 'Viewer';
-
-        const periodOptions = [
-          ['7d', '7 วันล่าสุด'],
-          ['30d', '30 วันล่าสุด'],
-          ['this_month', 'เดือนนี้'],
-          ['90d', '90 วันล่าสุด'],
-          ['this_year', 'ปีนี้'],
-        ];
-
         const clStationsCount = getChlorineStations().length;
+
+        state.dashboardSnapshot = { wm, em, cm, cd, wq, dw, mi, totalWater, estWaterCost, totalKwh, totalElecCost, totalDosingL };
+
         const portalCards = [
           { id: 'water_meters', color: 'c-cyan', icon: ICONS.droplet, title: 'ระบบมิเตอร์น้ำ / น้ำเข้า-แยกอาคาร', desc: 'ติดตามปริมาณน้ำประปาเข้าระบบและการใช้น้ำแยกแต่ละอาคาร พร้อมต่อเลขมิเตอร์อัตโนมัติ', count: wm.length },
-          { id: 'electric_meters', color: 'c-orange', icon: ICONS.bolt, title: 'ระบบมิเตอร์พลังงานไฟฟ้า', desc: 'บันทึกหน่วยไฟฟ้า kWh และคำนวณค่าไฟฟ้าโรงสูบน้ำตามอัตราโรงพยาบาล', count: em.length },
-          { id: 'chlorine_mixing', color: 'c-purple', icon: ICONS.flask, title: 'ระบบผสม & เติมคลอรีน', desc: `จัดการ ${clStationsCount} จุดผสม-เติม (ตึก 9 ชั้น / ตึกชินกุง / เพิ่มจุดใหม่ได้) บันทึกสูตรผสม อัตราปั๊ม และค่า Cl ต้นทางในหน้าเดียว`, count: totalClOps },
-          { id: 'water_quality', color: 'c-mint', icon: ICONS.checkShield, title: 'ระบบตรวจสอบคุณภาพน้ำ & คลอรีน', desc: 'ตรวจคลอรีนอิสระ pH ความขุ่น และประเมินผลผ่านเกณฑ์มาตรฐานโรงพยาบาล', count: wq.length },
-          { id: 'machine_inspections', color: 'c-indigo', icon: ICONS.wrench, title: 'ระบบตรวจเช็คเครื่องจักรประจำวัน', desc: 'ตรวจเช็คปั๊มน้ำ ปั๊มโดสซิ่ง ระบบกรอง RO รอบเช้า บ่าย ดึก พร้อมชั่วโมงสะสม', count: mi.length },
+          { id: 'electric_meters', color: 'c-orange', icon: ICONS.bolt, title: 'ระบบมิเตอร์พลังงานไฟฟ้า', desc: 'บันทึกหน่วยไฟฟ้า kWh และคำนวณค่าไฟฟ้าโรงสูบน้ำและอาคาร 8 ตึกตามอัตราโรงพยาบาล', count: em.length },
+          { id: 'chlorine_mixing', color: 'c-purple', icon: ICONS.flask, title: 'ระบบผสม & เติมคลอรีน', desc: `จัดการ ${clStationsCount} จุดผสม-เติม (ตึก 9 ชั้น / ตึกชินกุง / เพิ่มจุดใหม่ได้) บันทึกสูตรผสม อัตราปั๊ม และค่า Cl ต้นทาง`, count: totalClOps },
+          { id: 'water_quality', color: 'c-mint', icon: ICONS.checkShield, title: 'ระบบตรวจสอบคุณภาพน้ำ & คลอรีน', desc: 'ตรวจคลอรีนอิสระ pH ความขุ่น ครบทั้ง 8 จุดปลายท่อโรงพยาบาล และประเมินผลมาตรฐาน', count: wq.length },
+          { id: 'drinking_water_quality', color: 'c-blue', icon: ICONS.glassWater, title: 'ระบบตรวจคุณภาพน้ำประปาดื่มได้', desc: 'ตรวจและเทียบเกณฑ์กรมอนามัย พ.ศ. 2563 ครบทั้ง 21+1 พารามิเตอร์ (กายภาพ เคมี โลหะหนัก สารพิษ แบคทีเรีย)', count: dw.length },
+          { id: 'machine_inspections', color: 'c-indigo', icon: ICONS.wrench, title: 'ระบบตรวจเช็คเครื่องจักรประจำวัน', desc: 'ตรวจเช็คปั๊มน้ำ ปั๊มโดสซิ่ง ระบบกรอง RO รอบเช้า บ่าย ดึก พร้อมชั่วโมงทำงานสะสม', count: mi.length },
         ];
 
-        const portalGridHtml = `
-          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
-            <div>
-              <h3 style="font-size:17px;">ระบบงานบริหารจัดการน้ำประปาและคุณภาพน้ำ</h3>
-              <p style="font-size:12.5px;color:var(--text-muted);">เข้าถึงโมดูลปฏิบัติการทั้ง 5 ระบบหลัก หรือเปิดบันทึกข้อมูลอัตโนมัติประจำวันได้จากหน้าเดียว</p>
+        const alertHtml = (failCount + dwFail) > 0 ? `
+          <div class="alert-box alert-error" style="margin-bottom:14px;">
+            ${ICONS.alert}
+            <div style="flex:1;">
+              <strong>แจ้งเตือนคุณภาพน้ำไม่ผ่านเกณฑ์ ${failCount + dwFail} รายการ</strong> (น้ำประปา/คลอรีน ${failCount} | น้ำประปาดื่มได้ ${dwFail}) กรุณาตรวจสอบและบันทึกการแก้ไข
             </div>
-            <div style="display:flex;gap:6px;flex-wrap:wrap;">
-              ${periodOptions.map(([val, lbl]) => `
-                <button type="button" class="pill-tab ${state.dashboardPeriod === val ? 'active' : ''}" data-action="set-dash-period" data-period="${val}" style="padding:6px 12px;font-size:12.5px;">${lbl}</button>
-              `).join('')}
+            <button type="button" class="btn btn-danger btn-sm" data-action="goto-route" data-route="${dwFail > 0 ? 'drinking_water_quality' : 'water_quality'}">ตรวจสอบทันที</button>
+          </div>
+        ` : '';
+
+        const mc = document.getElementById('mainContent');
+        mc.innerHTML = `
+          <!-- TOP COMMAND FILTER & ACTION DECK (Reference Screenshot Style) -->
+          <div class="cmd-deck no-print">
+            <div class="cmd-deck-head">
+              <div class="cmd-deck-title">
+                <span class="cmd-deck-icon">${ICONS.report}</span>
+                <div>
+                  <strong style="font-family:var(--font-display);font-size:14px;">ค้นหา &amp; ปฏิบัติการข้อมูล</strong>
+                  <span style="font-size:12px;color:var(--text-muted);margin-left:8px;">กรองข้อมูล นำเข้า-ส่งออก สร้างข้อมูลอัตโนมัติ และตรวจสอบสถิติทุกมิติ</span>
+                </div>
+              </div>
+              <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                <span class="cmd-pill-status">
+                  <span class="status-dot online" style="width:6px;height:6px;box-shadow:none;"></span>
+                  ตรวจสอบข้อมูลทั้งหมด ( ${formatInt(totalRecords)} รายการ )
+                </span>
+                <button type="button" class="quick-date-chip ${state.dashboardPeriod === 'this_year' ? 'active' : ''}" data-action="set-dash-period" data-period="this_year">🕒 ปี พ.ศ. ${thaiYear}</button>
+                <button type="button" class="quick-date-chip ${state.dashboardPeriod === 'this_month' ? 'active' : ''}" data-action="set-dash-period" data-period="this_month">📅 เดือนนี้</button>
+                <button type="button" class="quick-date-chip ${state.dashboardPeriod === 'today' ? 'active' : ''}" data-action="set-dash-period" data-period="today">⚡ ล่าสุดวันนี้</button>
+              </div>
+            </div>
+
+            <div class="cmd-pill-bar">
+              <div class="cmd-action-pills">
+                <button type="button" class="cpill emerald" data-action="dash-refresh">${ICONS.refresh} รีเฟรช</button>
+                <button type="button" class="cpill purple" data-action="goto-route" data-route="reports">${ICONS.eye} ดูรายงานสรุป</button>
+                <button type="button" class="cpill green" data-action="dash-export-csv">${ICONS.download} Excel</button>
+                <button type="button" class="cpill rose" data-action="print-report">${ICONS.printer} พิมพ์ / PDF</button>
+                <button type="button" class="cpill orange" data-action="dash-export-csv">${ICONS.report} CSV</button>
+                <button type="button" class="cpill sky" data-action="goto-route" data-route="drinking_water_quality">${ICONS.glassWater} เกณฑ์น้ำดื่ม 2563</button>
+                <button type="button" class="cpill indigo" data-action="goto-route" data-route="chlorine_mixing">${ICONS.flask} ผสม-เติมคลอรีน</button>
+              </div>
+              ${canWriteOps() ? `<button type="button" class="cpill amber" data-action="open-autogen-hub">${ICONS.zap} บันทึกข้อมูลอัตโนมัติประจำวัน</button>` : ''}
+            </div>
+
+            <div class="form-grid form-grid-3" style="gap:10px;">
+              <div class="form-group">
+                <label class="form-label" style="font-size:11.5px;color:var(--text-muted);" for="dashQuickJump">ทางลัดเข้าสู่ระบบงาน:</label>
+                <select id="dashQuickJump" class="select" style="padding:8px 11px;font-size:13px;">
+                  <option value="">-- เลือกระบบงานที่ต้องการเปิดดู --</option>
+                  <option value="water_meters">💧 ระบบมิเตอร์น้ำ / น้ำเข้า-แยกอาคาร (${formatInt(wm.length)})</option>
+                  <option value="electric_meters">⚡ การใช้พลังงานไฟฟ้า รพ. (${formatInt(em.length)})</option>
+                  <option value="chlorine_mixing">🧪 ระบบผสม &amp; เติมคลอรีน (${formatInt(totalClOps)})</option>
+                  <option value="water_quality">🛡️ ตรวจคุณภาพน้ำ &amp; คลอรีน (${formatInt(wq.length)})</option>
+                  <option value="drinking_water_quality">🥤 ตรวจคุณภาพน้ำประปาดื่มได้ 2563 (${formatInt(dw.length)})</option>
+                  <option value="machine_inspections">⚙️ ตรวจเช็คระบบเครื่องจักร (${formatInt(mi.length)})</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" style="font-size:11.5px;color:var(--text-muted);" for="dashPeriodSelect">ช่วงเวลาวิเคราะห์แดชบอร์ด:</label>
+                <select id="dashPeriodSelect" class="select" style="padding:8px 11px;font-size:13px;">
+                  <option value="all" ${state.dashboardPeriod === 'all' ? 'selected' : ''}>ทั้งหมด (สะสมตั้งแต่เริ่มบันทึก)</option>
+                  <option value="this_year" ${state.dashboardPeriod === 'this_year' ? 'selected' : ''}>ปี พ.ศ. ${thaiYear}</option>
+                  <option value="90d" ${state.dashboardPeriod === '90d' ? 'selected' : ''}>ย้อนหลัง 90 วัน</option>
+                  <option value="30d" ${state.dashboardPeriod === '30d' ? 'selected' : ''}>ย้อนหลัง 30 วัน</option>
+                  <option value="this_month" ${state.dashboardPeriod === 'this_month' ? 'selected' : ''}>เดือนนี้</option>
+                  <option value="7d" ${state.dashboardPeriod === '7d' ? 'selected' : ''}>ย้อนหลัง 7 วัน</option>
+                  <option value="today" ${state.dashboardPeriod === 'today' ? 'selected' : ''}>วันนี้เท่านั้น</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" style="font-size:11.5px;color:var(--text-muted);">สถานะมาตรฐานโรงพยาบาล:</label>
+                <div style="display:flex;align-items:center;gap:8px;padding:8px 11px;border-radius:var(--radius-sm);background:var(--surface-2);border:1.5px solid var(--border-strong);font-size:12.5px;">
+                  <span class="status-dot online" style="width:7px;height:7px;"></span>
+                  <span>คลอรีนปลายท่อ <strong>${state.settings.cl_min_mgl}–${state.settings.cl_max_mgl}</strong> mg/L • น้ำดื่ม <strong>21+1</strong> พารามิเตอร์</span>
+                </div>
+              </div>
             </div>
           </div>
 
+          <!-- GREEN & CLEAN HOSPITAL STANDARD STRIP (Reference Screenshot Style) -->
+          <div class="gc-banner">
+            <div class="gc-banner-left">
+              <span class="gc-emblem">${ICONS.checkShield}</span>
+              <div style="min-width:0;">
+                <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;">
+                  <strong style="font-family:var(--font-display);font-size:14px;">มาตรฐาน GREEN &amp; CLEAN Hospital</strong>
+                  <span class="badge badge-mint" style="font-size:11px;">กรมอนามัย กระทรวงสาธารณสุข</span>
+                  <span class="badge badge-blue" style="font-size:11px;">เกณฑ์น้ำประปาดื่มได้ พ.ศ. 2563</span>
+                </div>
+                <div style="font-size:12px;color:var(--text-muted);margin-top:2px;">
+                  ${escapeHtml(state.settings.hospital_name)} • การบริหารจัดการน้ำประปาโรงพยาบาล ประสิทธิภาพพลังงาน และการเฝ้าระวังคุณภาพน้ำครบวงจร
+                </div>
+              </div>
+            </div>
+            <div class="gc-period-group no-print">
+              <span style="font-size:11.5px;color:var(--text-muted);padding:0 6px;">ช่วงเวลา:</span>
+              <button type="button" class="gc-period-btn ${state.dashboardPeriod === 'today' ? 'active' : ''}" data-action="set-dash-period" data-period="today">วันนี้</button>
+              <button type="button" class="gc-period-btn ${state.dashboardPeriod === 'this_month' ? 'active' : ''}" data-action="set-dash-period" data-period="this_month">เดือนนี้</button>
+              <button type="button" class="gc-period-btn ${state.dashboardPeriod === 'this_year' ? 'active' : ''}" data-action="set-dash-period" data-period="this_year">ปี ${thaiYear}</button>
+              <button type="button" class="gc-period-btn ${state.dashboardPeriod === 'all' ? 'active' : ''}" data-action="set-dash-period" data-period="all">ทั้งหมด</button>
+            </div>
+          </div>
+
+          ${alertHtml}
+
+          <!-- SECTION 1: WATER SUPPLY & QUALITY OVERVIEW -->
+          <div class="exec-sec-head">
+            <div class="exec-sec-title">
+              <span class="exec-dot cyan"></span>
+              <span>1. ข้อมูลน้ำประปา &amp; การควบคุมคุณภาพน้ำทั้งหมด (Water Supply &amp; Quality Overview)</span>
+            </div>
+            <span class="exec-sec-note">เกณฑ์ติดตามมิเตอร์น้ำหลัก คลอรีนอิสระปลายท่อ และการผสม-เติมคลอรีน</span>
+          </div>
+
+          <div class="neon-kpi-grid">
+            <div class="neon-card nc-cyan">
+              <div class="neon-card-top">
+                <span class="neon-card-label">${ICONS.droplet} ปริมาณน้ำใช้ทั้งหมด</span>
+                <span class="neon-tag">มิเตอร์น้ำหลัก</span>
+              </div>
+              <div>
+                <div class="neon-val num">${formatNumber(totalWater, 2)}<span class="unit">ลบ.ม.</span></div>
+                <div class="neon-sub-line">บันทึกแล้ว ${formatInt(wm.length)} รายการ (${formatInt(waterDays)} วันที่มีข้อมูล)</div>
+              </div>
+              <div class="neon-card-foot">
+                <span>เฉลี่ย <strong>${formatNumber(avgWaterDay, 2)}</strong> ลบ.ม./วัน</span>
+                <span>ล่าสุด <strong>${formatNumber(latestWater, 2)}</strong></span>
+              </div>
+            </div>
+
+            <div class="neon-card nc-blue">
+              <div class="neon-card-top">
+                <span class="neon-card-label">${ICONS.report} ค่าน้ำประปาประมาณการ</span>
+                <span class="neon-tag">อัตรา ฿${formatNumber(waterRate, 2)}</span>
+              </div>
+              <div>
+                <div class="neon-val num">฿${formatNumber(estWaterCost, 2)}<span class="unit">บาท</span></div>
+                <div class="neon-sub-line">มิเตอร์สภาพปกติ ${formatInt(wmNormalCnt)} / ${formatInt(wm.length)} รายการ</div>
+              </div>
+              <div class="neon-card-foot">
+                <span>เฉลี่ย <strong>฿${formatNumber(avgWaterCostDay, 2)}</strong>/วัน</span>
+                <span>อัตรา <strong>${formatNumber(waterRate, 2)}</strong> บ./ลบ.ม.</span>
+              </div>
+            </div>
+
+            <div class="neon-card nc-mint">
+              <div class="neon-card-top">
+                <span class="neon-card-label">${ICONS.checkShield} คลอรีนอิสระเฉลี่ย</span>
+                <span class="neon-tag">${passRate !== null ? `ผ่าน ${formatNumber(passRate, 1)}%` : 'มาตรฐาน รพ.'}</span>
+              </div>
+              <div>
+                <div class="neon-val num">${avgCl !== null ? formatNumber(avgCl, 2) : '-'}<span class="unit">mg/L</span></div>
+                <div class="neon-sub-line">เกณฑ์ปลายท่อ ${state.settings.cl_min_mgl}–${state.settings.cl_max_mgl} mg/L</div>
+              </div>
+              <div class="neon-card-foot">
+                <span>ผ่านเกณฑ์ <strong>${formatInt(passCount)}</strong> / ${formatInt(wq.length)}</span>
+                <span>เฝ้าระวัง/ตก <strong>${formatInt(warnCount + failCount)}</strong></span>
+              </div>
+            </div>
+
+            <div class="neon-card nc-purple">
+              <div class="neon-card-top">
+                <span class="neon-card-label">${ICONS.flask} การผสม &amp; เติมคลอรีน</span>
+                <span class="neon-tag">${clStationsCount} จุดผสมหลัก</span>
+              </div>
+              <div>
+                <div class="neon-val num">${formatNumber(totalDosingL, 2)}<span class="unit">ลิตร</span></div>
+                <div class="neon-sub-line">เตรียมสารละลายรวม ${formatNumber(totalMixSolL, 1)} ลิตร</div>
+              </div>
+              <div class="neon-card-foot">
+                <span>บันทึก <strong>${formatInt(totalClOps)}</strong> ครั้ง</span>
+                <span>ตึก 9 ชั้น &amp; ตึกชินกุง</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- SECTION 2: ELECTRICITY & ENERGY COST OVERVIEW -->
+          <div class="exec-sec-head">
+            <div class="exec-sec-title">
+              <span class="exec-dot amber"></span>
+              <span>2. ข้อมูลพลังงานไฟฟ้า &amp; ต้นทุนการเดินระบบ (Electricity &amp; Energy Overview)</span>
+            </div>
+            <span class="exec-sec-note">มิเตอร์ไฟฟ้าโรงสูบน้ำและอาคารโรงพยาบาล 8 ตึก</span>
+          </div>
+
+          <div class="neon-kpi-grid">
+            <div class="neon-card nc-amber">
+              <div class="neon-card-top">
+                <span class="neon-card-label">${ICONS.bolt} หน่วยไฟฟ้ารวม</span>
+                <span class="neon-tag">kWh มิเตอร์</span>
+              </div>
+              <div>
+                <div class="neon-val num">${formatNumber(totalKwh, 2)}<span class="unit">kWh</span></div>
+                <div class="neon-sub-line">บันทึกมิเตอร์ไฟฟ้า ${formatInt(em.length)} รายการ</div>
+              </div>
+              <div class="neon-card-foot">
+                <span>เฉลี่ย <strong>${formatNumber(avgKwhDay, 2)}</strong> kWh/วัน</span>
+                <span>ล่าสุด <strong>${formatNumber(latestKwh, 2)}</strong></span>
+              </div>
+            </div>
+
+            <div class="neon-card nc-rose">
+              <div class="neon-card-top">
+                <span class="neon-card-label">${ICONS.report} ค่าไฟฟ้ารวมประมาณการ</span>
+                <span class="neon-tag">บาท (THB)</span>
+              </div>
+              <div>
+                <div class="neon-val num">฿${formatNumber(totalElecCost, 2)}<span class="unit">บาท</span></div>
+                <div class="neon-sub-line">คำนวณตามอัตราค่าไฟโรงพยาบาล</div>
+              </div>
+              <div class="neon-card-foot">
+                <span>เฉลี่ย <strong>฿${formatNumber(avgElecCostDay, 2)}</strong>/วัน</span>
+                <span>อุปกรณ์ปกติ <strong>${formatInt(emNormalCnt)}</strong></span>
+              </div>
+            </div>
+
+            <div class="neon-card nc-sky">
+              <div class="neon-card-top">
+                <span class="neon-card-label">${ICONS.bolt} อัตราค่าไฟ &amp; พลังงานจำเพาะ</span>
+                <span class="neon-tag">ต่อหน่วย</span>
+              </div>
+              <div>
+                <div class="neon-val num">฿${formatNumber(elecRate, 2)}<span class="unit">บ./kWh</span></div>
+                <div class="neon-sub-line">พลังงานจำเพาะ SEC: ${formatNumber(secRatio, 3)} kWh/ลบ.ม.</div>
+              </div>
+              <div class="neon-card-foot">
+                <span>ต้นทุนน้ำเฉลี่ย <strong>฿${formatNumber(waterRate, 2)}</strong>/ลบ.ม.</span>
+                <span>ตามเกณฑ์</span>
+              </div>
+            </div>
+
+            <div class="neon-card nc-teal">
+              <div class="neon-card-top">
+                <span class="neon-card-label">${ICONS.database} มูลค่าต้นทุนเดินระบบรวม</span>
+                <span class="neon-tag">Total Utility Cost</span>
+              </div>
+              <div>
+                <div class="neon-val num">฿${formatNumber(totalUtilityCost, 2)}<span class="unit">บาท</span></div>
+                <div class="neon-sub-line">รวมค่าน้ำประปาและพลังงานไฟฟ้าทั้งหมด</div>
+              </div>
+              <div class="neon-card-foot">
+                <span>น้ำ <strong style="color:#22D3EE;">฿${formatNumber(estWaterCost, 0)}</strong></span>
+                <span>ไฟ <strong style="color:#FBBF24;">฿${formatNumber(totalElecCost, 0)}</strong></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- SECTION 3: DRINKING WATER 2563 & EQUIPMENT READINESS STRIP -->
+          <div class="exec-eco-strip">
+            <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+              <span class="gc-emblem">${ICONS.glassWater}</span>
+              <div>
+                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                  <strong style="font-family:var(--font-display);font-size:14.5px;">3. มาตรฐานคุณภาพน้ำประปาดื่มได้ 2563 &amp; ความพร้อมเครื่องจักร (Drinking Water &amp; Equipment)</strong>
+                  <span class="badge badge-mint">DOH 2563 STANDARD</span>
+                </div>
+                <div style="font-size:12px;color:var(--text-muted);margin-top:2px;">
+                  น้ำประปาดื่มได้ครบ 21+1 พารามิเตอร์: ผ่านเกณฑ์ <strong style="color:#34D399;">${dwRate !== null ? `${formatNumber(dwRate, 1)}%` : 'พร้อมบันทึก'}</strong> (${formatInt(dwPass)}/${formatInt(dw.length)} ตัวอย่าง) • เครื่องจักรทำงานปกติ <strong style="color:#38BDF8;">${miRate !== null ? `${formatNumber(miRate, 1)}%` : 'พร้อมบันทึก'}</strong> (${formatInt(miOk)}/${formatInt(mi.length)} ครั้ง)
+                </div>
+              </div>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;" class="no-print">
+              <button type="button" class="btn btn-outline btn-sm" data-action="goto-route" data-route="drinking_water_quality">${ICONS.glassWater} ตรวจน้ำประปาดื่มได้ 2563</button>
+              <button type="button" class="btn btn-outline btn-sm" data-action="goto-route" data-route="machine_inspections">${ICONS.wrench} ตรวจเครื่องจักร</button>
+            </div>
+          </div>
+
+          <!-- 6 SYMMETRICAL MODULE QUICK-LAUNCH CARDS -->
           <div class="portal-cards-grid">
             ${portalCards.map((c) => `
               <div class="portal-mod-card ${c.color}">
                 <div class="portal-mod-head">
                   <div class="portal-mod-icon ${c.color}">${c.icon}</div>
-                  <span class="badge badge-mint"><span class="status-dot online" style="width:6px;height:6px;box-shadow:none;"></span> ออนไลน์ (${c.count})</span>
+                  <span class="badge badge-mint"><span class="status-dot online" style="width:6px;height:6px;box-shadow:none;"></span> ออนไลน์ (${formatInt(c.count)})</span>
                 </div>
                 <div>
                   <div class="portal-mod-title">${escapeHtml(c.title)}</div>
@@ -3985,99 +5289,6 @@
               </div>
             `).join('')}
           </div>
-        `;
-
-        const alertHtml = failCount > 0 ? `
-          <div class="alert-box alert-error" style="margin-bottom:18px;">
-            ${ICONS.alert}
-            <div style="flex:1;">
-              <strong>แจ้งเตือนคุณภาพน้ำไม่ผ่านเกณฑ์ ${failCount} รายการ</strong> ในช่วงเวลาที่เลือก กรุณาตรวจสอบและบันทึกการดำเนินการแก้ไข
-            </div>
-            <button type="button" class="btn btn-danger btn-sm" data-action="goto-route" data-route="water_quality">ดูรายการ</button>
-          </div>
-        ` : '';
-
-        const mc = document.getElementById('mainContent');
-        mc.innerHTML = `
-          <!-- Emerald-to-Blue Hero Greeting Banner (Image 1 & 2) -->
-          <div class="portal-hero">
-            <div class="portal-hero-left">
-              <div class="portal-hero-kicker">${escapeHtml(state.settings.hospital_name)} &bull; HOSPITAL WATER MANAGEMENT SYSTEM</div>
-              <h2 class="portal-hero-title">สวัสดี, ${escapeHtml(state.profile.username || state.profile.full_name)}</h2>
-              <div class="portal-hero-sub">${escapeHtml(state.settings.department_name)} — ${escapeHtml(roleLabel)}</div>
-            </div>
-            <div class="portal-hero-actions">
-              <span class="btn hero-glass-btn btn-sm" style="cursor:default;">${ICONS.calendar} ปี พ.ศ. ${thaiYear}</span>
-              <button type="button" class="btn hero-glass-btn btn-sm" data-action="recheck-db">${ICONS.refresh} ตรวจสอบฐานข้อมูล</button>
-              <button type="button" class="btn hero-glass-btn btn-sm" data-action="goto-route" data-route="reports">${ICONS.report} รายงานสรุป</button>
-              ${canWriteOps() ? `<button type="button" class="btn hero-white-btn btn-sm" data-action="open-autogen" data-module="water_meters">${ICONS.zap} บันทึกอัตโนมัติประจำวัน</button>` : ''}
-            </div>
-          </div>
-
-          ${alertHtml}
-
-          <!-- 4 Colorful KPI Cards -->
-          <div class="kpi-grid">
-            <div class="kpi-card blue">
-              <div class="kpi-top">
-                <div>
-                  <div class="kpi-label">ปริมาณการใช้น้ำรวม</div>
-                  <div class="kpi-value num">${formatNumber(totalWater, 1)} <span style="font-size:14px;font-weight:500;">ลบ.ม.</span></div>
-                </div>
-                <div class="kpi-icon blue">${ICONS.droplet}</div>
-              </div>
-              <div class="kpi-sub">
-                <span class="badge badge-blue">${wm.length} รายการ</span>
-                <span>ค่าน้ำประมาณ ${formatNumber(totalWater * Number(state.settings.water_unit_rate || 0), 0)} บ.</span>
-              </div>
-            </div>
-
-            <div class="kpi-card orange">
-              <div class="kpi-top">
-                <div>
-                  <div class="kpi-label">การใช้ไฟฟ้าโรงสูบน้ำ</div>
-                  <div class="kpi-value num">${formatNumber(totalKwh, 1)} <span style="font-size:14px;font-weight:500;">kWh</span></div>
-                </div>
-                <div class="kpi-icon orange">${ICONS.bolt}</div>
-              </div>
-              <div class="kpi-sub">
-                <span class="badge badge-orange">${em.length} รายการ</span>
-                <span>ค่าไฟประมาณ ${formatNumber(totalElecCost, 0)} บาท</span>
-              </div>
-            </div>
-
-            <div class="kpi-card mint">
-              <div class="kpi-top">
-                <div>
-                  <div class="kpi-label">คลอรีนอิสระคงเหลือเฉลี่ย</div>
-                  <div class="kpi-value num">${avgCl !== null ? formatNumber(avgCl, 2) : '-'} <span style="font-size:14px;font-weight:500;">mg/L</span></div>
-                </div>
-                <div class="kpi-icon mint">${ICONS.checkShield}</div>
-              </div>
-              <div class="kpi-sub">
-                <span class="badge ${passRate === null ? 'badge-muted' : (passRate >= 90 ? 'badge-mint' : 'badge-orange')}">
-                  ผ่านเกณฑ์ ${passRate !== null ? `${formatNumber(passRate, 1)}%` : 'ยังไม่มีข้อมูล'}
-                </span>
-                <span>ตรวจ ${wq.length} ครั้ง</span>
-              </div>
-            </div>
-
-            <div class="kpi-card purple">
-              <div class="kpi-top">
-                <div>
-                  <div class="kpi-label">คลอรีน &amp; ตรวจเครื่องจักร</div>
-                  <div class="kpi-value num">${formatNumber(totalDosingL, 1)} <span style="font-size:14px;font-weight:500;">ลิตร</span></div>
-                </div>
-                <div class="kpi-icon purple">${ICONS.flask}</div>
-              </div>
-              <div class="kpi-sub">
-                <span class="badge badge-purple">ผสม &amp; เติม ${totalClOps} ครั้ง</span>
-                <span>เครื่องจักร ${mi.length} ครั้ง</span>
-              </div>
-            </div>
-          </div>
-
-          ${portalGridHtml}
 
           <!-- 4 Interactive Charts -->
           <div class="charts-grid">
@@ -4149,6 +5360,14 @@
             </div>
           </div>
         `;
+
+        document.getElementById('dashQuickJump')?.addEventListener('change', (e) => {
+          if (e.target.value) navigateTo(e.target.value);
+        });
+        document.getElementById('dashPeriodSelect')?.addEventListener('change', (e) => {
+          state.dashboardPeriod = e.target.value;
+          renderDashboard();
+        });
 
         renderDashboardCharts(wm, em, wq, { passCount, warnCount, failCount });
       }
@@ -4291,14 +5510,27 @@
         const schema = MODULE_SCHEMAS[moduleKey];
         const dynFields = state.customFields.filter((f) => f.target_module === moduleKey);
 
-        const allFetchedRows = await fetchAllActiveRows(schema.table, {
-          ascending: false,
-          maxRows: 4000,
-          dateFrom: state.filters.dateFrom || '',
-          dateTo: state.filters.dateTo || '',
-          eqField: schema.extraFilterField || '',
-          eqVal: state.filters.extraFilter || 'all',
-        });
+        let allFetchedRows = [];
+        let missingTableErr = '';
+        try {
+          allFetchedRows = await fetchAllActiveRows(schema.table, {
+            ascending: false,
+            maxRows: 4000,
+            dateFrom: state.filters.dateFrom || '',
+            dateTo: state.filters.dateTo || '',
+            eqField: schema.extraFilterField || '',
+            eqVal: state.filters.extraFilter || 'all',
+          });
+          if (moduleKey === 'drinking_water_quality') state.dwTableMissing = false;
+        } catch (err) {
+          if (moduleKey === 'drinking_water_quality') {
+            missingTableErr = err.message || 'ไม่พบตาราง drinking_water_quality ใน Supabase';
+            state.dwTableMissing = true;
+            allFetchedRows = [];
+          } else {
+            throw err;
+          }
+        }
 
         let rows = allFetchedRows;
         const q = (state.filters.search || '').trim().toLowerCase();
@@ -4361,6 +5593,29 @@
                 <div style="font-size:12.5px;">ค่าเริ่มต้นเลือก 2 จุดหลัก (ตึก 9 ชั้น ปลายท่อหน้าอาคารซักรีด + ตึกชินกุง ปลายท่อหน้าคลินิกบริการ) และคลิกเลือกเพิ่มได้ครบทั้ง 8 จุดปลายท่อ</div>
               </div>
               <button type="button" class="btn btn-autogen btn-sm" data-action="open-wq-backfill">${ICONS.zap} เปิดบันทึกย้อนหลัง 3 ครั้ง/สัปดาห์</button>
+            </div>
+          `;
+        } else if (moduleKey === 'drinking_water_quality') {
+          const setupWarn = missingTableErr ? `
+            <div class="alert-box alert-warn" style="margin-bottom:14px;">
+              ${ICONS.alert}
+              <div>
+                <strong>ยังไม่ได้สร้างตาราง <code>drinking_water_quality</code> ใน Supabase:</strong> กรุณานำไฟล์ <code>supabase/05_drinking_water_quality.sql</code> ไปรันใน Supabase SQL Editor 1 ครั้ง เพื่อเปิดใช้งานการบันทึกผลตรวจจริงลงฐานข้อมูล (${escapeHtml(missingTableErr)}) — ด้านล่างสามารถเปิดดูตารางเกณฑ์มาตรฐานครบ 22 พารามิเตอร์ได้ทันที
+              </div>
+            </div>
+          ` : '';
+          waterDailyBannerHtml = `
+            ${setupWarn}
+            <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:12px;" class="no-print">
+              <div class="dw-subtabs" style="margin-bottom:0;">
+                <button type="button" class="dw-subtab ${state.dwViewTab !== 'standards' ? 'active' : ''}" data-action="dw-set-tab" data-tab="records">
+                  📋 ผลตรวจคุณภาพน้ำประปาดื่มได้ (${rows.length})
+                </button>
+                <button type="button" class="dw-subtab ${state.dwViewTab === 'standards' ? 'active' : ''}" data-action="dw-set-tab" data-tab="standards">
+                  📜 เกณฑ์มาตรฐานกรมอนามัย พ.ศ. 2563 (ครบ 22 พารามิเตอร์)
+                </button>
+              </div>
+              <span class="badge badge-blue" style="padding:6px 12px;">อ้างอิง: ประกาศกรมอนามัย พ.ศ. 2563 (21 บังคับ + 1 คลอรีนเฝ้าระวัง)</span>
             </div>
           `;
         } else if (moduleKey === 'chlorine_mixing') {
@@ -4471,6 +5726,14 @@
 
         const mc = document.getElementById('mainContent');
         const thaiYearNow = new Date().getFullYear() + 543;
+        if (moduleKey === 'drinking_water_quality' && state.dwViewTab === 'standards') {
+          mc.innerHTML = `
+            ${summaryHtml}
+            ${waterDailyBannerHtml}
+            ${renderDrinkingWaterStandardsTableHtml()}
+          `;
+          return;
+        }
         mc.innerHTML = `
           ${summaryHtml}
           ${waterDailyBannerHtml}
@@ -4629,6 +5892,18 @@
             <div class="kpi-card blue"><div class="kpi-label">เกณฑ์ Cl อิสระ (ปลายทาง)</div><div class="kpi-value num" style="font-size:20px;">${state.settings.cl_min_mgl}–${state.settings.cl_max_mgl} mg/L</div></div>
           </div>`;
         }
+        if (moduleKey === 'drinking_water_quality') {
+          const pass = rows.filter((r) => r.overall_status === 'pass').length;
+          const warn = rows.filter((r) => r.overall_status === 'warning').length;
+          const fail = rows.filter((r) => r.overall_status === 'fail').length;
+          const rate = rows.length ? (pass / rows.length) * 100 : 0;
+          return `<div class="kpi-grid">
+            <div class="kpi-card mint"><div class="kpi-label">ผ่านเกณฑ์กรมอนามัย 2563</div><div class="kpi-value num">${pass} <span style="font-size:14px;">(${formatNumber(rate, 1)}%)</span></div></div>
+            <div class="kpi-card orange"><div class="kpi-label">เฝ้าระวังคลอรีนปลายท่อ</div><div class="kpi-value num">${warn}</div></div>
+            <div class="kpi-card purple"><div class="kpi-label">ไม่ผ่านเกณฑ์มาตรฐาน</div><div class="kpi-value num" style="color:var(--danger);">${fail}</div></div>
+            <div class="kpi-card blue"><div class="kpi-label">เกณฑ์มาตรฐานน้ำดื่ม</div><div class="kpi-value num" style="font-size:18px;">21 + 1 พารามิเตอร์</div><div class="kpi-sub">ประกาศกรมอนามัย พ.ศ. 2563</div></div>
+          </div>`;
+        }
         if (moduleKey === 'machine_inspections') {
           const ok = rows.filter((r) => r.machine_status === 'ทำงานปกติ').length;
           const warn = rows.filter((r) => r.machine_status === 'เฝ้าระวัง').length;
@@ -4681,6 +5956,18 @@
           <div class="cl-section-divider" style="margin-top:0;">🧪 ส่วนที่ 1: ข้อมูลการผสมสารละลายคลอรีน</div>
         ` : '';
 
+        const dwQuickBarHtml = moduleKey === 'drinking_water_quality' ? `
+          <div class="form-group form-span-full" style="margin-bottom:2px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:10px 12px;border-radius:10px;background:var(--surface-2);border:1px solid var(--border);">
+              <span style="font-size:12.5px;color:var(--text-secondary);"><strong>เกณฑ์กรมอนามัย พ.ศ. 2563:</strong> กรอกเฉพาะพารามิเตอร์ที่ตรวจ หรือกดปุ่มเติมค่ามาตรฐานปกติแล้วแก้ไขเฉพาะตัวที่ต่างจากใบผลแล็บ</span>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <button type="button" id="btnDwFillNormal" class="btn btn-mint btn-sm">✨ เติมค่าปกติครบ 22 พารามิเตอร์</button>
+                <button type="button" id="btnDwClearParams" class="btn btn-outline btn-sm">ล้างค่าตัวเลขทั้งหมด</button>
+              </div>
+            </div>
+          </div>
+        ` : '';
+
         const fieldHtml = schema.fields.map((f) => {
           let val = isEdit ? existingRow[f.key] : (f.default ?? '');
           if (f.key === 'recorded_at') val = toLocalDateTimeInput(isEdit ? existingRow.recorded_at : null);
@@ -4694,6 +5981,10 @@
             else if (f.key === 'water_volume_liters') val = matchedStation.waterL;
           }
 
+          const sectionBar = f.sectionHeader
+            ? `<div class="dw-cat-header ${f.sectionTone || ''}"><span>${escapeHtml(f.sectionHeader)}</span></div>`
+            : '';
+          const stdBadge = f.stdRule ? `<span class="dw-std-pill">${escapeHtml(f.stdRule)}</span>` : '';
           const spanClass = f.full ? 'form-span-full' : '';
           const reqStar = f.required ? '<span class="req">*</span>' : '';
           const suggList = f.dynamicStations ? clStations.map((s) => s.code) : f.suggestions;
@@ -4709,21 +6000,24 @@
               return `<option value="${escapeHtml(ov)}" ${String(val) === String(ov) ? 'selected' : ''}>${escapeHtml(ol)}</option>`;
             }).join('');
             return `
+              ${sectionBar}
               <div class="form-group ${spanClass}">
-                <label class="form-label" for="fld_${f.key}">${escapeHtml(f.label)} ${reqStar}</label>
+                <label class="form-label" for="fld_${f.key}">${escapeHtml(f.label)} ${reqStar}${stdBadge}</label>
                 <select id="fld_${f.key}" name="${f.key}" class="select" ${f.required ? 'required' : ''}>${opts}</select>
               </div>`;
           }
           if (f.type === 'textarea') {
             return `
+              ${sectionBar}
               <div class="form-group ${spanClass}">
-                <label class="form-label" for="fld_${f.key}">${escapeHtml(f.label)} ${reqStar}</label>
+                <label class="form-label" for="fld_${f.key}">${escapeHtml(f.label)} ${reqStar}${stdBadge}</label>
                 <textarea id="fld_${f.key}" name="${f.key}" class="textarea" placeholder="${escapeHtml(f.placeholder || '')}" ${f.required ? 'required' : ''}>${escapeHtml(val ?? '')}</textarea>
               </div>`;
           }
           return `
+            ${sectionBar}
             <div class="form-group ${spanClass}">
-              <label class="form-label" for="fld_${f.key}">${escapeHtml(f.label)} ${reqStar}</label>
+              <label class="form-label" for="fld_${f.key}">${escapeHtml(f.label)} ${reqStar}${stdBadge}</label>
               <input id="fld_${f.key}" name="${f.key}" class="input" type="${f.type}"
                 ${f.step ? `step="${f.step}"` : ''} ${f.min !== undefined ? `min="${f.min}"` : ''} ${f.max !== undefined ? `max="${f.max}"` : ''}
                 ${f.required ? 'required' : ''} ${listId ? `list="${listId}"` : ''}
@@ -4800,16 +6094,17 @@
             <form id="recordForm" class="form-grid" data-module="${moduleKey}" data-id="${isEdit ? escapeHtml(existingRow.id) : ''}">
               <div id="liveCalcBanner" class="calc-banner form-span-full hidden"></div>
               ${stationQuickPickerHtml}
+              ${dwQuickBarHtml}
               ${fieldHtml}
               ${extraSchemaHtml}
               ${customFieldsHtml}
               <div class="form-group form-span-full" style="border-top:1px solid var(--border);padding-top:14px;">
-                <label class="form-label" for="fld_photo_file">แนบภาพถ่ายหลักฐาน / หน้าปัดมิเตอร์ / ชุดทดสอบ (อัปโหลดสู่ Supabase Storage, สูงสุด 5 MB)</label>
+                <label class="form-label" for="fld_photo_file">แนบไฟล์ผลแล็บ PDF / ภาพถ่ายหลักฐาน / ชุดทดสอบ (อัปโหลดสู่ Supabase Storage, สูงสุด 5 MB)</label>
                 <input id="fld_photo_file" class="input" type="file" accept="image/*,application/pdf" />
                 ${isEdit && safeUrl(existingRow.photo_url) ? `
                   <div style="margin-top:8px;display:flex;align-items:center;gap:10px;">
                     <img src="${escapeHtml(safeUrl(existingRow.photo_url))}" alt="ภาพเดิม" style="width:56px;height:56px;object-fit:cover;border-radius:8px;border:1px solid var(--border);" />
-                    <span class="form-hint">มีภาพหลักฐานเดิมอยู่แล้ว (อัปโหลดใหม่เพื่อแทนที่)</span>
+                    <span class="form-hint">มีไฟล์หลักฐานเดิมอยู่แล้ว (อัปโหลดใหม่เพื่อแทนที่)</span>
                   </div>` : ''}
                 <input type="hidden" id="fld_existing_photo" value="${isEdit ? escapeHtml(existingRow.photo_url || '') : ''}" />
               </div>
@@ -4818,7 +6113,8 @@
           `
             <button type="button" class="btn btn-outline" data-action="close-modal" data-target="mainModal">ยกเลิก</button>
             <button type="submit" form="recordForm" class="btn btn-primary">${ICONS.check} ${isEdit ? 'บันทึกการแก้ไข' : 'บันทึกข้อมูลลงฐานข้อมูล'}</button>
-          `
+          `,
+          moduleKey === 'drinking_water_quality' ? 'xl' : false
         );
 
         wireLiveFormCalculations(moduleKey, isEdit);
@@ -5026,6 +6322,70 @@
             .forEach((k) => document.getElementById(`fld_${k}`)?.addEventListener('input', evaluate));
           evaluate();
         }
+
+        if (moduleKey === 'drinking_water_quality') {
+          const stds = getDrinkingWaterStandards();
+          const evaluateDw = () => {
+            const draft = {};
+            stds.forEach((st) => {
+              const el = document.getElementById(`fld_${st.param_key}`);
+              if (!el) return;
+              draft[st.param_key] = st.isBio ? el.value : (el.value === '' ? null : Number(el.value));
+            });
+            const ev = evaluateDrinkingWaterRecord(draft);
+
+            // Highlight individual input borders pass/warn/fail
+            ev.details.forEach((d) => {
+              const el = document.getElementById(`fld_${d.param_key}`);
+              if (!el) return;
+              el.classList.remove('dw-input-pass', 'dw-input-warn', 'dw-input-fail');
+              if (d.status === 'fail') el.classList.add('dw-input-fail');
+              else if (d.status === 'warning') el.classList.add('dw-input-warn');
+              else if (d.status === 'pass') el.classList.add('dw-input-pass');
+            });
+
+            const ovEl = document.getElementById('fld_overall_status');
+            if (ovEl) ovEl.value = ev.overall;
+            const fpEl = document.getElementById('fld_failed_params');
+            if (fpEl) fpEl.value = ev.failedText;
+
+            banner.classList.remove('hidden');
+            if (ev.tested === 0) {
+              banner.innerHTML = '<span>กรอกผลการตรวจแต่ละพารามิเตอร์ ระบบจะเทียบเกณฑ์กรมอนามัย พ.ศ. 2563 ให้อัตโนมัติ</span><span class="badge badge-blue">ยังไม่ได้กรอกผล</span>';
+            } else if (ev.overall === 'pass') {
+              banner.innerHTML = `<span>ประเมินตามเกณฑ์กรมอนามัย พ.ศ. 2563: <strong>ผ่านครบ ${ev.passed} / ${ev.tested} พารามิเตอร์ที่ตรวจ</strong></span><span class="badge badge-mint">${ICONS.check} ผ่านเกณฑ์น้ำประปาดื่มได้</span>`;
+            } else {
+              banner.innerHTML = `<span>ผ่าน ${ev.passed}/${ev.tested} พารามิเตอร์ • พบค่าเกินเกณฑ์: <strong>${escapeHtml(ev.failedText)}</strong></span><span class="badge ${ev.overall === 'fail' ? 'badge-danger' : 'badge-orange'}">${ev.overall === 'fail' ? 'ไม่ผ่านเกณฑ์ 2563' : 'เฝ้าระวังคลอรีนปลายท่อ'}</span>`;
+            }
+          };
+
+          stds.forEach((st) => {
+            const el = document.getElementById(`fld_${st.param_key}`);
+            el?.addEventListener('input', evaluateDw);
+            el?.addEventListener('change', evaluateDw);
+          });
+
+          document.getElementById('btnDwFillNormal')?.addEventListener('click', () => {
+            stds.forEach((st) => {
+              const el = document.getElementById(`fld_${st.param_key}`);
+              if (!el) return;
+              el.value = st.typical;
+            });
+            evaluateDw();
+            showToast('เติมค่ามาตรฐานปกติครบทั้ง 22 พารามิเตอร์แล้ว (ปรับแก้ตามใบผลแล็บได้เลย)', 'info', 3000);
+          });
+
+          document.getElementById('btnDwClearParams')?.addEventListener('click', () => {
+            stds.forEach((st) => {
+              const el = document.getElementById(`fld_${st.param_key}`);
+              if (!el) return;
+              el.value = st.isBio ? 'ไม่ได้ตรวจ' : '';
+            });
+            evaluateDw();
+          });
+
+          evaluateDw();
+        }
       }
 
       async function handleRecordSubmit(e, moduleKey, recordId) {
@@ -5058,6 +6418,14 @@
           if (el.value !== '') extraFields[key] = el.type === 'number' ? Number(el.value) : el.value.trim();
         });
         payload.extra_fields = extraFields;
+
+        if (moduleKey === 'drinking_water_quality') {
+          const ev = evaluateDrinkingWaterRecord(payload);
+          payload.tested_params_count = ev.tested;
+          payload.passed_params_count = ev.passed;
+          payload.failed_params = ev.failedText || null;
+          if (!payload.overall_status) payload.overall_status = ev.overall;
+        }
 
         showLoading(recordId ? 'กำลังบันทึกการแก้ไข...' : 'กำลังบันทึกข้อมูลลง Supabase...');
         try {
@@ -5095,6 +6463,78 @@
         const row = state.currentRows.find((r) => r.id === recordId);
         if (!row) return;
         const dynFields = state.customFields.filter((f) => f.target_module === moduleKey);
+
+        if (moduleKey === 'drinking_water_quality') {
+          const ev = evaluateDrinkingWaterRecord(row);
+          const photo = safeUrl(row.photo_url);
+          const ovMap = { pass: ['badge-mint', '✓ ผ่านเกณฑ์มาตรฐานกรมอนามัย 2563'], warning: ['badge-orange', '⚠ เฝ้าระวังคลอรีนปลายท่อ'], fail: ['badge-danger', '✕ ไม่ผ่านเกณฑ์มาตรฐาน'] };
+          const [ovCls, ovTxt] = ovMap[row.overall_status] || ['badge-muted', row.overall_status];
+          openModal(
+            `ใบรายงานผลตรวจคุณภาพน้ำประปาดื่มได้ — ${row.sampling_point}`,
+            `
+              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding:12px 14px;border-radius:12px;background:var(--surface-2);border:1px solid var(--border);margin-bottom:14px;">
+                <div>
+                  <div style="font-family:var(--font-display);font-weight:700;font-size:15px;">${escapeHtml(row.sampling_point)}</div>
+                  <div style="font-size:12.5px;color:var(--text-muted);">${escapeHtml(row.water_source || '-')} • รหัสตัวอย่าง: ${escapeHtml(row.sample_code || '-')} • ${escapeHtml(row.inspection_round || '-')}</div>
+                  <div style="font-size:12px;color:var(--text-muted);">วันที่ตรวจ: ${escapeHtml(formatDateTime(row.recorded_at))} • ห้องปฏิบัติการ: ${escapeHtml(row.lab_name || '-')}</div>
+                </div>
+                <div style="text-align:right;">
+                  <span class="badge ${ovCls}" style="padding:6px 12px;font-size:12.5px;">${ovTxt}</span>
+                  <div style="font-size:12px;color:var(--text-muted);margin-top:4px;">ผ่านเกณฑ์ <strong>${ev.passed} / ${ev.tested}</strong> พารามิเตอร์ที่ตรวจ</div>
+                </div>
+              </div>
+
+              <div class="table-wrap" style="max-height:420px;overflow-y:auto;">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>หมวด / พารามิเตอร์</th>
+                      <th>ผลตรวจวิเคราะห์</th>
+                      <th>เกณฑ์กรมอนามัย 2563</th>
+                      <th>ผลประเมิน</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    ${ev.details.map((d) => {
+                      const valDisp = d.status === 'na' ? '-' : (d.isBio ? d.value : `${d.value} ${d.unit}`);
+                      const stBadge = d.status === 'pass'
+                        ? '<span class="badge badge-mint">✓ ผ่าน</span>'
+                        : (d.status === 'fail'
+                          ? '<span class="badge badge-danger">✕ ไม่ผ่าน</span>'
+                          : (d.status === 'warning'
+                            ? '<span class="badge badge-orange">⚠ เฝ้าระวัง</span>'
+                            : '<span class="badge badge-muted">ไม่ได้ตรวจ</span>'));
+                      return `
+                        <tr>
+                          <td><strong>${escapeHtml(d.name_th)}</strong> <span style="font-size:11.5px;color:var(--text-muted);">(${escapeHtml(d.name_en)})</span></td>
+                          <td class="num"><strong>${escapeHtml(valDisp)}</strong></td>
+                          <td style="font-size:12.5px;color:var(--text-secondary);">${escapeHtml(d.rule_text)}</td>
+                          <td>${stBadge}</td>
+                        </tr>
+                      `;
+                    }).join('')}
+                  </tbody>
+                </table>
+              </div>
+
+              ${row.corrective_action ? `<div class="alert-box alert-warn" style="margin-top:12px;">${ICONS.alert}<div><strong>การดำเนินการแก้ไข:</strong> ${escapeHtml(row.corrective_action)}</div></div>` : ''}
+              ${row.notes ? `<div style="margin-top:10px;font-size:13px;color:var(--text-secondary);"><strong>หมายเหตุ:</strong> ${escapeHtml(row.notes)}</div>` : ''}
+              <div style="padding:10px 0;font-size:12.5px;color:var(--text-muted);">
+                <div>ผู้บันทึก: <strong>${escapeHtml(row.created_by_name || '-')}</strong> • บันทึกเมื่อ ${escapeHtml(formatDateTime(row.created_at))}</div>
+              </div>
+              ${photo ? `
+                <div style="margin-top:8px;">
+                  <div class="form-label" style="margin-bottom:6px;">ไฟล์ผลแล็บ / ภาพหลักฐานจาก Supabase Storage</div>
+                  ${photo.toLowerCase().endsWith('.pdf')
+                    ? `<a class="btn btn-outline btn-sm" href="${escapeHtml(photo)}" target="_blank" rel="noopener noreferrer">เปิดไฟล์ PDF ใบรายงานผลแล็บ</a>`
+                    : `<a href="${escapeHtml(photo)}" target="_blank" rel="noopener noreferrer"><img src="${escapeHtml(photo)}" alt="หลักฐาน" style="max-height:300px;border-radius:12px;border:1px solid var(--border);" /></a>`}
+                </div>` : ''}
+            `,
+            `<button type="button" class="btn btn-outline no-print" data-action="print-report">${ICONS.printer} พิมพ์ใบรายงาน</button><button type="button" class="btn btn-primary" data-action="close-modal" data-target="mainModal">ปิด</button>`,
+            'xl'
+          );
+          return;
+        }
 
         const rowsHtml = schema.fields.map((f) => {
           let v = row[f.key];
@@ -5214,12 +6654,13 @@
         const fromIso = `${state.reportFrom}T00:00:00`;
         const toIso = `${state.reportTo}T23:59:59`;
 
-        const [wmRes, emRes, cmRes, cdRes, wqRes, miRes] = await Promise.all([
+        const [wmRes, emRes, cmRes, cdRes, wqRes, dwRes, miRes] = await Promise.all([
           state.supabase.from('water_meters').select('*').is('deleted_at', null).gte('recorded_at', fromIso).lte('recorded_at', toIso).order('recorded_at', { ascending: true }),
           state.supabase.from('electric_meters').select('*').is('deleted_at', null).gte('recorded_at', fromIso).lte('recorded_at', toIso).order('recorded_at', { ascending: true }),
           state.supabase.from('chlorine_mixing').select('*').is('deleted_at', null).gte('recorded_at', fromIso).lte('recorded_at', toIso).order('recorded_at', { ascending: true }),
           state.supabase.from('chlorine_dosing').select('*').is('deleted_at', null).gte('recorded_at', fromIso).lte('recorded_at', toIso).order('recorded_at', { ascending: true }),
           state.supabase.from('water_quality').select('*').is('deleted_at', null).gte('recorded_at', fromIso).lte('recorded_at', toIso).order('recorded_at', { ascending: true }),
+          state.supabase.from('drinking_water_quality').select('*').is('deleted_at', null).gte('recorded_at', fromIso).lte('recorded_at', toIso).order('recorded_at', { ascending: true }),
           state.supabase.from('machine_inspections').select('*').is('deleted_at', null).gte('recorded_at', fromIso).lte('recorded_at', toIso).order('recorded_at', { ascending: true }),
         ]);
 
@@ -5228,6 +6669,7 @@
         const cm = cmRes.data || [];
         const cd = cdRes.data || [];
         const wq = wqRes.data || [];
+        const dw = dwRes?.data || [];
         const mi = miRes?.data || [];
 
         const totalWater = wm.reduce((s, r) => s + Number(r.usage_m3 || 0), 0);
@@ -5245,10 +6687,13 @@
         const passRate = wq.length ? (passCount / wq.length) * 100 : 0;
         const avgCl = wq.length ? wq.reduce((s, r) => s + Number(r.residual_chlorine_mgl || 0), 0) / wq.length : 0;
         const avgPh = wq.length ? wq.reduce((s, r) => s + Number(r.ph_value || 0), 0) / wq.length : 0;
+        const dwPassCount = dw.filter((r) => r.overall_status === 'pass').length;
+        const dwFailCount = dw.filter((r) => r.overall_status !== 'pass').length;
+        const dwRate = dw.length ? (dwPassCount / dw.length) * 100 : 0;
         const miOkCount = mi.filter((r) => r.machine_status === 'ทำงานปกติ').length;
         const miRate = mi.length ? (miOkCount / mi.length) * 100 : 0;
 
-        state.reportSnapshot = { wm, em, cm, cd, wq, mi };
+        state.reportSnapshot = { wm, em, cm, cd, wq, dw, mi };
 
         const mc = document.getElementById('mainContent');
         mc.innerHTML = `
@@ -5339,13 +6784,19 @@
                       <td>บันทึกผสม-เติมรวม ${cm.length + cd.length} ครั้ง | ปั๊มแจ้งผิดปกติ/ปรับตั้ง ${clPumpIssues} ครั้ง</td>
                     </tr>
                     <tr>
-                      <td><strong>4. ระบบตรวจสอบคุณภาพน้ำ</strong></td>
+                      <td><strong>4. ระบบตรวจสอบคุณภาพน้ำ &amp; คลอรีน</strong></td>
                       <td class="num">${wq.length}</td>
                       <td class="num">ผ่านเกณฑ์ ${passCount}/${wq.length} (${formatNumber(passRate, 1)}%)</td>
                       <td>เฝ้าระวัง/ไม่ผ่านเกณฑ์ ${failRows.length} ครั้ง | Cl เฉลี่ย ${formatNumber(avgCl, 2)} mg/L</td>
                     </tr>
                     <tr>
-                      <td><strong>5. ระบบตรวจเช็คเครื่องจักร</strong></td>
+                      <td><strong>5. ระบบตรวจคุณภาพน้ำประปาดื่มได้ (กรมอนามัย 2563)</strong></td>
+                      <td class="num">${dw.length}</td>
+                      <td class="num">ผ่านเกณฑ์ ${dwPassCount}/${dw.length} (${formatNumber(dwRate, 1)}%)</td>
+                      <td>เฝ้าระวัง/ไม่ผ่านเกณฑ์ ${dwFailCount} ครั้ง (เทียบครบ 21+1 พารามิเตอร์)</td>
+                    </tr>
+                    <tr>
+                      <td><strong>6. ระบบตรวจเช็คเครื่องจักร</strong></td>
                       <td class="num">${mi.length}</td>
                       <td class="num">ปกติ ${miOkCount}/${mi.length} (${formatNumber(miRate, 1)}%)</td>
                       <td>แจ้งผิดปกติ/เฝ้าระวัง ${mi.length - miOkCount} ครั้ง</td>
@@ -5751,7 +7202,8 @@
           ['electric_meters', 'ระบบมิเตอร์ไฟฟ้า'],
           ['chlorine_mixing', 'ระบบผสม & เติมคลอรีน'],
           ['chlorine_dosing', 'ประวัติเติมคลอรีน (เดิม)'],
-          ['water_quality', 'ตรวจสอบคุณภาพน้ำ'],
+          ['water_quality', 'ตรวจสอบคุณภาพน้ำ & คลอรีน'],
+          ['drinking_water_quality', 'ตรวจคุณภาพน้ำประปาดื่มได้'],
           ['machine_inspections', 'ตรวจเช็คเครื่องจักร'],
           ['custom_records', 'ข้อมูลตารางเพิ่มเติม'],
         ];
@@ -6270,6 +7722,7 @@
             ['ผสมคลอรีน', st.chlorine_mixing ?? 0, 'purple'],
             ['เติมคลอรีน', st.chlorine_dosing ?? 0, 'mint'],
             ['ตรวจสอบคุณภาพน้ำ', st.water_quality ?? 0, 'mint'],
+            ['คุณภาพน้ำประปาดื่มได้', st.drinking_water_quality ?? 0, 'blue'],
             ['ตรวจเช็คเครื่องจักร', st.machine_inspections ?? 0, 'purple'],
             ['Audit Logs', st.audit_logs ?? 0, 'purple'],
             ['ตาราง/ฟิลด์เสริม', `${st.custom_tables ?? 0} / ${st.custom_fields ?? 0}`, 'orange'],
@@ -6329,7 +7782,8 @@
         try {
           const tableList = [
             'system_settings', 'user_profiles', 'water_meters', 'electric_meters',
-            'chlorine_mixing', 'chlorine_dosing', 'water_quality', 'machine_inspections',
+            'chlorine_mixing', 'chlorine_dosing', 'water_quality',
+            'drinking_water_quality', 'drinking_water_standards', 'machine_inspections',
             'custom_fields', 'custom_tables', 'custom_menus', 'custom_records',
           ];
           const results = await Promise.all(tableList.map((t) => state.supabase.from(t).select('*')));
@@ -6575,13 +8029,16 @@
 
       function openModal(title, bodyHtml, footHtml, size = false) {
         const dlg = document.getElementById('mainModal');
+        const bodyEl = document.getElementById('mainModalBody');
+        const keepScroll = dlg.open && document.getElementById('mainModalTitle').textContent === title ? bodyEl.scrollTop : 0;
         if (size === 'xl') dlg.className = 'modal modal-xl';
         else if (size === true || size === 'lg') dlg.className = 'modal modal-lg';
         else dlg.className = 'modal';
         document.getElementById('mainModalTitle').textContent = title;
-        document.getElementById('mainModalBody').innerHTML = bodyHtml;
+        bodyEl.innerHTML = bodyHtml;
         document.getElementById('mainModalFoot').innerHTML = footHtml;
         if (!dlg.open) dlg.showModal();
+        if (keepScroll > 0) bodyEl.scrollTop = keepScroll;
       }
 
       function openConfirmModal(title, bodyHtml, confirmLabel, btnClass, onConfirm) {
@@ -6740,6 +8197,23 @@
             { code: 'ตึกสนับสนุน 8 ชั้น (ปลายท่อชั้น 1)', point_type: 'ปลายทาง', cl: 0.35, ph: 7.23, turb: 0.74, temp: 27.5, tds: 141, core: false },
           ],
         },
+        drinking_water_quality: {
+          title: 'ระบบบันทึกผลตรวจคุณภาพน้ำประปาดื่มได้อัตโนมัติ (กรมอนามัย 2563)',
+          subtitle: 'สร้างข้อมูลผลตรวจครบทั้ง 21 พารามิเตอร์มาตรฐาน + คลอรีนอิสระเฝ้าระวัง ผ่านเกณฑ์กรมอนามัย พ.ศ. 2563',
+          scopes: [
+            { value: 'custom_selected', label: '🥤 เลือกจุดเก็บตัวอย่างน้ำดื่มจากรายการด้านล่าง' },
+            { value: 'all', label: '🥤 ครบทั้ง 6 จุดน้ำดื่มโรงพยาบาล' },
+            { value: 'db_only', label: '🗄️ เฉพาะจุดตรวจที่มีอยู่ในฐานข้อมูลแล้ว' },
+          ],
+          defaults: [
+            { code: 'ตู้กดน้ำดื่ม ตึกใหม่ OPD 5 ชั้น (ชั้น 1)', water_source: 'น้ำประปาดื่มได้ (หลังระบบกรอง/RO)', core: true },
+            { code: 'ตู้กดน้ำดื่ม ตึก 9 ชั้น (หน้าอาคารซักรีด)', water_source: 'น้ำประปาดื่มได้ (หลังระบบกรอง/RO)', core: true },
+            { code: 'ตู้กดน้ำดื่ม ตึกชินกุง (หน้าคลินิกบริการ)', water_source: 'น้ำประปาดื่มได้ (หลังระบบกรอง/RO)', core: true },
+            { code: 'จุดน้ำดื่มโรงครัวและโภชนาการ', water_source: 'น้ำประปาปลายท่อโรงพยาบาล', core: false },
+            { code: 'จุดน้ำดื่มหน่วยไตเทียม / RO', water_source: 'น้ำประปาดื่มได้ (หลังระบบกรอง/RO)', core: false },
+            { code: 'ตู้กดน้ำดื่ม ตึกสนับสนุน 8 ชั้น', water_source: 'ตู้กดน้ำดื่มเย็น-ร้อน (มีไส้กรอง UV/RO)', core: false },
+          ],
+        },
         machine_inspections: {
           title: 'ระบบบันทึกตรวจเช็คเครื่องจักรอัตโนมัติ',
           subtitle: 'คำนวณชั่วโมงทำงานสะสม แรงดัน กระแสไฟ และอุณหภูมิมอเตอร์ใกล้เคียงค่าเฉลี่ยจริงในฐานข้อมูล',
@@ -6853,6 +8327,8 @@
         wqSelectedPoints: ['ตึก 9 ชั้น (ปลายท่อหน้าอาคารซักรีด)', 'ตึกชินกุง (ปลายท่อหน้าคลินิกบริการ)'],
         // Unified Chlorine Mixing & Dosing selected stations (loaded dynamically from getChlorineStations)
         clSelectedStations: ['จุดที่ 1 ตึก 9 ชั้น', 'จุดที่ 2 ตึกชินกุง'],
+        // Drinking Water Quality (DOH 2563) selected sampling points
+        dwSelectedPoints: ['ตู้กดน้ำดื่ม ตึกใหม่ OPD 5 ชั้น (ชั้น 1)', 'ตู้กดน้ำดื่ม ตึก 9 ชั้น (หน้าอาคารซักรีด)', 'ตู้กดน้ำดื่ม ตึกชินกุง (หน้าคลินิกบริการ)'],
         wqBackfillStart: '2023-10-01',
         wqBackfillEnd: '2026-12-16',
         wqPerWeek: 3,
@@ -6914,7 +8390,7 @@
           if (moduleKey === 'water_meters' || moduleKey === 'electric_meters') return r.meter_code;
           if (moduleKey === 'chlorine_mixing') return r.tank_name;
           if (moduleKey === 'chlorine_dosing') return r.dosing_point;
-          if (moduleKey === 'water_quality') return r.sampling_point;
+          if (moduleKey === 'water_quality' || moduleKey === 'drinking_water_quality') return r.sampling_point;
           if (moduleKey === 'machine_inspections') return r.machine_code;
           return 'default';
         };
@@ -7013,6 +8489,9 @@
           const avgCl = clVals.length ? clVals.reduce((a, b) => a + b, 0) / clVals.length : 0;
           const avgPh = phVals.length ? phVals.reduce((a, b) => a + b, 0) / phVals.length : 0;
           summary = `คำนวณจากฐานข้อมูลจริง ${rows.length} รายการ • เฉลี่ย Cl ${formatNumber(avgCl, 2)} mg/L | pH ${formatNumber(avgPh, 2)}`;
+        } else if (moduleKey === 'drinking_water_quality') {
+          const passCnt = rows.filter((r) => r.overall_status === 'pass').length;
+          summary = `ฐานข้อมูลน้ำดื่ม ${rows.length} รายการ (ผ่านเกณฑ์ 2563: ${passCnt} รายการ) • ครบ 21+1 พารามิเตอร์`;
         } else if (moduleKey === 'chlorine_mixing') {
           summary = `คำนวณจากฐานข้อมูลจริง ${rows.length} รายการ (${byTarget.size} จุดผสม-เติม) • คำนวณทั้งสูตรผสมและปริมาณเติมคลอรีนอัตโนมัติ`;
         } else if (moduleKey === 'machine_inspections') {
@@ -7057,6 +8536,9 @@
           if (scope === 'main_only') list = list.filter((d) => d.group === 'main');
           else if (scope === 'pumps_all') list = list.filter((d) => d.group === 'main' || d.group === 'pump');
           else if (scope === 'buildings_all') list = list.filter((d) => d.group === 'building');
+        } else if (moduleKey === 'drinking_water_quality') {
+          const selSet = new Set(agState.dwSelectedPoints || []);
+          list = list.filter((d) => selSet.has(d.code));
         } else if (moduleKey === 'chlorine_mixing') {
           const selSet = new Set(agState.clSelectedStations || []);
           list = list.filter((d) => selSet.has(d.code));
@@ -7664,6 +9146,45 @@
                   overall_status: computeWaterQualityStatus(cl, ph, turb, pt),
                   notes: autoNote,
                 });
+              } else if (mod === 'drinking_water_quality') {
+                const dwRec = {
+                  _day: dayStr, _shift: sh.key, _time: timeStr,
+                  recorded_at: iso,
+                  sample_code: `DW-${Number(dayStr.slice(0, 4)) + 543}-${dayStr.slice(5, 7)}${dayStr.slice(8, 10)}-${tIdx + 1}`,
+                  sampling_point: t.code,
+                  water_source: st?.latest?.water_source || t.water_source || 'น้ำประปาดื่มได้ (หลังระบบกรอง/RO)',
+                  lab_name: st?.latest?.lab_name || 'ห้องปฏิบัติการกลุ่มงานอาชีวเวชกรรมและสิ่งแวดล้อม',
+                  inspection_round: 'ตรวจประจำไตรมาส',
+                  apparent_color_ptco: Number(Math.min(10, jitterValue(2.2, Math.max(vPct, 12), 1, 0.5)).toFixed(1)),
+                  turbidity_ntu: Number(Math.min(2.5, jitterValue(0.45, Math.max(vPct, 12), 2, 0.1)).toFixed(2)),
+                  ph_value: Number(Math.min(7.8, Math.max(6.8, jitterValue(7.22, Math.min(vPct, 2.5), 2, 6.8))).toFixed(2)),
+                  tds_mgl: Math.round(Math.min(350, jitterValue(118, vPct, 0, 40))),
+                  hardness_mgl: Number(Math.min(180, jitterValue(66, vPct, 1, 20)).toFixed(1)),
+                  sulfate_mgl: Number(Math.min(120, jitterValue(18, vPct, 1, 5)).toFixed(1)),
+                  chloride_mgl: Number(Math.min(120, jitterValue(24, vPct, 1, 6)).toFixed(1)),
+                  nitrate_mgl: Number(Math.min(15, jitterValue(2.4, vPct, 2, 0.3)).toFixed(2)),
+                  nitrite_mgl: Number(Math.min(0.5, jitterValue(0.018, vPct, 3, 0.002)).toFixed(3)),
+                  fluoride_mgl: Number(Math.min(0.55, jitterValue(0.18, vPct, 2, 0.05)).toFixed(2)),
+                  iron_mgl: Number(Math.min(0.18, jitterValue(0.038, vPct, 3, 0.005)).toFixed(3)),
+                  manganese_mgl: Number(Math.min(0.15, jitterValue(0.018, vPct, 3, 0.002)).toFixed(3)),
+                  copper_mgl: Number(Math.min(0.3, jitterValue(0.025, vPct, 3, 0.005)).toFixed(3)),
+                  zinc_mgl: Number(Math.min(0.8, jitterValue(0.075, vPct, 3, 0.01)).toFixed(3)),
+                  lead_mgl: Number(Math.min(0.005, jitterValue(0.001, vPct, 4, 0.0002)).toFixed(4)),
+                  chromium_mgl: Number(Math.min(0.01, jitterValue(0.002, vPct, 4, 0.0005)).toFixed(4)),
+                  cadmium_mgl: Number(Math.min(0.001, jitterValue(0.0002, vPct, 4, 0.0001)).toFixed(4)),
+                  arsenic_mgl: Number(Math.min(0.004, jitterValue(0.001, vPct, 4, 0.0002)).toFixed(4)),
+                  mercury_mgl: Number(Math.min(0.0004, jitterValue(0.0001, vPct, 4, 0.0001)).toFixed(4)),
+                  total_coliform_status: 'ไม่พบ (< 1.1 MPN/100 มล.)',
+                  ecoli_status: 'ไม่พบ (< 1.1 MPN/100 มล.)',
+                  residual_chlorine_mgl: Number(Math.min(0.46, Math.max(0.24, jitterValue(0.33, Math.max(vPct, 8), 2, 0.24))).toFixed(2)),
+                  notes: `บันทึกอัตโนมัติ (เทียบเกณฑ์น้ำประปาดื่มได้ กรมอนามัย 2563 ครบ 21+1 พารามิเตอร์ | ${dayInfo.label})`,
+                };
+                const ev = evaluateDrinkingWaterRecord(dwRec);
+                dwRec.tested_params_count = ev.tested;
+                dwRec.passed_params_count = ev.passed;
+                dwRec.failed_params = ev.failedText || null;
+                dwRec.overall_status = ev.overall;
+                rows.push(dwRec);
               } else if (mod === 'machine_inspections') {
                 const hrsInc = Number((24 * sh.weight).toFixed(1));
                 const hrs = Number((meterCursor[t.code] + hrsInc).toFixed(1));
@@ -7756,6 +9277,8 @@
           agState.historyRows = allRows;
           if (moduleKey === 'water_quality') {
             agState.wqSelectedPoints = ['ตึก 9 ชั้น (ปลายท่อหน้าอาคารซักรีด)', 'ตึกชินกุง (ปลายท่อหน้าคลินิกบริการ)'];
+          } else if (moduleKey === 'drinking_water_quality') {
+            agState.dwSelectedPoints = AUTOGEN_META.drinking_water_quality.defaults.filter((d) => d.core).map((d) => d.code);
           } else if (moduleKey === 'chlorine_mixing') {
             agState.clSelectedStations = getChlorineStations().map((s) => s.code);
           }
@@ -8101,6 +9624,31 @@
                   }).join('')}
                 </div>
               </div>
+            ` : (mod === 'drinking_water_quality' ? `
+              <div style="margin-bottom:14px;">
+                <div class="ag-panel-title" style="margin-bottom:6px;">
+                  <span>🥤 คลิกเลือกจุดเก็บตัวอย่างน้ำประปาดื่มได้ (เลือกแล้ว ${agState.dwSelectedPoints.length} / ${meta.defaults.length} จุด):</span>
+                  <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                    <button type="button" class="btn btn-mint btn-sm" data-action="ag-dw-points-preset" data-preset="core">⭐ 3 จุดหลัก</button>
+                    <button type="button" class="btn btn-outline btn-sm" data-action="ag-dw-points-preset" data-preset="all">✓ เลือกครบทั้ง 6 จุด</button>
+                    <button type="button" class="btn btn-ghost btn-sm" data-action="ag-dw-points-preset" data-preset="none">✕ ล้างทั้งหมด</button>
+                  </div>
+                </div>
+                <div class="ag-point-grid">
+                  ${meta.defaults.map((pt) => {
+                    const isSel = agState.dwSelectedPoints.includes(pt.code);
+                    return `
+                      <button type="button" class="ag-point-chip ${isSel ? 'selected' : ''}" data-action="ag-dw-toggle-point" data-point="${escapeHtml(pt.code)}">
+                        <span class="ag-point-check">${isSel ? '✓' : ''}</span>
+                        <span style="flex:1;min-width:0;">
+                          <span style="display:block;">${escapeHtml(pt.code)}</span>
+                          <span style="font-size:11px;color:var(--text-muted);font-weight:400;">${escapeHtml(pt.water_source)}</span>
+                        </span>
+                      </button>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
             ` : (mod === 'chlorine_mixing' ? `
               <div style="margin-bottom:14px;">
                 ${(() => {
@@ -8148,7 +9696,7 @@
                   </select>
                 </div>
               </div>
-            `)}
+            `))}
 
             <div class="ag-panel-title"><span>🕒 รอบเวลาการบันทึก (เช้า / บ่าย / ดึก):</span></div>
             <div class="ag-shift-row">
@@ -8211,6 +9759,7 @@
           chlorine_mixing: ['วันที่ (พ.ศ.)', 'รอบ / เวลา', 'จุดผสม & เติมคลอรีน', 'การผสม: คลอรีน / น้ำ / % (แก้ได้ ✏️)', 'การเติม: ลิตร / Cl ต้นทาง (แก้ได้ ✏️)', ''],
           chlorine_dosing: ['วันที่ (พ.ศ.)', 'รอบ / เวลา', 'จุดเติมคลอรีน', 'ปริมาณเติม ลิตร (แก้ได้ ✏️)', 'Cl ต้นทาง (mg/L) (แก้ได้ ✏️)', ''],
           water_quality: ['วันที่ (พ.ศ.)', 'รอบ / เวลา', 'จุดเก็บตัวอย่าง', 'Cl อิสระ (mg/L) / pH (แก้ได้ ✏️)', 'ความขุ่น NTU / ผลประเมิน', ''],
+          drinking_water_quality: ['วันที่ (พ.ศ.)', 'รอบ / เวลา', 'จุดเก็บน้ำดื่ม', 'pH / ขุ่น NTU / TDS (แก้ได้ ✏️)', 'ผลเกณฑ์ 2563 (21+1 พารามิเตอร์)', ''],
           machine_inspections: ['วันที่ (พ.ศ.)', 'รอบ / เวลา', 'เครื่องจักร', 'แรงดัน Bar / กระแส A (แก้ได้ ✏️)', 'อุณหภูมิ °C / ชม.สะสม', ''],
         };
 
@@ -8275,6 +9824,12 @@
                   col3 = `<strong>${escapeHtml(r.sampling_point)}</strong><div style="font-size:11.5px;color:var(--text-muted);">${escapeHtml(r.point_type)}</div>`;
                   col4 = `Cl <input type="number" step="0.01" min="0" class="ag-inline-input" style="width:70px;" data-ag-idx="${idx}" data-ag-field="residual_chlorine_mgl" value="${r.residual_chlorine_mgl}" /> | pH <input type="number" step="0.01" min="0" max="14" class="ag-inline-input" style="width:68px;" data-ag-idx="${idx}" data-ag-field="ph_value" value="${r.ph_value}" />`;
                   col5 = `<span class="num">${r.turbidity_ntu} NTU</span> <span class="badge ${cls}">${txt}</span>`;
+                } else if (mod === 'drinking_water_quality') {
+                  const stMap = { pass: ['badge-mint', 'ผ่านเกณฑ์ 2563'], warning: ['badge-orange', 'เฝ้าระวัง'], fail: ['badge-danger', 'ไม่ผ่านเกณฑ์'] };
+                  const [cls, txt] = stMap[r.overall_status] || ['badge-muted', r.overall_status];
+                  col3 = `<strong>${escapeHtml(r.sampling_point)}</strong><div style="font-size:11.5px;color:var(--text-muted);">${escapeHtml(r.sample_code || '')} • ${escapeHtml(r.water_source || '')}</div>`;
+                  col4 = `pH <input type="number" step="0.01" min="0" max="14" class="ag-inline-input" style="width:64px;" data-ag-idx="${idx}" data-ag-field="ph_value" value="${r.ph_value}" /> | ขุ่น <input type="number" step="0.01" min="0" class="ag-inline-input" style="width:64px;" data-ag-idx="${idx}" data-ag-field="turbidity_ntu" value="${r.turbidity_ntu}" /> | TDS <input type="number" step="1" min="0" class="ag-inline-input" style="width:64px;" data-ag-idx="${idx}" data-ag-field="tds_mgl" value="${r.tds_mgl}" />`;
+                  col5 = `<span class="badge ${cls}">${txt}</span> <span style="font-size:11.5px;color:var(--text-muted);">(${r.passed_params_count}/${r.tested_params_count} พารามิเตอร์)</span>`;
                 } else if (mod === 'machine_inspections') {
                   col3 = `<strong>${escapeHtml(r.machine_code)}</strong><div style="font-size:11.5px;color:var(--text-muted);">${escapeHtml(r.machine_name)}</div>`;
                   col4 = `<input type="number" step="0.01" min="0" class="ag-inline-input" style="width:72px;" data-ag-idx="${idx}" data-ag-field="pressure_bar" value="${r.pressure_bar}" /> Bar | <input type="number" step="0.1" min="0" class="ag-inline-input" style="width:68px;" data-ag-idx="${idx}" data-ag-field="motor_current_a" value="${r.motor_current_a}" /> A`;
@@ -8442,6 +9997,12 @@
             row.tank_level_after_l = Number(Math.max(0, Number(row.tank_level_before_l || 150) - val).toFixed(1));
           } else if (agState.moduleKey === 'water_quality') {
             row.overall_status = computeWaterQualityStatus(row.residual_chlorine_mgl, row.ph_value, row.turbidity_ntu, row.point_type);
+          } else if (agState.moduleKey === 'drinking_water_quality') {
+            const ev = evaluateDrinkingWaterRecord(row);
+            row.tested_params_count = ev.tested;
+            row.passed_params_count = ev.passed;
+            row.failed_params = ev.failedText || null;
+            row.overall_status = ev.overall;
           }
 
           previewWrap.innerHTML = buildAutoGenPreviewTableHtml();
@@ -8705,6 +10266,7 @@
               ['ระบบผสม & เติมคลอรีน (ผสมสารละลาย)', snap.cm.length, snap.cm.reduce((s, r) => s + Number(r.water_volume_liters || 0), 0).toFixed(2), 'ลิตรสารละลาย'],
               ['ระบบผสม & เติมคลอรีน (ปริมาณเติมรวม)', snap.cm.length + snap.cd.length, totalClDose.toFixed(2), 'ลิตรที่เติม'],
               ['ตรวจสอบคุณภาพน้ำ (ผ่านเกณฑ์)', snap.wq.filter((r) => r.overall_status === 'pass').length, snap.wq.length, 'ครั้งที่ตรวจทั้งหมด'],
+              ['ตรวจคุณภาพน้ำประปาดื่มได้ (ผ่านเกณฑ์ 2563)', (snap.dw || []).filter((r) => r.overall_status === 'pass').length, (snap.dw || []).length, 'ครั้งที่ตรวจทั้งหมด'],
               ['ระบบตรวจเช็คเครื่องจักร (ทำงานปกติ)', (snap.mi || []).filter((r) => r.machine_status === 'ทำงานปกติ').length, (snap.mi || []).length, 'ครั้งที่ตรวจทั้งหมด'],
             ];
             exportCsv(`hospital_water_report_${state.reportFrom}_${state.reportTo}.csv`, ['ระบบงาน', 'จำนวนรายการ', 'ผลรวมตัวชี้วัด', 'หน่วย'], rows);
@@ -8840,6 +10402,32 @@
           case 'open-autogen':
             await openAutoGenModal(btn.getAttribute('data-module'));
             break;
+          case 'open-autogen-hub':
+            openAutoGenHubModal();
+            break;
+          case 'dash-refresh':
+            await renderDashboard();
+            showToast('รีเฟรชข้อมูลแดชบอร์ดล่าสุดจาก Supabase แล้ว', 'success', 2000);
+            break;
+          case 'dash-export-csv':
+          case 'topbar-export-excel': {
+            if (MODULE_SCHEMAS[state.activeRoute]) {
+              exportModuleCsv(state.activeRoute);
+            } else {
+              const ds = state.dashboardSnapshot || { wm: [], em: [], cm: [], cd: [], wq: [], dw: [], mi: [], totalWater: 0, estWaterCost: 0, totalKwh: 0, totalElecCost: 0, totalDosingL: 0 };
+              const rows = [
+                ['ระบบมิเตอร์น้ำ', ds.wm.length, Number(ds.totalWater || 0).toFixed(2), 'ลบ.ม.', Number(ds.estWaterCost || 0).toFixed(2)],
+                ['การใช้พลังงานไฟฟ้า รพ.', ds.em.length, Number(ds.totalKwh || 0).toFixed(2), 'kWh', Number(ds.totalElecCost || 0).toFixed(2)],
+                ['ระบบผสม & เติมคลอรีน', ds.cm.length + ds.cd.length, Number(ds.totalDosingL || 0).toFixed(2), 'ลิตรที่เติม', '-'],
+                ['ตรวจคุณภาพน้ำ & คลอรีน', ds.wq.length, ds.wq.filter((r) => r.overall_status === 'pass').length, 'ผ่านเกณฑ์ (ครั้ง)', '-'],
+                ['ตรวจคุณภาพน้ำประปาดื่มได้ 2563', ds.dw.length, ds.dw.filter((r) => r.overall_status === 'pass').length, 'ผ่านเกณฑ์ (ครั้ง)', '-'],
+                ['ตรวจเช็คเครื่องจักร', ds.mi.length, ds.mi.filter((r) => r.machine_status === 'ทำงานปกติ').length, 'ทำงานปกติ (ครั้ง)', '-'],
+              ];
+              exportCsv(`hwms_dashboard_${state.dashboardPeriod}_${toLocalDateInput()}.csv`, ['ระบบงาน', 'จำนวนรายการ', 'ผลรวม/ผ่านเกณฑ์', 'หน่วย', 'มูลค่าประมาณการ (บาท)'], rows);
+              showToast('ส่งออกสรุปข้อมูลแดชบอร์ดเป็น Excel / CSV เรียบร้อยแล้ว', 'success');
+            }
+            break;
+          }
           case 'open-water-calibrate':
             await openAutoGenModal('water_meters', 'calibrate');
             break;
@@ -8914,6 +10502,36 @@
             renderAutoGenModal();
             break;
           }
+          case 'dw-set-tab':
+            state.dwViewTab = btn.getAttribute('data-tab') || 'records';
+            await renderOperationalModule('drinking_water_quality');
+            break;
+          case 'edit-dw-standard':
+            openEditDrinkingStandardModal(btn.getAttribute('data-key'));
+            break;
+          case 'ag-dw-toggle-point': {
+            const pt = btn.getAttribute('data-point');
+            if (pt) {
+              const i = agState.dwSelectedPoints.indexOf(pt);
+              if (i >= 0) agState.dwSelectedPoints.splice(i, 1);
+              else agState.dwSelectedPoints.push(pt);
+              agState.scope = 'custom_selected';
+              buildAutoGenPreview();
+              renderAutoGenModal();
+            }
+            break;
+          }
+          case 'ag-dw-points-preset': {
+            const p = btn.getAttribute('data-preset');
+            const defs = AUTOGEN_META.drinking_water_quality.defaults;
+            if (p === 'core') agState.dwSelectedPoints = defs.filter((d) => d.core).map((d) => d.code);
+            else if (p === 'all') agState.dwSelectedPoints = defs.map((d) => d.code);
+            else if (p === 'none') agState.dwSelectedPoints = [];
+            agState.scope = p === 'all' ? 'all' : 'custom_selected';
+            buildAutoGenPreview();
+            renderAutoGenModal();
+            break;
+          }
           case 'mod-page':
             state.modulePage = Number(btn.getAttribute('data-page')) || 1;
             if (MODULE_SCHEMAS[state.activeRoute]) await renderOperationalModule(state.activeRoute);
@@ -8960,12 +10578,35 @@
         }
       });
 
-      // Allow closing <dialog> by clicking its backdrop
+      // Protect ALL modals from closing unexpectedly while entering data:
+      // 1) Never close on backdrop click (fixes Chromium <select>/date-picker/text-drag firing click on <dialog>)
+      // 2) Block accidental Escape key ('cancel' event) while a form or Auto-Generator is open
+      // 3) Pressing Enter in a form input advances to the next field instead of prematurely submitting & closing
       ['mainModal', 'confirmModal'].forEach((id) => {
         const dlg = document.getElementById(id);
-        dlg.addEventListener('click', (e) => {
-          if (e.target === dlg) dlg.close();
+        if (!dlg) return;
+        dlg.addEventListener('cancel', (e) => {
+          if (id === 'confirmModal' || dlg.querySelector('form, input, select, textarea, #agPreviewWrap')) {
+            e.preventDefault();
+          }
         });
+      });
+
+      document.getElementById('mainModal')?.addEventListener('keydown', (e) => {
+        if (e.key !== 'Enter') return;
+        const target = e.target;
+        if (!target || target.tagName !== 'INPUT') return;
+        const t = (target.type || 'text').toLowerCase();
+        if (['submit', 'button', 'reset', 'checkbox', 'radio', 'file'].includes(t)) return;
+        const form = target.closest('form');
+        if (!form) return;
+        e.preventDefault();
+        const focusables = [...form.querySelectorAll('input:not([type="hidden"]):not([disabled]), select:not([disabled]), textarea:not([disabled])')]
+          .filter((el) => el.offsetParent !== null);
+        const curIdx = focusables.indexOf(target);
+        if (curIdx >= 0 && curIdx < focusables.length - 1) {
+          focusables[curIdx + 1].focus();
+        }
       });
 
       /* ----------------------------------------------------------------------
