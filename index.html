@@ -1112,6 +1112,140 @@
       margin-bottom: 20px;
     }
     .chart-box { position: relative; height: 270px; width: 100%; }
+    .analytics-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1.38fr) minmax(0, 1fr);
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    .chart-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-sm);
+    }
+    .chart-card-head {
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .chart-card-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .chart-card-title svg { width: 16px; height: 16px; flex-shrink: 0; }
+    .chart-card-sub {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+    .chart-stat-pills {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .chart-stat-chip {
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-family: var(--font-display);
+      font-size: 11px;
+      font-weight: 700;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-2);
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+    .chart-stat-chip.cyan    { color: #22D3EE; border-color: rgba(34, 211, 238, 0.35); background: rgba(6, 182, 212, 0.10); }
+    .chart-stat-chip.amber   { color: #FBBF24; border-color: rgba(251, 191, 36, 0.35); background: rgba(245, 158, 11, 0.10); }
+    .chart-stat-chip.emerald { color: #34D399; border-color: rgba(52, 211, 153, 0.35); background: rgba(16, 185, 129, 0.10); }
+    [data-theme="light"] .chart-stat-chip.cyan    { color: #0284C7; }
+    [data-theme="light"] .chart-stat-chip.amber   { color: #B45309; }
+    [data-theme="light"] .chart-stat-chip.emerald { color: #047857; }
+    .chart-card-body {
+      padding: 14px 16px 16px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .chart-box-lg { position: relative; height: 285px; width: 100%; }
+    .donut-split {
+      display: grid;
+      grid-template-columns: minmax(175px, 0.92fr) minmax(0, 1.08fr);
+      gap: 16px;
+      align-items: center;
+      min-height: 285px;
+    }
+    .donut-ring-wrap {
+      position: relative;
+      height: 230px;
+      width: 100%;
+    }
+    .donut-center-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      text-align: center;
+    }
+    .donut-center-val {
+      font-family: var(--font-display);
+      font-size: 26px;
+      font-weight: 700;
+      line-height: 1.1;
+      color: #34D399;
+    }
+    [data-theme="light"] .donut-center-val { color: #059669; }
+    .donut-center-lbl {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
+      font-weight: 600;
+    }
+    .donut-legend-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .donut-legend-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 11px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+    }
+    .donut-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    @media (max-width: 1120px) {
+      .analytics-row { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .donut-split { grid-template-columns: 1fr; }
+    }
 
     /* Filter Toolbar */
     .toolbar {
@@ -1842,7 +1976,7 @@
        GREEN & CLEAN HOSPITAL — DARK EMERALD COMMAND CENTER COMPONENTS
        ======================================================================== */
     .sidebar-brand-stack {
-      padding: 16px 14px 14px;
+      padding: 13px 14px 11px;
       border-bottom: 1px solid var(--sidebar-border);
       display: flex;
       align-items: center;
@@ -1850,8 +1984,8 @@
       flex-shrink: 0;
     }
     .sidebar-brand-stack .sidebar-logo {
-      width: 44px;
-      height: 44px;
+      width: 42px;
+      height: 42px;
       border-radius: 50%;
       background: radial-gradient(circle at 35% 30%, #34D399 0%, #059669 65%, #064E3B 100%);
       border: 2px solid rgba(52, 211, 153, 0.55);
@@ -1861,7 +1995,7 @@
       display: flex;
       flex-direction: column;
       gap: 4px;
-      margin-top: 5px;
+      margin-top: 4px;
       align-items: flex-start;
     }
     .sb-pill-green {
@@ -1893,9 +2027,9 @@
       cursor: pointer;
     }
     .sidebar-user-card {
-      margin: 12px 12px 4px;
-      padding: 10px 12px;
-      border-radius: 14px;
+      margin: 10px 12px 2px;
+      padding: 9px 11px;
+      border-radius: 13px;
       background: rgba(15, 25, 45, 0.72);
       border: 1px solid rgba(16, 185, 129, 0.24);
       display: flex;
@@ -3595,6 +3729,7 @@
         modulePage: 1,
         modulePageSize: 10,
         dashboardPeriod: 'all',
+        dashboardChartMode: 'monthly', // 'monthly' | '30d' | 'yearly'
         dashFilters: {
           search: '',
           building: 'all',
@@ -4875,7 +5010,7 @@
           { section: 'ภาพรวม & ข้อมูลรายงาน' },
           { id: 'dashboard', label: 'แดชบอร์ดภาพรวม รพ.', icon: ICONS.dashboard, color: '' },
           { section: 'ลงบันทึกข้อมูลประจำวัน' },
-          { id: 'water_meters', label: 'มิเตอร์น้ำ / น้ำเข้า-แยกอาคาร', icon: ICONS.droplet, color: 'c-cyan' },
+          { id: 'water_meters', label: 'มิเตอร์น้ำประปา & แยกอาคาร', icon: ICONS.droplet, color: 'c-cyan' },
           { id: 'electric_meters', label: 'การใช้พลังงานไฟฟ้า รพ.', icon: ICONS.bolt, color: 'c-orange' },
           { id: 'chlorine_mixing', label: 'ระบบผสม & เติมคลอรีน', icon: ICONS.flask, color: 'c-purple' },
           { section: 'คุณภาพน้ำ & น้ำดื่ม 2563' },
@@ -4941,7 +5076,7 @@
 
       const ROUTE_TITLES = {
         dashboard: ['ภาพรวมระบบบริหารจัดการน้ำประปา', 'แดชบอร์ดสรุปผลการเดินระบบ พลังงาน และดัชนีคุณภาพน้ำมาตรฐาน GREEN & CLEAN Hospital'],
-        water_meters: ['ระบบมิเตอร์น้ำ', 'บันทึกเลขมิเตอร์ ปริมาณการใช้น้ำ แรงดัน และสถานะมิเตอร์แต่ละจุด'],
+        water_meters: ['มิเตอร์น้ำประปา & แยกอาคาร', 'บันทึกเลขมิเตอร์น้ำประปา ปริมาณการใช้น้ำแยกอาคาร แรงดัน และสถานะมิเตอร์แต่ละจุด'],
         electric_meters: ['ระบบมิเตอร์ไฟฟ้า', 'บันทึกหน่วยไฟฟ้าโรงสูบน้ำ คำนวณค่าไฟฟ้าประมาณการ และตรวจสอบอุปกรณ์'],
         chlorine_mixing: ['ระบบผสม & เติมคลอรีน', 'จัดการจุดผสม-เติมคลอรีน บันทึกสูตรสารละลาย ปริมาณการเติม อัตราปั๊มโดสซิ่ง และค่า Cl ต้นทางในหน้าเดียว'],
         chlorine_dosing: ['ระบบผสม & เติมคลอรีน', 'จัดการจุดผสม-เติมคลอรีน บันทึกสูตรสารละลาย ปริมาณการเติม อัตราปั๊มโดสซิ่ง และค่า Cl ต้นทางในหน้าเดียว'],
@@ -5733,8 +5868,8 @@
       const MODULE_SCHEMAS = {
         water_meters: {
           table: 'water_meters',
-          title: 'ระบบมิเตอร์น้ำ',
-          singular: 'บันทึกมิเตอร์น้ำ',
+          title: 'มิเตอร์น้ำประปา & แยกอาคาร',
+          singular: 'บันทึกมิเตอร์น้ำประปา',
           accent: 'blue',
           extraFilterField: 'meter_condition',
           extraFilterOptions: ['ปกติ', 'ชำรุด', 'รั่วซึม', 'เปลี่ยนมิเตอร์'],
@@ -6385,7 +6520,7 @@
           return;
         }
         const hubItems = [
-          { mod: 'water_meters', color: 'c-cyan', icon: ICONS.droplet, title: 'มิเตอร์น้ำ / น้ำเข้า-แยกอาคาร', desc: 'คำนวณค่าเฉลี่ยวันทำการ/วันหยุด พร้อมย้อนหลัง 1 ต.ค. 66 – ปัจจุบัน' },
+          { mod: 'water_meters', color: 'c-cyan', icon: ICONS.droplet, title: 'มิเตอร์น้ำประปา & แยกอาคาร', desc: 'คำนวณค่าเฉลี่ยวันทำการ/วันหยุด พร้อมย้อนหลัง 1 ต.ค. 66 – ปัจจุบัน' },
           { mod: 'electric_meters', color: 'c-orange', icon: ICONS.bolt, title: 'การใช้พลังงานไฟฟ้า รพ.', desc: 'ต่อเลขมิเตอร์ไฟฟ้าโรงสูบน้ำและอาคาร 8 ตึก คำนวณค่าไฟอัตโนมัติ' },
           { mod: 'chlorine_mixing', color: 'c-purple', icon: ICONS.flask, title: 'ระบบผสม & เติมคลอรีน', desc: 'เลือกจุดผสม (ตึก 9 ชั้น / ตึกชินกุง / เพิ่มจุดใหม่) เว้นระยะ 30–40 นาที' },
           { mod: 'water_quality', color: 'c-mint', icon: ICONS.checkShield, title: 'ตรวจคุณภาพน้ำ & คลอรีนปลายท่อ', desc: 'เลือกจุดปลายท่อได้ครบ 8 จุด พร้อมโหมดสุ่มวันทำการ 3 ครั้ง/สัปดาห์' },
@@ -6415,6 +6550,130 @@
         );
       }
 
+      function toLocalDayKey(iso) {
+        if (!iso) return '';
+        const d = new Date(iso);
+        if (Number.isNaN(d.getTime())) return String(iso).slice(0, 10);
+        return toLocalDateInput(d);
+      }
+
+      function exactMean(rows, getter) {
+        let count = 0;
+        let sum = 0;
+        let min = Infinity;
+        let max = -Infinity;
+        for (let i = 0; i < rows.length; i += 1) {
+          const raw = getter(rows[i]);
+          if (raw === null || raw === undefined || raw === '') continue;
+          const v = Number(raw);
+          if (!Number.isFinite(v)) continue;
+          count += 1;
+          sum += v;
+          if (v < min) min = v;
+          if (v > max) max = v;
+        }
+        return {
+          count,
+          sum,
+          mean: count > 0 ? sum / count : null,
+          min: count > 0 ? min : null,
+          max: count > 0 ? max : null,
+        };
+      }
+
+      function exactDailyStats(rows, valGetter, dateGetter = (r) => r.recorded_at) {
+        const dayMap = new Map();
+        let total = 0;
+        let recordCount = 0;
+        for (let i = 0; i < rows.length; i += 1) {
+          const raw = valGetter(rows[i]);
+          if (raw === null || raw === undefined || raw === '') continue;
+          const v = Number(raw);
+          if (!Number.isFinite(v)) continue;
+          const dayKey = toLocalDayKey(dateGetter(rows[i]));
+          total += v;
+          recordCount += 1;
+          if (dayKey) dayMap.set(dayKey, (dayMap.get(dayKey) || 0) + v);
+        }
+        const sortedDays = [...dayMap.entries()].sort((a, b) => a[0].localeCompare(b[0]));
+        const days = sortedDays.length;
+        let minDay = null;
+        let maxDay = null;
+        let weekdaySum = 0;
+        let weekdayDays = 0;
+        let weekendSum = 0;
+        let weekendDays = 0;
+        for (let i = 0; i < sortedDays.length; i += 1) {
+          const [dk, dv] = sortedDays[i];
+          if (!minDay || dv < minDay.value) minDay = { date: dk, value: dv };
+          if (!maxDay || dv > maxDay.value) maxDay = { date: dk, value: dv };
+          const dayType = classifyThaiDay(dk).type;
+          if (dayType === 'weekday') {
+            weekdaySum += dv;
+            weekdayDays += 1;
+          } else {
+            weekendSum += dv;
+            weekendDays += 1;
+          }
+        }
+        const latest = days > 0 ? sortedDays[days - 1] : null;
+        return {
+          total,
+          recordCount,
+          days,
+          avgPerDay: days > 0 ? total / days : null,
+          avgPerRecord: recordCount > 0 ? total / recordCount : null,
+          minDay,
+          maxDay,
+          firstDate: days > 0 ? sortedDays[0][0] : '',
+          lastDate: latest ? latest[0] : '',
+          latestDayTotal: latest ? latest[1] : null,
+          weekdayAvg: weekdayDays > 0 ? weekdaySum / weekdayDays : null,
+          weekdayDays,
+          weekendAvg: weekendDays > 0 ? weekendSum / weekendDays : null,
+          weekendDays,
+          dayMap,
+        };
+      }
+
+      function computeExactSec(wmDayMap, emDayMap, avgWaterDay, avgKwhDay) {
+        let overlapWater = 0;
+        let overlapKwh = 0;
+        let overlapDays = 0;
+        emDayMap.forEach((kwh, dk) => {
+          const water = wmDayMap.get(dk);
+          if (Number.isFinite(water) && water > 0 && Number.isFinite(kwh)) {
+            overlapWater += water;
+            overlapKwh += kwh;
+            overlapDays += 1;
+          }
+        });
+        if (overlapDays > 0 && overlapWater > 0) {
+          return {
+            value: overlapKwh / overlapWater,
+            method: 'overlap',
+            overlapDays,
+            label: `จาก ${formatInt(overlapDays)} วันที่มีข้อมูลคู่กัน`,
+          };
+        }
+        if (avgWaterDay && avgWaterDay > 0 && avgKwhDay !== null && avgKwhDay >= 0) {
+          return {
+            value: avgKwhDay / avgWaterDay,
+            method: 'daily_avg',
+            overlapDays: 0,
+            label: 'คำนวณจากค่าเฉลี่ยรายวัน (kWh/วัน ÷ ลบ.ม./วัน)',
+          };
+        }
+        return { value: null, method: 'none', overlapDays: 0, label: 'รอข้อมูลน้ำและไฟฟ้า' };
+      }
+
+      function formatShortThaiDay(dayKey) {
+        if (!dayKey || dayKey.length < 10) return '-';
+        const [y, m, d] = dayKey.split('-').map(Number);
+        if (!y || !m || !d) return dayKey;
+        return `${d} ${THAI_MONTHS_SHORT[m - 1]} ${String(y + 543).slice(-2)}`;
+      }
+
       async function renderDashboard() {
         destroyCharts();
         const df = state.dashFilters;
@@ -6422,12 +6681,12 @@
         const effectiveTo = df.dateTo || '';
         const safeFetch = async (tbl) => {
           try {
-            return await fetchAllActiveRows(tbl, { ascending: true, maxRows: 4000, dateFrom: effectiveFrom, dateTo: effectiveTo });
+            return await fetchAllActiveRows(tbl, { ascending: true, maxRows: 100000, dateFrom: effectiveFrom, dateTo: effectiveTo });
           } catch (_) {
             return [];
           }
         };
-        const [rawWm, rawEm, rawCm, rawCd, rawWq, rawDw, rawMi] = await Promise.all([
+        const [rawWm, rawEm, rawCm, rawCd, rawWq, rawDw, rawMi, rawCr] = await Promise.all([
           safeFetch('water_meters'),
           safeFetch('electric_meters'),
           safeFetch('chlorine_mixing'),
@@ -6435,9 +6694,10 @@
           safeFetch('water_quality'),
           safeFetch('drinking_water_quality'),
           safeFetch('machine_inspections'),
+          safeFetch('custom_records'),
         ]);
 
-        const totalUnfiltered = rawWm.length + rawEm.length + rawCm.length + rawCd.length + rawWq.length + rawDw.length + rawMi.length;
+        const totalUnfiltered = rawWm.length + rawEm.length + rawCm.length + rawCd.length + rawWq.length + rawDw.length + rawMi.length + rawCr.length;
         const q = (df.search || '').trim().toLowerCase();
         const bld = df.building || 'all';
         const cat = df.category || 'all';
@@ -6460,64 +6720,362 @@
         const wq = filterDashArr(rawWq, 'water_quality');
         const dw = filterDashArr(rawDw, 'drinking_water_quality');
         const mi = filterDashArr(rawMi, 'machine_inspections');
+        const cr = (cat !== 'all') ? [] : rawCr.filter((r) => {
+          if (bld !== 'all' && !JSON.stringify(r).toLowerCase().includes(bld.toLowerCase())) return false;
+          if (q && !JSON.stringify(r).toLowerCase().includes(q)) return false;
+          return true;
+        });
 
-        const totalRecords = wm.length + em.length + cm.length + cd.length + wq.length + dw.length + mi.length;
+        const totalRecords = wm.length + em.length + cm.length + cd.length + wq.length + dw.length + mi.length + cr.length;
         const dashBuildings = [...new Set([
           'ตึก 9 ชั้น', 'ตึกชินกุง', 'ตึกพรหม', 'ตึกใหม่ OPD 5 ชั้น', 'ตึกจ่ายกลาง', 'ตึกเภสัช', 'ตึกเอนกประสงค์', 'ตึกสนับสนุน 8 ชั้น', 'โรงสูบน้ำหลัก', 'หน่วยไตเทียม / RO',
           ...rawWm.map((r) => r.meter_location),
+          ...rawEm.map((r) => r.meter_location),
           ...rawWq.map((r) => r.sampling_point),
+          ...rawDw.map((r) => r.sampling_point),
         ].filter(Boolean))];
         const waterRate = Number(state.settings.water_unit_rate || 15);
         const elecRate = Number(state.settings.electric_unit_rate || 4.5);
 
-        const totalWater = wm.reduce((s, r) => s + Number(r.usage_m3 || 0), 0);
-        const waterDays = new Set(wm.map((r) => (r.recorded_at || '').slice(0, 10)).filter(Boolean)).size;
-        const avgWaterDay = waterDays ? totalWater / waterDays : 0;
-        const latestWater = wm.length ? Number(wm[wm.length - 1].usage_m3 || 0) : 0;
+        // 1. WATER METERS — Prevent double-counting Main Meter (WM-01) + Building Sub-Meters
+        const wmMainRows = wm.filter((r) => String(r.meter_code || '').toUpperCase() === 'WM-01');
+        const wmSubRows = wm.filter((r) => String(r.meter_code || '').toUpperCase() !== 'WM-01');
+        const usingMainOnly = (bld === 'all' && wmMainRows.length > 0);
+        const wmPrimary = usingMainOnly ? wmMainRows : wm;
+        const wmStats = exactDailyStats(wmPrimary, (r) => r.usage_m3);
+        const wmSubStats = exactDailyStats(wmSubRows, (r) => r.usage_m3);
+        const wmPressure = exactMean(wm, (r) => r.water_pressure_bar);
+        const totalWater = wmStats.total;
+        const waterDays = wmStats.days;
+        const avgWaterDay = wmStats.avgPerDay ?? 0;
+        const latestWater = wmStats.latestDayTotal ?? 0;
         const estWaterCost = totalWater * waterRate;
-        const avgWaterCostDay = waterDays ? estWaterCost / waterDays : 0;
+        const avgWaterCostDay = waterDays > 0 ? estWaterCost / waterDays : 0;
         const wmNormalCnt = wm.filter((r) => r.meter_condition === 'ปกติ').length;
+        const wmNormalRate = wm.length ? (wmNormalCnt / wm.length) * 100 : null;
+        const wmDistinctMeters = new Set(wm.map((r) => r.meter_code).filter(Boolean)).size;
 
-        const totalKwh = em.reduce((s, r) => s + Number(r.usage_kwh || 0), 0);
-        const elecDays = new Set(em.map((r) => (r.recorded_at || '').slice(0, 10)).filter(Boolean)).size;
-        const avgKwhDay = elecDays ? totalKwh / elecDays : 0;
-        const latestKwh = em.length ? Number(em[em.length - 1].usage_kwh || 0) : 0;
-        const totalElecCost = em.reduce((s, r) => s + Number(r.estimated_cost || 0), 0);
-        const avgElecCostDay = elecDays ? totalElecCost / elecDays : 0;
-        const secRatio = totalWater > 0 ? totalKwh / totalWater : 0;
+        // 2. ELECTRIC METERS — Exact cost fallback + exact overlapping-day SEC
+        const rowElecCost = (r) => {
+          const est = Number(r.estimated_cost);
+          if (r.estimated_cost !== null && r.estimated_cost !== undefined && r.estimated_cost !== '' && Number.isFinite(est) && est > 0) return est;
+          const kwh = Number(r.usage_kwh || 0);
+          const rate = Number(r.unit_rate || elecRate);
+          return Number.isFinite(kwh * rate) ? kwh * rate : 0;
+        };
+        const emStats = exactDailyStats(em, (r) => r.usage_kwh);
+        const emCostStats = exactDailyStats(em, rowElecCost);
+        const emVolt = exactMean(em, (r) => r.voltage_v);
+        const emAmp = exactMean(em, (r) => r.current_a);
+        const totalKwh = emStats.total;
+        const elecDays = emStats.days;
+        const avgKwhDay = emStats.avgPerDay ?? 0;
+        const latestKwh = emStats.latestDayTotal ?? 0;
+        const totalElecCost = emCostStats.total;
+        const avgElecCostDay = emCostStats.avgPerDay ?? 0;
+        const effectiveElecRate = totalKwh > 0 ? totalElecCost / totalKwh : elecRate;
+        const secInfo = computeExactSec(wmStats.dayMap, emStats.dayMap, wmStats.avgPerDay, emStats.avgPerDay);
         const emNormalCnt = em.filter((r) => r.equipment_status === 'ปกติ').length;
+        const emNormalRate = em.length ? (emNormalCnt / em.length) * 100 : null;
+        const emDistinctMeters = new Set(em.map((r) => r.meter_code).filter(Boolean)).size;
         const totalUtilityCost = estWaterCost + totalElecCost;
+        const avgUtilityCostDay = (waterDays > 0 ? avgWaterCostDay : 0) + (elecDays > 0 ? avgElecCostDay : 0);
 
-        const totalDosingL = cm.reduce((s, r) => s + Number(r.extra_fields?.dosing_volume_l || 0), 0)
-          + cd.reduce((s, r) => s + Number(r.dosing_volume_l || 0), 0);
-        const totalMixSolL = cm.reduce((s, r) => s + Number(r.water_volume_liters || 0), 0);
-        const totalClOps = cm.length + cd.length;
+        // 3. CHLORINE MIXING & LEGACY DOSING — Unified exact daily & per-op averages
+        const clCombined = [
+          ...cm.map((r) => ({
+            recorded_at: r.recorded_at,
+            dosing_l: r.extra_fields?.dosing_volume_l,
+            solution_l: r.water_volume_liters,
+            conc_pct: r.concentration_pct,
+            rate_lph: r.extra_fields?.dosing_rate_lph,
+            outlet_cl: r.extra_fields?.outlet_residual_cl,
+            pump_status: r.extra_fields?.pump_status || 'ทำงานปกติ',
+          })),
+          ...cd.map((r) => ({
+            recorded_at: r.recorded_at,
+            dosing_l: r.dosing_volume_l,
+            solution_l: null,
+            conc_pct: null,
+            rate_lph: r.dosing_rate_lph,
+            outlet_cl: r.outlet_residual_cl,
+            pump_status: r.pump_status || 'ทำงานปกติ',
+          })),
+        ];
+        const clDoseStats = exactDailyStats(clCombined, (r) => r.dosing_l);
+        const clSolMean = exactMean(clCombined, (r) => r.solution_l);
+        const clConcMean = exactMean(clCombined, (r) => r.conc_pct);
+        const clRateMean = exactMean(clCombined, (r) => r.rate_lph);
+        const clOutletMean = exactMean(clCombined, (r) => r.outlet_cl);
+        const totalDosingL = clDoseStats.total;
+        const totalMixSolL = clSolMean.sum;
+        const totalClOps = clCombined.length;
+        const clDays = new Set(clCombined.map((r) => toLocalDayKey(r.recorded_at)).filter(Boolean)).size;
+        const clNormalCnt = clCombined.filter((r) => r.pump_status === 'ทำงานปกติ').length;
+        const clNormalRate = totalClOps ? (clNormalCnt / totalClOps) * 100 : null;
 
-        const avgCl = wq.length ? wq.reduce((s, r) => s + Number(r.residual_chlorine_mgl || 0), 0) / wq.length : null;
+        // 4. WATER QUALITY & RESIDUAL CHLORINE — Strict non-null means across all measured parameters
+        const wqCl = exactMean(wq, (r) => r.residual_chlorine_mgl);
+        const wqPh = exactMean(wq, (r) => r.ph_value);
+        const wqTurb = exactMean(wq, (r) => r.turbidity_ntu);
+        const wqTds = exactMean(wq, (r) => r.tds_ppm);
+        const wqTemp = exactMean(wq, (r) => r.temperature_c);
+        const wqDays = new Set(wq.map((r) => toLocalDayKey(r.recorded_at)).filter(Boolean)).size;
+        const avgCl = wqCl.mean;
         const passCount = wq.filter((r) => r.overall_status === 'pass').length;
         const warnCount = wq.filter((r) => r.overall_status === 'warning').length;
         const failCount = wq.filter((r) => r.overall_status === 'fail').length;
         const passRate = wq.length ? (passCount / wq.length) * 100 : null;
 
+        // 5. DRINKING WATER QUALITY (DOH 2563 — 21+1 Parameters) — Exact non-null means
         const dwPass = dw.filter((r) => r.overall_status === 'pass').length;
+        const dwWarn = dw.filter((r) => r.overall_status === 'warning').length;
         const dwFail = dw.filter((r) => r.overall_status === 'fail').length;
         const dwRate = dw.length ? (dwPass / dw.length) * 100 : null;
-        const miOk = mi.filter((r) => r.machine_status === 'ทำงานปกติ').length;
-        const miRate = mi.length ? (miOk / mi.length) * 100 : null;
+        const dwDays = new Set(dw.map((r) => toLocalDayKey(r.recorded_at)).filter(Boolean)).size;
+        const dwParamPassPct = exactMean(dw, (r) => (Number(r.tested_params_count) > 0 ? (Number(r.passed_params_count || 0) / Number(r.tested_params_count)) * 100 : null));
+        const dwPh = exactMean(dw, (r) => r.ph_value);
+        const dwTurb = exactMean(dw, (r) => r.turbidity_ntu);
+        const dwColor = exactMean(dw, (r) => r.apparent_color_ptco);
+        const dwTds = exactMean(dw, (r) => r.tds_mgl);
+        const dwHardness = exactMean(dw, (r) => r.hardness_mgl);
+        const dwFluoride = exactMean(dw, (r) => r.fluoride_mgl);
+        const dwIron = exactMean(dw, (r) => r.iron_mgl);
+        const dwCl = exactMean(dw, (r) => r.residual_chlorine_mgl);
+        const dwBioTested = dw.filter((r) => r.total_coliform_status !== 'ไม่ได้ตรวจ' || r.ecoli_status !== 'ไม่ได้ตรวจ');
+        const dwBioSafe = dwBioTested.filter((r) => r.total_coliform_status !== 'พบ (เกินเกณฑ์)' && r.ecoli_status !== 'พบ (เกินเกณฑ์)').length;
+        const dwBioSafeRate = dwBioTested.length ? (dwBioSafe / dwBioTested.length) * 100 : null;
 
+        // 6. MACHINE INSPECTIONS — Exact non-null engineering means
+        const miOk = mi.filter((r) => r.machine_status === 'ทำงานปกติ').length;
+        const miWatch = mi.filter((r) => r.machine_status === 'เฝ้าระวัง').length;
+        const miFault = mi.filter((r) => r.machine_status === 'ผิดปกติ' || r.machine_status === 'หยุดซ่อมบำรุง').length;
+        const miRate = mi.length ? (miOk / mi.length) * 100 : null;
+        const miDays = new Set(mi.map((r) => toLocalDayKey(r.recorded_at)).filter(Boolean)).size;
+        const miDistinctMachines = new Set(mi.map((r) => r.machine_code).filter(Boolean)).size;
+        const miPressure = exactMean(mi, (r) => r.pressure_bar);
+        const miCurrent = exactMean(mi, (r) => r.motor_current_a);
+        const miTemp = exactMean(mi, (r) => r.temperature_c);
+        const miHours = exactMean(mi, (r) => r.operating_hours);
+
+        const crDays = new Set(cr.map((r) => toLocalDayKey(r.recorded_at)).filter(Boolean)).size;
+
+        // Build unified 100%-exact Analytics Matrix (shared by Section 5 Table + Excel/CSV Export + A4 Print Preview)
+        const analyticsMatrix = [
+          {
+            route: 'water_meters',
+            icon: ICONS.droplet,
+            accent: '#22D3EE',
+            name: usingMainOnly ? 'มิเตอร์น้ำประปาหลัก (WM-01)' : 'มิเตอร์น้ำประปา & แยกอาคาร',
+            subNote: usingMainOnly && wmSubRows.length > 0
+              ? `แยกคิดจากมิเตอร์หลักเพื่อไม่นับซ้ำ (มีมิเตอร์ย่อยอีก ${formatInt(wmSubRows.length)} รายการ)`
+              : `${wmDistinctMeters || 0} รหัสมิเตอร์ • อัตรา ฿${formatNumber(waterRate, 2)}/ลบ.ม.`,
+            records: wmPrimary.length,
+            days: waterDays,
+            totalDisplay: `${formatNumber(totalWater, 2)} ลบ.ม.`,
+            totalSub: `ค่าน้ำ ฿${formatNumber(estWaterCost, 2)}`,
+            avgPrimary: wmStats.avgPerDay !== null ? `${formatNumber(wmStats.avgPerDay, 2)} ลบ.ม./วัน` : '-',
+            avgSub: wmStats.weekdayAvg !== null && wmStats.weekendAvg !== null
+              ? `วันทำการ ${formatNumber(wmStats.weekdayAvg, 1)} • หยุด/ส-อา ${formatNumber(wmStats.weekendAvg, 1)}`
+              : (wmStats.avgPerRecord !== null ? `เฉลี่ย ${formatNumber(wmStats.avgPerRecord, 2)} ลบ.ม./ครั้ง` : 'ยังไม่มีข้อมูล'),
+            paramAvg: wmPressure.mean !== null
+              ? `แรงดันเฉลี่ย ${formatNumber(wmPressure.mean, 2)} Bar`
+              : `ค่าน้ำเฉลี่ย ฿${formatNumber(avgWaterCostDay, 2)}/วัน`,
+            rangeDisplay: wmStats.minDay && wmStats.maxDay
+              ? `${formatNumber(wmStats.minDay.value, 1)} – ${formatNumber(wmStats.maxDay.value, 1)} ลบ.ม./วัน`
+              : '-',
+            ratePct: wmNormalRate,
+            rateLabel: wmNormalRate !== null ? `ปกติ ${formatNumber(wmNormalRate, 1)}%` : '-',
+            costThb: estWaterCost,
+            latestDate: wmStats.lastDate,
+          },
+          ...(usingMainOnly && wmSubRows.length > 0 ? [{
+            route: 'water_meters',
+            icon: ICONS.droplet,
+            accent: '#38BDF8',
+            name: '↳ มิเตอร์น้ำย่อยแยกอาคาร (Sub-Meters)',
+            subNote: 'แสดงแยกเพื่อตรวจสอบการกระจายน้ำรายอาคาร (ไม่นำมานับซ้ำกับยอดรวม รพ.)',
+            records: wmSubRows.length,
+            days: wmSubStats.days,
+            totalDisplay: `${formatNumber(wmSubStats.total, 2)} ลบ.ม.`,
+            totalSub: `${new Set(wmSubRows.map((r) => r.meter_code).filter(Boolean)).size} จุดย่อย`,
+            avgPrimary: wmSubStats.avgPerDay !== null ? `${formatNumber(wmSubStats.avgPerDay, 2)} ลบ.ม./วัน` : '-',
+            avgSub: wmSubStats.avgPerRecord !== null ? `เฉลี่ย ${formatNumber(wmSubStats.avgPerRecord, 2)} ลบ.ม./ครั้ง` : '-',
+            paramAvg: totalWater > 0 ? `สัดส่วน ${formatNumber((wmSubStats.total / totalWater) * 100, 1)}% ของน้ำหลัก` : '-',
+            rangeDisplay: wmSubStats.minDay && wmSubStats.maxDay
+              ? `${formatNumber(wmSubStats.minDay.value, 1)} – ${formatNumber(wmSubStats.maxDay.value, 1)} ลบ.ม./วัน`
+              : '-',
+            ratePct: null,
+            rateLabel: 'มิเตอร์ย่อย',
+            costThb: null,
+            latestDate: wmSubStats.lastDate,
+          }] : []),
+          {
+            route: 'electric_meters',
+            icon: ICONS.bolt,
+            accent: '#FBBF24',
+            name: 'การใช้พลังงานไฟฟ้า รพ.',
+            subNote: `${emDistinctMeters || 0} มิเตอร์ไฟฟ้า • อัตราเฉลี่ย ฿${formatNumber(effectiveElecRate, 2)}/kWh`,
+            records: em.length,
+            days: elecDays,
+            totalDisplay: `${formatNumber(totalKwh, 2)} kWh`,
+            totalSub: `ค่าไฟ ฿${formatNumber(totalElecCost, 2)}`,
+            avgPrimary: emStats.avgPerDay !== null ? `${formatNumber(emStats.avgPerDay, 2)} kWh/วัน` : '-',
+            avgSub: emCostStats.avgPerDay !== null ? `ค่าไฟเฉลี่ย ฿${formatNumber(emCostStats.avgPerDay, 2)}/วัน` : 'ยังไม่มีข้อมูล',
+            paramAvg: (emVolt.mean !== null || emAmp.mean !== null)
+              ? `${emVolt.mean !== null ? `${formatNumber(emVolt.mean, 1)} V` : '-'} • ${emAmp.mean !== null ? `${formatNumber(emAmp.mean, 1)} A` : '-'}`
+              : (secInfo.value !== null ? `SEC ${formatNumber(secInfo.value, 3)} kWh/ลบ.ม.` : '-'),
+            rangeDisplay: emStats.minDay && emStats.maxDay
+              ? `${formatNumber(emStats.minDay.value, 1)} – ${formatNumber(emStats.maxDay.value, 1)} kWh/วัน`
+              : '-',
+            ratePct: emNormalRate,
+            rateLabel: emNormalRate !== null ? `ปกติ ${formatNumber(emNormalRate, 1)}%` : '-',
+            costThb: totalElecCost,
+            latestDate: emStats.lastDate,
+          },
+          {
+            route: 'chlorine_mixing',
+            icon: ICONS.flask,
+            accent: '#C084FC',
+            name: 'ระบบผสม & เติมคลอรีน',
+            subNote: `${getChlorineStations().length} จุดผสม-เติมหลัก (รวมประวัติเติมเดิม ${formatInt(cd.length)} รายการ)`,
+            records: totalClOps,
+            days: clDays,
+            totalDisplay: `${formatNumber(totalDosingL, 2)} ลิตร`,
+            totalSub: `เตรียมสารละลาย ${formatNumber(totalMixSolL, 1)} ลิตร`,
+            avgPrimary: clDoseStats.avgPerDay !== null ? `${formatNumber(clDoseStats.avgPerDay, 2)} ลิตร/วัน` : (clSolMean.mean !== null ? `${formatNumber(clSolMean.mean, 1)} ลิตรผสม/ครั้ง` : '-'),
+            avgSub: clDoseStats.avgPerRecord !== null ? `เฉลี่ย ${formatNumber(clDoseStats.avgPerRecord, 2)} ลิตร/ครั้ง` : 'ยังไม่มีข้อมูล',
+            paramAvg: `ความเข้มข้น ${clConcMean.mean !== null ? `${formatNumber(clConcMean.mean, 2)}%` : '-'} • Cl ต้นทาง ${clOutletMean.mean !== null ? `${formatNumber(clOutletMean.mean, 2)}` : '-'} • ปั๊ม ${clRateMean.mean !== null ? `${formatNumber(clRateMean.mean, 2)} L/h` : '-'}`,
+            rangeDisplay: clDoseStats.minDay && clDoseStats.maxDay
+              ? `${formatNumber(clDoseStats.minDay.value, 1)} – ${formatNumber(clDoseStats.maxDay.value, 1)} ลิตร/วัน`
+              : '-',
+            ratePct: clNormalRate,
+            rateLabel: clNormalRate !== null ? `ปั๊มปกติ ${formatNumber(clNormalRate, 1)}%` : '-',
+            costThb: null,
+            latestDate: clDoseStats.lastDate || (clCombined.length ? toLocalDayKey(clCombined[clCombined.length - 1].recorded_at) : ''),
+          },
+          {
+            route: 'water_quality',
+            icon: ICONS.checkShield,
+            accent: '#34D399',
+            name: 'ตรวจคุณภาพน้ำ & คลอรีนปลายท่อ',
+            subNote: `เกณฑ์ Cl ${state.settings.cl_min_mgl}–${state.settings.cl_max_mgl} mg/L • pH ${state.settings.ph_min}–${state.settings.ph_max}`,
+            records: wq.length,
+            days: wqDays,
+            totalDisplay: `ผ่าน ${formatInt(passCount)} / ${formatInt(wq.length)}`,
+            totalSub: `เฝ้าระวัง ${formatInt(warnCount)} • ตกเกณฑ์ ${formatInt(failCount)}`,
+            avgPrimary: wqCl.mean !== null ? `Cl ${formatNumber(wqCl.mean, 3)} mg/L` : '-',
+            avgSub: `จากผลตรวจที่มีค่าจริง ${formatInt(wqCl.count)} ครั้ง`,
+            paramAvg: `pH ${wqPh.mean !== null ? formatNumber(wqPh.mean, 2) : '-'} • ขุ่น ${wqTurb.mean !== null ? `${formatNumber(wqTurb.mean, 2)} NTU` : '-'}${wqTds.mean !== null ? ` • TDS ${formatNumber(wqTds.mean, 0)}` : ''}${wqTemp.mean !== null ? ` • ${formatNumber(wqTemp.mean, 1)}°C` : ''}`,
+            rangeDisplay: wqCl.min !== null && wqCl.max !== null
+              ? `Cl ${formatNumber(wqCl.min, 2)} – ${formatNumber(wqCl.max, 2)} mg/L`
+              : '-',
+            ratePct: passRate,
+            rateLabel: passRate !== null ? `ผ่าน ${formatNumber(passRate, 1)}%` : '-',
+            costThb: null,
+            latestDate: wq.length ? toLocalDayKey(wq[wq.length - 1].recorded_at) : '',
+          },
+          {
+            route: 'drinking_water_quality',
+            icon: ICONS.glassWater,
+            accent: '#38BDF8',
+            name: 'ตรวจคุณภาพน้ำประปาดื่มได้ (DOH 2563)',
+            subNote: `ครบ 21+1 พารามิเตอร์ • เฉลี่ยผ่านพารามิเตอร์ ${dwParamPassPct.mean !== null ? `${formatNumber(dwParamPassPct.mean, 1)}%` : '-'}`,
+            records: dw.length,
+            days: dwDays,
+            totalDisplay: `ผ่าน ${formatInt(dwPass)} / ${formatInt(dw.length)}`,
+            totalSub: `เฝ้าระวัง ${formatInt(dwWarn)} • ไม่ผ่าน ${formatInt(dwFail)}`,
+            avgPrimary: dwPh.mean !== null ? `pH ${formatNumber(dwPh.mean, 2)} • ขุ่น ${dwTurb.mean !== null ? formatNumber(dwTurb.mean, 2) : '-'}` : '-',
+            avgSub: dwBioSafeRate !== null ? `ปลอดโคลิฟอร์ม/E.coli ${formatNumber(dwBioSafeRate, 1)}%` : 'ยังไม่มีข้อมูล',
+            paramAvg: `TDS ${dwTds.mean !== null ? `${formatNumber(dwTds.mean, 1)}` : '-'} • กระด้าง ${dwHardness.mean !== null ? `${formatNumber(dwHardness.mean, 1)}` : '-'} • F⁻ ${dwFluoride.mean !== null ? `${formatNumber(dwFluoride.mean, 3)}` : '-'} • Fe ${dwIron.mean !== null ? `${formatNumber(dwIron.mean, 3)}` : '-'}`,
+            rangeDisplay: dwTds.min !== null && dwTds.max !== null
+              ? `TDS ${formatNumber(dwTds.min, 0)} – ${formatNumber(dwTds.max, 0)} mg/L`
+              : (dwPh.min !== null ? `pH ${formatNumber(dwPh.min, 2)} – ${formatNumber(dwPh.max, 2)}` : '-'),
+            ratePct: dwRate,
+            rateLabel: dwRate !== null ? `ผ่าน ${formatNumber(dwRate, 1)}%` : '-',
+            costThb: null,
+            latestDate: dw.length ? toLocalDayKey(dw[dw.length - 1].recorded_at) : '',
+          },
+          {
+            route: 'machine_inspections',
+            icon: ICONS.wrench,
+            accent: '#818CF8',
+            name: 'ตรวจเช็คระบบเครื่องจักรประจำวัน',
+            subNote: `ครอบคลุม ${formatInt(miDistinctMachines)} เครื่องจักร • ผิดปกติ/ซ่อม ${formatInt(miFault)} ครั้ง`,
+            records: mi.length,
+            days: miDays,
+            totalDisplay: `ปกติ ${formatInt(miOk)} / ${formatInt(mi.length)}`,
+            totalSub: `เฝ้าระวัง ${formatInt(miWatch)} • ขัดข้อง ${formatInt(miFault)}`,
+            avgPrimary: miPressure.mean !== null ? `แรงดัน ${formatNumber(miPressure.mean, 2)} Bar` : (miTemp.mean !== null ? `อุณหภูมิ ${formatNumber(miTemp.mean, 1)}°C` : '-'),
+            avgSub: miHours.mean !== null ? `ชั่วโมงสะสมเฉลี่ย ${formatNumber(miHours.mean, 0)} ชม.` : 'ยังไม่มีข้อมูล',
+            paramAvg: `กระแสไฟ ${miCurrent.mean !== null ? `${formatNumber(miCurrent.mean, 2)} A` : '-'} • อุณหภูมิ ${miTemp.mean !== null ? `${formatNumber(miTemp.mean, 1)}°C` : '-'}`,
+            rangeDisplay: miTemp.min !== null && miTemp.max !== null
+              ? `${formatNumber(miTemp.min, 1)} – ${formatNumber(miTemp.max, 1)} °C`
+              : (miPressure.min !== null ? `${formatNumber(miPressure.min, 2)} – ${formatNumber(miPressure.max, 2)} Bar` : '-'),
+            ratePct: miRate,
+            rateLabel: miRate !== null ? `ปกติ ${formatNumber(miRate, 1)}%` : '-',
+            costThb: null,
+            latestDate: mi.length ? toLocalDayKey(mi[mi.length - 1].recorded_at) : '',
+          },
+          ...(cr.length > 0 ? [{
+            route: 'super_admin',
+            icon: ICONS.database,
+            accent: '#2DD4BF',
+            name: 'ข้อมูลตารางเพิ่มเติม (Custom Tables)',
+            subNote: `${formatInt(state.customTables?.length || 0)} ตารางที่สร้างเพิ่มเติมในระบบ`,
+            records: cr.length,
+            days: crDays,
+            totalDisplay: `${formatInt(cr.length)} รายการ`,
+            totalSub: `${formatInt(crDays)} วันที่มีข้อมูล`,
+            avgPrimary: crDays > 0 ? `${formatNumber(cr.length / crDays, 2)} รายการ/วัน` : '-',
+            avgSub: 'ข้อมูลจากตารางส่วนขยาย',
+            paramAvg: 'บันทึกข้อมูลแบบไดนามิก (JSONB)',
+            rangeDisplay: '-',
+            ratePct: 100,
+            rateLabel: 'ใช้งานปกติ',
+            costThb: null,
+            latestDate: toLocalDayKey(cr[cr.length - 1].recorded_at),
+          }] : []),
+        ];
+
+        const activeModulesCount = [wm.length, em.length, totalClOps, wq.length, dw.length, mi.length].filter((n) => n > 0).length;
         const thaiYear = new Date().getFullYear() + 543;
         const clStationsCount = getChlorineStations().length;
 
-        state.dashboardSnapshot = { wm, em, cm, cd, wq, dw, mi, totalWater, estWaterCost, totalKwh, totalElecCost, totalDosingL };
-
-        const portalCards = [
-          { id: 'water_meters', color: 'c-cyan', icon: ICONS.droplet, title: 'ระบบมิเตอร์น้ำ / น้ำเข้า-แยกอาคาร', desc: 'ติดตามปริมาณน้ำประปาเข้าระบบและการใช้น้ำแยกแต่ละอาคาร พร้อมต่อเลขมิเตอร์อัตโนมัติ', count: wm.length },
-          { id: 'electric_meters', color: 'c-orange', icon: ICONS.bolt, title: 'ระบบมิเตอร์พลังงานไฟฟ้า', desc: 'บันทึกหน่วยไฟฟ้า kWh และคำนวณค่าไฟฟ้าโรงสูบน้ำและอาคาร 8 ตึกตามอัตราโรงพยาบาล', count: em.length },
-          { id: 'chlorine_mixing', color: 'c-purple', icon: ICONS.flask, title: 'ระบบผสม & เติมคลอรีน', desc: `จัดการ ${clStationsCount} จุดผสม-เติม (ตึก 9 ชั้น / ตึกชินกุง / เพิ่มจุดใหม่ได้) บันทึกสูตรผสม อัตราปั๊ม และค่า Cl ต้นทาง`, count: totalClOps },
-          { id: 'water_quality', color: 'c-mint', icon: ICONS.checkShield, title: 'ระบบตรวจสอบคุณภาพน้ำ & คลอรีน', desc: 'ตรวจคลอรีนอิสระ pH ความขุ่น ครบทั้ง 8 จุดปลายท่อโรงพยาบาล และประเมินผลมาตรฐาน', count: wq.length },
-          { id: 'drinking_water_quality', color: 'c-blue', icon: ICONS.glassWater, title: 'ระบบตรวจคุณภาพน้ำประปาดื่มได้', desc: 'ตรวจและเทียบเกณฑ์กรมอนามัย พ.ศ. 2563 ครบทั้ง 21+1 พารามิเตอร์ (กายภาพ เคมี โลหะหนัก สารพิษ แบคทีเรีย)', count: dw.length },
-          { id: 'machine_inspections', color: 'c-indigo', icon: ICONS.wrench, title: 'ระบบตรวจเช็คเครื่องจักรประจำวัน', desc: 'ตรวจเช็คปั๊มน้ำ ปั๊มโดสซิ่ง ระบบกรอง RO รอบเช้า บ่าย ดึก พร้อมชั่วโมงทำงานสะสม', count: mi.length },
-        ];
+        state.dashboardSnapshot = {
+          wm: wmPrimary,
+          wmAll: wm,
+          wmSub: wmSubRows,
+          em,
+          cm,
+          cd,
+          wq,
+          dw,
+          mi,
+          cr,
+          totalRecords,
+          activeModulesCount,
+          totalWater,
+          avgWaterDay,
+          waterDays,
+          estWaterCost,
+          avgWaterCostDay,
+          totalKwh,
+          avgKwhDay,
+          elecDays,
+          totalElecCost,
+          avgElecCostDay,
+          effectiveElecRate,
+          secInfo,
+          totalUtilityCost,
+          avgUtilityCostDay,
+          totalDosingL,
+          avgCl,
+          passRate,
+          dwRate,
+          miRate,
+          analyticsMatrix,
+        };
 
         const alertHtml = (failCount + dwFail) > 0 ? `
           <div class="alert-box alert-error" style="margin-bottom:14px;">
@@ -6531,7 +7089,7 @@
 
         const dashCmdDeckHtml = buildCommandDeckHtml({
           moduleKey: 'dashboard',
-          subtitle: '(กรองข้อมูล นำเข้า-ส่งออก ดูตัวอย่าง ตรวจสอบสถิติ และเปิดบันทึกอัตโนมัติทุกมิติ)',
+          subtitle: '(วิเคราะห์ข้อมูลครบทุกส่วนงานในฐานข้อมูล 100% พร้อมกรอง นำเข้า-ส่งออก และบันทึกอัตโนมัติ)',
           totalCount: totalUnfiltered,
           filteredCount: totalRecords,
           activePreset: state.dashboardPeriod,
@@ -6545,7 +7103,7 @@
           categoryLabel: 'หมวดหมู่/ระบบงาน:',
           categoryAllLabel: 'ทุกหมวดหมู่/ระบบงาน',
           categoryOptions: [
-            { value: 'water_meters', label: '💧 ระบบมิเตอร์น้ำ' },
+            { value: 'water_meters', label: '💧 มิเตอร์น้ำประปา & แยกอาคาร' },
             { value: 'electric_meters', label: '⚡ การใช้พลังงานไฟฟ้า' },
             { value: 'chlorine_mixing', label: '🧪 ระบบผสม & เติมคลอรีน' },
             { value: 'water_quality', label: '🛡️ ตรวจคุณภาพน้ำ & คลอรีน' },
@@ -6564,21 +7122,21 @@
 
         const mc = document.getElementById('mainContent');
         mc.innerHTML = `
-          <!-- TOP COMMAND FILTER & ACTION DECK (Reference Screenshot Style) -->
+          <!-- TOP COMMAND FILTER & ACTION DECK -->
           ${dashCmdDeckHtml}
 
-          <!-- GREEN & CLEAN HOSPITAL STANDARD STRIP (Reference Screenshot Style) -->
+          <!-- GREEN & CLEAN HOSPITAL STANDARD + 100% DATABASE VERIFICATION STRIP -->
           <div class="gc-banner">
             <div class="gc-banner-left">
               <span class="gc-emblem">${ICONS.checkShield}</span>
               <div style="min-width:0;">
                 <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;">
                   <strong style="font-family:var(--font-display);font-size:14px;">มาตรฐาน GREEN &amp; CLEAN Hospital</strong>
-                  <span class="badge badge-mint" style="font-size:11px;">กรมอนามัย กระทรวงสาธารณสุข</span>
+                  <span class="badge badge-mint" style="font-size:11px;">วิเคราะห์ฐานข้อมูลจริงครบ 100% (${formatInt(totalRecords)} รายการ / ${activeModulesCount} ระบบมีข้อมูล)</span>
                   <span class="badge badge-blue" style="font-size:11px;">เกณฑ์น้ำประปาดื่มได้ พ.ศ. 2563</span>
                 </div>
                 <div style="font-size:12px;color:var(--text-muted);margin-top:2px;">
-                  ${escapeHtml(state.settings.hospital_name)} • การบริหารจัดการน้ำประปาโรงพยาบาล ประสิทธิภาพพลังงาน และการเฝ้าระวังคุณภาพน้ำครบวงจร
+                  ${escapeHtml(state.settings.hospital_name)} • คำนวณค่าเฉลี่ยจริงจากทุกเรคคอร์ดในฐานข้อมูล (แยกวันทำการ/วันหยุด, ไม่นับซ้ำมิเตอร์หลัก-ย่อย, ไม่นำค่าว่างมาเฉลี่ยเป็นศูนย์)
                 </div>
               </div>
             </div>
@@ -6599,22 +7157,26 @@
               <span class="exec-dot cyan"></span>
               <span>1. ข้อมูลน้ำประปา &amp; การควบคุมคุณภาพน้ำทั้งหมด (Water Supply &amp; Quality Overview)</span>
             </div>
-            <span class="exec-sec-note">เกณฑ์ติดตามมิเตอร์น้ำหลัก คลอรีนอิสระปลายท่อ และการผสม-เติมคลอรีน</span>
+            <span class="exec-sec-note">${usingMainOnly ? 'คิดยอดรวมจากมิเตอร์หลัก WM-01 (ไม่นับซ้ำมิเตอร์ย่อยอาคาร)' : 'คำนวณตามขอบเขตมิเตอร์ที่กรอง'} • ช่วงข้อมูล ${wmStats.firstDate ? `${formatShortThaiDay(wmStats.firstDate)} – ${formatShortThaiDay(wmStats.lastDate)}` : 'ทั้งหมด'}</span>
           </div>
 
           <div class="neon-kpi-grid">
             <div class="neon-card nc-cyan">
               <div class="neon-card-top">
                 <span class="neon-card-label">${ICONS.droplet} ปริมาณน้ำใช้ทั้งหมด</span>
-                <span class="neon-tag">มิเตอร์น้ำหลัก</span>
+                <span class="neon-tag">${usingMainOnly ? 'มิเตอร์หลัก WM-01' : `${wmDistinctMeters} มิเตอร์`}</span>
               </div>
               <div>
                 <div class="neon-val num">${formatNumber(totalWater, 2)}<span class="unit">ลบ.ม.</span></div>
-                <div class="neon-sub-line">บันทึกแล้ว ${formatInt(wm.length)} รายการ (${formatInt(waterDays)} วันที่มีข้อมูล)</div>
+                <div class="neon-sub-line">
+                  ${wmStats.weekdayAvg !== null && wmStats.weekendAvg !== null
+                    ? `วันทำการเฉลี่ย <strong>${formatNumber(wmStats.weekdayAvg, 1)}</strong> | วันหยุด/ส-อา <strong>${formatNumber(wmStats.weekendAvg, 1)}</strong> ลบ.ม.`
+                    : `บันทึกแล้ว ${formatInt(wmPrimary.length)} รายการ (${formatInt(waterDays)} วันที่มีข้อมูล)`}
+                </div>
               </div>
               <div class="neon-card-foot">
-                <span>เฉลี่ย <strong>${formatNumber(avgWaterDay, 2)}</strong> ลบ.ม./วัน</span>
-                <span>ล่าสุด <strong>${formatNumber(latestWater, 2)}</strong></span>
+                <span>เฉลี่ย <strong>${formatNumber(avgWaterDay, 2)}</strong> ลบ.ม./วัน (${formatInt(waterDays)} วัน)</span>
+                <span>วันล่าสุด <strong>${formatNumber(latestWater, 2)}</strong></span>
               </div>
             </div>
 
@@ -6625,26 +7187,30 @@
               </div>
               <div>
                 <div class="neon-val num">฿${formatNumber(estWaterCost, 2)}<span class="unit">บาท</span></div>
-                <div class="neon-sub-line">มิเตอร์สภาพปกติ ${formatInt(wmNormalCnt)} / ${formatInt(wm.length)} รายการ</div>
+                <div class="neon-sub-line">
+                  มิเตอร์ปกติ ${wmNormalRate !== null ? `${formatNumber(wmNormalRate, 1)}%` : '-'} (${formatInt(wmNormalCnt)}/${formatInt(wm.length)})${wmPressure.mean !== null ? ` • แรงดันเฉลี่ย ${formatNumber(wmPressure.mean, 2)} Bar` : ''}
+                </div>
               </div>
               <div class="neon-card-foot">
                 <span>เฉลี่ย <strong>฿${formatNumber(avgWaterCostDay, 2)}</strong>/วัน</span>
-                <span>อัตรา <strong>${formatNumber(waterRate, 2)}</strong> บ./ลบ.ม.</span>
+                <span>${wmSubRows.length > 0 && usingMainOnly ? `ย่อยอาคาร <strong>${formatNumber(wmSubStats.total, 0)}</strong> ลบ.ม.` : `อัตรา <strong>${formatNumber(waterRate, 2)}</strong> บ./ลบ.ม.`}</span>
               </div>
             </div>
 
             <div class="neon-card nc-mint">
               <div class="neon-card-top">
-                <span class="neon-card-label">${ICONS.checkShield} คลอรีนอิสระเฉลี่ย</span>
+                <span class="neon-card-label">${ICONS.checkShield} คลอรีนอิสระเฉลี่ย (ปลายท่อ)</span>
                 <span class="neon-tag">${passRate !== null ? `ผ่าน ${formatNumber(passRate, 1)}%` : 'มาตรฐาน รพ.'}</span>
               </div>
               <div>
-                <div class="neon-val num">${avgCl !== null ? formatNumber(avgCl, 2) : '-'}<span class="unit">mg/L</span></div>
-                <div class="neon-sub-line">เกณฑ์ปลายท่อ ${state.settings.cl_min_mgl}–${state.settings.cl_max_mgl} mg/L</div>
+                <div class="neon-val num">${avgCl !== null ? formatNumber(avgCl, 3) : '-'}<span class="unit">mg/L</span></div>
+                <div class="neon-sub-line">
+                  pH เฉลี่ย <strong>${wqPh.mean !== null ? formatNumber(wqPh.mean, 2) : '-'}</strong> • ความขุ่นเฉลี่ย <strong>${wqTurb.mean !== null ? formatNumber(wqTurb.mean, 2) : '-'}</strong> NTU
+                </div>
               </div>
               <div class="neon-card-foot">
-                <span>ผ่านเกณฑ์ <strong>${formatInt(passCount)}</strong> / ${formatInt(wq.length)}</span>
-                <span>เฝ้าระวัง/ตก <strong>${formatInt(warnCount + failCount)}</strong></span>
+                <span>ผ่าน <strong>${formatInt(passCount)}</strong> / ${formatInt(wq.length)} ครั้ง</span>
+                <span>ช่วง <strong>${wqCl.min !== null ? `${formatNumber(wqCl.min, 2)}–${formatNumber(wqCl.max, 2)}` : '-'}</strong></span>
               </div>
             </div>
 
@@ -6655,11 +7221,13 @@
               </div>
               <div>
                 <div class="neon-val num">${formatNumber(totalDosingL, 2)}<span class="unit">ลิตร</span></div>
-                <div class="neon-sub-line">เตรียมสารละลายรวม ${formatNumber(totalMixSolL, 1)} ลิตร</div>
+                <div class="neon-sub-line">
+                  สารละลายรวม ${formatNumber(totalMixSolL, 1)} ล. • เข้มข้นเฉลี่ย <strong>${clConcMean.mean !== null ? `${formatNumber(clConcMean.mean, 2)}%` : '-'}</strong>${clOutletMean.mean !== null ? ` • Cl ต้นทาง ${formatNumber(clOutletMean.mean, 2)}` : ''}
+                </div>
               </div>
               <div class="neon-card-foot">
+                <span>เฉลี่ย <strong>${clDoseStats.avgPerDay !== null ? formatNumber(clDoseStats.avgPerDay, 2) : '0.00'}</strong> ลิตร/วัน</span>
                 <span>บันทึก <strong>${formatInt(totalClOps)}</strong> ครั้ง</span>
-                <span>ตึก 9 ชั้น &amp; ตึกชินกุง</span>
               </div>
             </div>
           </div>
@@ -6670,22 +7238,22 @@
               <span class="exec-dot amber"></span>
               <span>2. ข้อมูลพลังงานไฟฟ้า &amp; ต้นทุนการเดินระบบ (Electricity &amp; Energy Overview)</span>
             </div>
-            <span class="exec-sec-note">มิเตอร์ไฟฟ้าโรงสูบน้ำและอาคารโรงพยาบาล 8 ตึก</span>
+            <span class="exec-sec-note">วิเคราะห์ครบทุกมิเตอร์ไฟฟ้า (${formatInt(emDistinctMeters)} จุด • ${formatInt(elecDays)} วันที่มีข้อมูล) พร้อมค่า SEC แม่นยำ 100%</span>
           </div>
 
           <div class="neon-kpi-grid">
             <div class="neon-card nc-amber">
               <div class="neon-card-top">
                 <span class="neon-card-label">${ICONS.bolt} หน่วยไฟฟ้ารวม</span>
-                <span class="neon-tag">kWh มิเตอร์</span>
+                <span class="neon-tag">${emDistinctMeters > 0 ? `${emDistinctMeters} มิเตอร์ kWh` : 'kWh มิเตอร์'}</span>
               </div>
               <div>
                 <div class="neon-val num">${formatNumber(totalKwh, 2)}<span class="unit">kWh</span></div>
-                <div class="neon-sub-line">บันทึกมิเตอร์ไฟฟ้า ${formatInt(em.length)} รายการ</div>
+                <div class="neon-sub-line">บันทึก ${formatInt(em.length)} รายการ (${formatInt(elecDays)} วัน) • เฉลี่ย ${emStats.avgPerRecord !== null ? formatNumber(emStats.avgPerRecord, 2) : '0.00'} kWh/ครั้ง</div>
               </div>
               <div class="neon-card-foot">
                 <span>เฉลี่ย <strong>${formatNumber(avgKwhDay, 2)}</strong> kWh/วัน</span>
-                <span>ล่าสุด <strong>${formatNumber(latestKwh, 2)}</strong></span>
+                <span>วันล่าสุด <strong>${formatNumber(latestKwh, 2)}</strong></span>
               </div>
             </div>
 
@@ -6696,26 +7264,30 @@
               </div>
               <div>
                 <div class="neon-val num">฿${formatNumber(totalElecCost, 2)}<span class="unit">บาท</span></div>
-                <div class="neon-sub-line">คำนวณตามอัตราค่าไฟโรงพยาบาล</div>
+                <div class="neon-sub-line">
+                  ${emVolt.mean !== null || emAmp.mean !== null
+                    ? `แรงดันเฉลี่ย ${emVolt.mean !== null ? `${formatNumber(emVolt.mean, 1)} V` : '-'} • กระแสเฉลี่ย ${emAmp.mean !== null ? `${formatNumber(emAmp.mean, 1)} A` : '-'}`
+                    : `คำนวณจากอัตราค่าไฟจริงรายรายการ (฿${formatNumber(effectiveElecRate, 2)}/kWh)`}
+                </div>
               </div>
               <div class="neon-card-foot">
                 <span>เฉลี่ย <strong>฿${formatNumber(avgElecCostDay, 2)}</strong>/วัน</span>
-                <span>อุปกรณ์ปกติ <strong>${formatInt(emNormalCnt)}</strong></span>
+                <span>อุปกรณ์ปกติ <strong>${formatInt(emNormalCnt)}/${formatInt(em.length)}</strong></span>
               </div>
             </div>
 
             <div class="neon-card nc-sky">
               <div class="neon-card-top">
-                <span class="neon-card-label">${ICONS.bolt} อัตราค่าไฟ &amp; พลังงานจำเพาะ</span>
-                <span class="neon-tag">ต่อหน่วย</span>
+                <span class="neon-card-label">${ICONS.bolt} พลังงานจำเพาะ (SEC) &amp; อัตราไฟ</span>
+                <span class="neon-tag">${secInfo.method === 'overlap' ? `${secInfo.overlapDays} วันคู่กัน` : 'เฉลี่ยรายวัน'}</span>
               </div>
               <div>
-                <div class="neon-val num">฿${formatNumber(elecRate, 2)}<span class="unit">บ./kWh</span></div>
-                <div class="neon-sub-line">พลังงานจำเพาะ SEC: ${formatNumber(secRatio, 3)} kWh/ลบ.ม.</div>
+                <div class="neon-val num">${secInfo.value !== null ? formatNumber(secInfo.value, 3) : '-'}<span class="unit">kWh/ลบ.ม.</span></div>
+                <div class="neon-sub-line">${escapeHtml(secInfo.label)}</div>
               </div>
               <div class="neon-card-foot">
-                <span>ต้นทุนน้ำเฉลี่ย <strong>฿${formatNumber(waterRate, 2)}</strong>/ลบ.ม.</span>
-                <span>ตามเกณฑ์</span>
+                <span>ค่าไฟเฉลี่ย <strong>฿${formatNumber(effectiveElecRate, 2)}</strong>/kWh</span>
+                <span>ค่าน้ำ <strong>฿${formatNumber(waterRate, 2)}</strong>/ลบ.ม.</span>
               </div>
             </div>
 
@@ -6726,7 +7298,7 @@
               </div>
               <div>
                 <div class="neon-val num">฿${formatNumber(totalUtilityCost, 2)}<span class="unit">บาท</span></div>
-                <div class="neon-sub-line">รวมค่าน้ำประปาและพลังงานไฟฟ้าทั้งหมด</div>
+                <div class="neon-sub-line">ต้นทุนสาธารณูปโภคเฉลี่ย <strong>฿${formatNumber(avgUtilityCostDay, 2)}</strong>/วัน (น้ำ + ไฟฟ้า)</div>
               </div>
               <div class="neon-card-foot">
                 <span>น้ำ <strong style="color:#22D3EE;">฿${formatNumber(estWaterCost, 0)}</strong></span>
@@ -6735,19 +7307,11 @@
             </div>
           </div>
 
-          <!-- SECTION 3: DRINKING WATER 2563 & EQUIPMENT READINESS STRIP -->
-          <div class="exec-eco-strip">
-            <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
-              <span class="gc-emblem">${ICONS.glassWater}</span>
-              <div>
-                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-                  <strong style="font-family:var(--font-display);font-size:14.5px;">3. มาตรฐานคุณภาพน้ำประปาดื่มได้ 2563 &amp; ความพร้อมเครื่องจักร (Drinking Water &amp; Equipment)</strong>
-                  <span class="badge badge-mint">DOH 2563 STANDARD</span>
-                </div>
-                <div style="font-size:12px;color:var(--text-muted);margin-top:2px;">
-                  น้ำประปาดื่มได้ครบ 21+1 พารามิเตอร์: ผ่านเกณฑ์ <strong style="color:#34D399;">${dwRate !== null ? `${formatNumber(dwRate, 1)}%` : 'พร้อมบันทึก'}</strong> (${formatInt(dwPass)}/${formatInt(dw.length)} ตัวอย่าง) • เครื่องจักรทำงานปกติ <strong style="color:#38BDF8;">${miRate !== null ? `${formatNumber(miRate, 1)}%` : 'พร้อมบันทึก'}</strong> (${formatInt(miOk)}/${formatInt(mi.length)} ครั้ง)
-                </div>
-              </div>
+          <!-- SECTION 3: DRINKING WATER 2563 & EQUIPMENT READINESS (FULL 4-CARD EXACT AVERAGES) -->
+          <div class="exec-sec-head">
+            <div class="exec-sec-title">
+              <span class="exec-dot mint"></span>
+              <span>3. มาตรฐานคุณภาพน้ำประปาดื่มได้ 2563 &amp; ความพร้อมระบบเครื่องจักร (Drinking Water &amp; Equipment Averages)</span>
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;" class="no-print">
               <button type="button" class="btn btn-outline btn-sm" data-action="goto-route" data-route="drinking_water_quality">${ICONS.glassWater} ตรวจน้ำประปาดื่มได้ 2563</button>
@@ -6755,45 +7319,250 @@
             </div>
           </div>
 
-          <!-- 6 SYMMETRICAL MODULE QUICK-LAUNCH CARDS -->
-          <div class="portal-cards-grid">
-            ${portalCards.map((c) => `
-              <div class="portal-mod-card ${c.color}">
-                <div class="portal-mod-head">
-                  <div class="portal-mod-icon ${c.color}">${c.icon}</div>
-                  <span class="badge badge-mint"><span class="status-dot online" style="width:6px;height:6px;box-shadow:none;"></span> ออนไลน์ (${formatInt(c.count)})</span>
-                </div>
-                <div>
-                  <div class="portal-mod-title">${escapeHtml(c.title)}</div>
-                  <div class="portal-mod-desc">${escapeHtml(c.desc)}</div>
-                </div>
-                <div class="portal-mod-actions">
-                  <button type="button" class="btn portal-mod-cta ${c.color}" data-action="goto-route" data-route="${c.id}">เข้าสู่ระบบ &nearr;</button>
-                  ${canWriteOps() ? `<button type="button" class="btn btn-autogen btn-icon" data-action="open-autogen" data-module="${c.id}" title="บันทึกข้อมูลอัตโนมัติประจำวัน">${ICONS.zap}</button>` : ''}
-                </div>
+          <div class="neon-kpi-grid">
+            <div class="neon-card nc-mint">
+              <div class="neon-card-top">
+                <span class="neon-card-label">${ICONS.glassWater} น้ำประปาดื่มได้ (DOH 2563)</span>
+                <span class="neon-tag">21+1 พารามิเตอร์</span>
               </div>
-            `).join('')}
+              <div>
+                <div class="neon-val num">${dwRate !== null ? `${formatNumber(dwRate, 1)}%` : '-'}<span class="unit">ผ่านเกณฑ์</span></div>
+                <div class="neon-sub-line">ผ่าน ${formatInt(dwPass)}/${formatInt(dw.length)} ตัวอย่าง • เฉลี่ยผ่านรายพารามิเตอร์ <strong>${dwParamPassPct.mean !== null ? `${formatNumber(dwParamPassPct.mean, 1)}%` : '-'}</strong></div>
+              </div>
+              <div class="neon-card-foot">
+                <span>pH เฉลี่ย <strong>${dwPh.mean !== null ? formatNumber(dwPh.mean, 2) : '-'}</strong></span>
+                <span>ขุ่นเฉลี่ย <strong>${dwTurb.mean !== null ? `${formatNumber(dwTurb.mean, 2)} NTU` : '-'}</strong></span>
+              </div>
+            </div>
+
+            <div class="neon-card nc-cyan">
+              <div class="neon-card-top">
+                <span class="neon-card-label">${ICONS.flask} ค่าเฉลี่ยเคมีน้ำดื่ม (TDS / แร่ธาตุ)</span>
+                <span class="neon-tag">เกณฑ์ ≤ 500</span>
+              </div>
+              <div>
+                <div class="neon-val num">${dwTds.mean !== null ? formatNumber(dwTds.mean, 1) : '-'}<span class="unit">mg/L TDS</span></div>
+                <div class="neon-sub-line">กระด้างเฉลี่ย <strong>${dwHardness.mean !== null ? formatNumber(dwHardness.mean, 1) : '-'}</strong> • ฟลูออไรด์ <strong>${dwFluoride.mean !== null ? formatNumber(dwFluoride.mean, 3) : '-'}</strong> • สี ${dwColor.mean !== null ? `${formatNumber(dwColor.mean, 1)} Pt-Co` : '-'}</div>
+              </div>
+              <div class="neon-card-foot">
+                <span>Cl น้ำดื่ม <strong>${dwCl.mean !== null ? `${formatNumber(dwCl.mean, 2)} mg/L` : '-'}</strong></span>
+                <span>ปลอดเชื้อ <strong>${dwBioSafeRate !== null ? `${formatNumber(dwBioSafeRate, 1)}%` : '-'}</strong></span>
+              </div>
+            </div>
+
+            <div class="neon-card nc-blue">
+              <div class="neon-card-top">
+                <span class="neon-card-label">${ICONS.wrench} ความพร้อมระบบเครื่องจักร</span>
+                <span class="neon-tag">${formatInt(miDistinctMachines)} เครื่องจักร</span>
+              </div>
+              <div>
+                <div class="neon-val num">${miRate !== null ? `${formatNumber(miRate, 1)}%` : '-'}<span class="unit">ทำงานปกติ</span></div>
+                <div class="neon-sub-line">ตรวจแล้ว ${formatInt(mi.length)} ครั้ง (${formatInt(miDays)} วัน) • ปกติ ${formatInt(miOk)} • เฝ้าระวัง ${formatInt(miWatch)}</div>
+              </div>
+              <div class="neon-card-foot">
+                <span>แรงดันเฉลี่ย <strong>${miPressure.mean !== null ? `${formatNumber(miPressure.mean, 2)} Bar` : '-'}</strong></span>
+                <span>กระแสเฉลี่ย <strong>${miCurrent.mean !== null ? `${formatNumber(miCurrent.mean, 2)} A` : '-'}</strong></span>
+              </div>
+            </div>
+
+            <div class="neon-card nc-purple">
+              <div class="neon-card-top">
+                <span class="neon-card-label">${ICONS.bolt} อุณหภูมิ &amp; ชั่วโมงเครื่องจักร</span>
+                <span class="neon-tag">ค่าเฉลี่ยวิศวกรรม</span>
+              </div>
+              <div>
+                <div class="neon-val num">${miTemp.mean !== null ? formatNumber(miTemp.mean, 1) : '-'}<span class="unit">°C เฉลี่ย</span></div>
+                <div class="neon-sub-line">ชั่วโมงสะสมเฉลี่ย <strong>${miHours.mean !== null ? formatNumber(miHours.mean, 0) : '-'}</strong> ชม. ${miHours.max !== null ? `(สูงสุด ${formatNumber(miHours.max, 0)} ชม.)` : ''}</div>
+              </div>
+              <div class="neon-card-foot">
+                <span>ช่วงอุณหภูมิ <strong>${miTemp.min !== null ? `${formatNumber(miTemp.min, 1)}–${formatNumber(miTemp.max, 1)}°C` : '-'}</strong></span>
+                <span>ขัดข้อง/ซ่อม <strong>${formatInt(miFault)}</strong> ครั้ง</span>
+              </div>
+            </div>
           </div>
 
-          <!-- 4 Interactive Charts -->
-          <div class="charts-grid">
-            <div class="card">
-              <div class="card-header"><h3>${ICONS.droplet} แนวโน้มปริมาณการใช้น้ำรายวัน (ลบ.ม.)</h3></div>
-              <div class="card-body"><div class="chart-box"><canvas id="chartWater"></canvas></div></div>
+          <!-- SECTION 4: EXECUTIVE VISUAL ANALYTICS CHARTS -->
+          <div class="exec-sec-head" style="margin-top:20px;">
+            <div class="exec-sec-title">
+              <span class="exec-dot cyan"></span>
+              <span>4. กราฟวิเคราะห์แนวโน้มการใช้น้ำ พลังงาน และคุณภาพน้ำ (Visual Analytics)</span>
             </div>
-            <div class="card">
-              <div class="card-header"><h3>${ICONS.bolt} การใช้พลังงานไฟฟ้าโรงสูบน้ำ (kWh)</h3></div>
-              <div class="card-body"><div class="chart-box"><canvas id="chartElectric"></canvas></div></div>
+            <div class="gc-period-group no-print">
+              <span style="font-size:11.5px;color:var(--text-muted);padding:0 6px;">มุมมองกราฟ:</span>
+              <button type="button" class="gc-period-btn ${state.dashboardChartMode === 'monthly' ? 'active' : ''}" data-action="set-dash-chart-mode" data-mode="monthly">📊 รายเดือน</button>
+              <button type="button" class="gc-period-btn ${state.dashboardChartMode === '30d' ? 'active' : ''}" data-action="set-dash-chart-mode" data-mode="30d">📅 30 วันล่าสุด</button>
+              <button type="button" class="gc-period-btn ${state.dashboardChartMode === 'yearly' ? 'active' : ''}" data-action="set-dash-chart-mode" data-mode="yearly">📆 รายปี พ.ศ.</button>
             </div>
-            <div class="card">
-              <div class="card-header">
-                <h3>${ICONS.checkShield} ค่าคลอรีนอิสระคงเหลือเทียบเกณฑ์ (${state.settings.cl_min_mgl}–${state.settings.cl_max_mgl} mg/L)</h3>
+          </div>
+
+          <!-- Analytics Row 1: Water Supply Trend (1.38fr) + Electricity Usage (1fr) -->
+          <div class="analytics-row">
+            <div class="chart-card">
+              <div class="chart-card-head">
+                <div>
+                  <div class="chart-card-title" style="color:#22D3EE;">${ICONS.droplet}<span>แนวโน้มปริมาณการใช้น้ำประปา (ลบ.ม.)</span></div>
+                  <div class="chart-card-sub" id="chartWaterSubtitle">สรุปแนวโน้มปริมาณการใช้น้ำพร้อมเส้นค่าเฉลี่ยอ้างอิง</div>
+                </div>
+                <div class="chart-stat-pills">
+                  <span class="chart-stat-chip cyan">รวม ${formatNumber(totalWater, 0)} ลบ.ม.</span>
+                  <span class="chart-stat-chip">เฉลี่ย ${formatNumber(avgWaterDay, 2)}/วัน</span>
+                </div>
               </div>
-              <div class="card-body"><div class="chart-box"><canvas id="chartChlorine"></canvas></div></div>
+              <div class="chart-card-body">
+                <div class="chart-box-lg"><canvas id="chartWater"></canvas></div>
+              </div>
             </div>
-            <div class="card">
-              <div class="card-header"><h3>${ICONS.report} สัดส่วนผลการตรวจสอบคุณภาพน้ำ</h3></div>
-              <div class="card-body"><div class="chart-box"><canvas id="chartQualityPie"></canvas></div></div>
+
+            <div class="chart-card">
+              <div class="chart-card-head">
+                <div>
+                  <div class="chart-card-title" style="color:#FBBF24;">${ICONS.bolt}<span>การใช้พลังงานไฟฟ้า &amp; ต้นทุนค่าไฟ</span></div>
+                  <div class="chart-card-sub" id="chartElectricSubtitle">เปรียบเทียบหน่วยไฟฟ้า kWh และค่าไฟประมาณการ</div>
+                </div>
+                <div class="chart-stat-pills">
+                  <span class="chart-stat-chip amber">${formatNumber(totalKwh, 1)} kWh</span>
+                  <span class="chart-stat-chip">เฉลี่ย ${formatNumber(avgKwhDay, 1)}/วัน</span>
+                </div>
+              </div>
+              <div class="chart-card-body">
+                <div class="chart-box-lg"><canvas id="chartElectric"></canvas></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Analytics Row 2: Chlorine Safe Band (1.38fr) + Water Quality & Drinking Water Breakdown (1fr) -->
+          <div class="analytics-row">
+            <div class="chart-card">
+              <div class="chart-card-head">
+                <div>
+                  <div class="chart-card-title" style="color:#34D399;">${ICONS.checkShield}<span>ค่าคลอรีนอิสระปลายท่อเทียบช่วงมาตรฐาน</span></div>
+                  <div class="chart-card-sub">แถบสีเขียว = ช่วงปลอดภัย ${state.settings.cl_min_mgl}–${state.settings.cl_max_mgl} mg/L (แสดง 24 ครั้งล่าสุดจากทั้งหมด ${formatInt(wqCl.count)} ครั้ง)</div>
+                </div>
+                <div class="chart-stat-pills">
+                  <span class="chart-stat-chip emerald">เฉลี่ย ${avgCl !== null ? formatNumber(avgCl, 3) : '-'} mg/L</span>
+                  <span class="chart-stat-chip">ตรวจ ${formatInt(wq.length)} ครั้ง</span>
+                </div>
+              </div>
+              <div class="chart-card-body">
+                <div class="chart-box-lg"><canvas id="chartChlorine"></canvas></div>
+              </div>
+            </div>
+
+            <div class="chart-card">
+              <div class="chart-card-head">
+                <div>
+                  <div class="chart-card-title" style="color:#A78BFA;">${ICONS.report}<span>สัดส่วนคุณภาพน้ำประปา &amp; น้ำดื่ม 2563</span></div>
+                  <div class="chart-card-sub">ภาพรวมอัตราผ่านเกณฑ์มาตรฐานโรงพยาบาลทั้งหมด</div>
+                </div>
+                <div class="chart-stat-pills">
+                  <span class="chart-stat-chip emerald">ผ่าน ${passRate !== null ? `${formatNumber(passRate, 1)}%` : '-'}</span>
+                </div>
+              </div>
+              <div class="chart-card-body">
+                <div class="donut-split">
+                  <div class="donut-ring-wrap">
+                    <canvas id="chartQualityPie"></canvas>
+                    <div class="donut-center-overlay">
+                      <div class="donut-center-val num">${passRate !== null ? `${formatNumber(passRate, 1)}%` : '—'}</div>
+                      <div class="donut-center-lbl">ผ่านเกณฑ์รวม</div>
+                    </div>
+                  </div>
+                  <div class="donut-legend-list">
+                    <div class="donut-legend-row">
+                      <span style="display:flex;align-items:center;gap:8px;"><span class="donut-dot" style="background:#10B981;box-shadow:0 0 8px #10B981;"></span>ผ่านเกณฑ์มาตรฐาน</span>
+                      <strong class="num" style="color:#34D399;">${formatInt(passCount)} ครั้ง</strong>
+                    </div>
+                    <div class="donut-legend-row">
+                      <span style="display:flex;align-items:center;gap:8px;"><span class="donut-dot" style="background:#F59E0B;"></span>เฝ้าระวัง</span>
+                      <strong class="num" style="color:#FBBF24;">${formatInt(warnCount)} ครั้ง</strong>
+                    </div>
+                    <div class="donut-legend-row">
+                      <span style="display:flex;align-items:center;gap:8px;"><span class="donut-dot" style="background:#F43F5E;"></span>ไม่ผ่านเกณฑ์</span>
+                      <strong class="num" style="color:#FB7185;">${formatInt(failCount)} ครั้ง</strong>
+                    </div>
+                    <div class="donut-legend-row" style="border-color:rgba(56,189,248,0.28);background:rgba(14,165,233,0.06);">
+                      <span style="display:flex;align-items:center;gap:8px;"><span class="donut-dot" style="background:#38BDF8;"></span>น้ำดื่ม 2563 (21+1)</span>
+                      <strong class="num" style="color:#38BDF8;">ผ่าน ${formatInt(dwPass)} / ${formatInt(dw.length)}</strong>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- SECTION 5: FULL-DATABASE EXACT AVERAGES ANALYTICS MATRIX -->
+          <div class="exec-sec-head" style="margin-top:20px;">
+            <div class="exec-sec-title">
+              <span class="exec-dot mint"></span>
+              <span>5. ตารางสรุปผลวิเคราะห์และค่าเฉลี่ยจริง 100% ครบทุกส่วนในฐานข้อมูล (Live Database Analytics Matrix)</span>
+            </div>
+            <span class="exec-sec-note">ดึงข้อมูลทุกตารางแบบไม่จำกัดจำนวนแถว • คำนวณตามวันที่เวลาไทย (UTC+7) และตัดค่าว่างออกจากการเฉลี่ย</span>
+          </div>
+
+          <div class="card" style="margin-bottom:18px;">
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>ส่วนงาน / ตารางฐานข้อมูล</th>
+                    <th style="text-align:right;">จำนวนข้อมูล / วัน</th>
+                    <th style="text-align:right;">ผลรวมสะสม</th>
+                    <th style="text-align:right;">ค่าเฉลี่ยจริง 100%</th>
+                    <th>ค่าเฉลี่ยพารามิเตอร์หลัก</th>
+                    <th style="text-align:right;">ช่วงต่ำสุด – สูงสุด</th>
+                    <th style="text-align:center;">ผ่านเกณฑ์ / สถานะ</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${analyticsMatrix.map((row) => {
+                    const badgeCls = row.ratePct === null ? 'badge-muted'
+                      : (row.ratePct >= 90 ? 'badge-mint' : (row.ratePct >= 70 ? 'badge-orange' : 'badge-danger'));
+                    return `
+                      <tr>
+                        <td>
+                          <div style="display:flex;align-items:flex-start;gap:9px;">
+                            <span style="color:${row.accent};margin-top:2px;flex-shrink:0;">${row.icon}</span>
+                            <div>
+                              <button type="button" data-action="goto-route" data-route="${escapeHtml(row.route)}" style="background:none;border:none;padding:0;color:var(--text);font-family:var(--font-display);font-weight:700;font-size:13px;cursor:pointer;text-align:left;text-decoration:none;">
+                                ${escapeHtml(row.name)}
+                              </button>
+                              <div style="font-size:11.5px;color:var(--text-muted);margin-top:1px;">${escapeHtml(row.subNote)}</div>
+                            </div>
+                          </div>
+                        </td>
+                        <td class="num" style="text-align:right;white-space:nowrap;">
+                          <strong>${formatInt(row.records)} รายการ</strong>
+                          <div style="font-size:11px;color:var(--text-muted);">${formatInt(row.days)} วัน${row.latestDate ? ` • ล่าสุด ${formatShortThaiDay(row.latestDate)}` : ''}</div>
+                        </td>
+                        <td class="num" style="text-align:right;white-space:nowrap;">
+                          <strong>${escapeHtml(row.totalDisplay)}</strong>
+                          <div style="font-size:11px;color:var(--text-muted);">${escapeHtml(row.totalSub)}</div>
+                        </td>
+                        <td class="num" style="text-align:right;white-space:nowrap;">
+                          <strong style="color:${row.accent};font-size:13.5px;">${escapeHtml(row.avgPrimary)}</strong>
+                          <div style="font-size:11px;color:var(--text-muted);">${escapeHtml(row.avgSub)}</div>
+                        </td>
+                        <td style="font-size:12px;color:var(--text-secondary);">${escapeHtml(row.paramAvg)}</td>
+                        <td class="num" style="text-align:right;white-space:nowrap;font-size:12px;">${escapeHtml(row.rangeDisplay)}</td>
+                        <td style="text-align:center;white-space:nowrap;">
+                          <span class="badge ${badgeCls}">${escapeHtml(row.rateLabel)}</span>
+                        </td>
+                      </tr>
+                    `;
+                  }).join('')}
+                </tbody>
+                <tfoot>
+                  <tr class="table-summary-row">
+                    <td><strong>📊 สรุปฐานข้อมูลทั้งหมด (${activeModulesCount}/6 ระบบหลักมีข้อมูล)</strong></td>
+                    <td class="num" style="text-align:right;"><strong>${formatInt(totalRecords)} รายการ</strong></td>
+                    <td class="num" style="text-align:right;"><strong>฿${formatNumber(totalUtilityCost, 2)}</strong></td>
+                    <td class="num" style="text-align:right;"><strong style="color:#2DD4BF;">฿${formatNumber(avgUtilityCostDay, 2)}/วัน</strong></td>
+                    <td style="font-size:12px;">SEC: <strong>${secInfo.value !== null ? `${formatNumber(secInfo.value, 3)} kWh/ลบ.ม.` : '-'}</strong> • Cl: <strong>${avgCl !== null ? `${formatNumber(avgCl, 3)} mg/L` : '-'}</strong></td>
+                    <td class="num" style="text-align:right;">100% ครบทุกแถว</td>
+                    <td style="text-align:center;"><span class="badge badge-mint">Supabase Live</span></td>
+                  </tr>
+                </tfoot>
+              </table>
             </div>
           </div>
 
@@ -6859,136 +7628,393 @@
           renderDashboard();
         }, 'dashboard');
 
-        renderDashboardCharts(wm, em, wq, { passCount, warnCount, failCount });
+        renderDashboardCharts(wmPrimary, em, wq, { passCount, warnCount, failCount, effectiveElecRate });
       }
 
-      function groupSumByDate(rows, valKey) {
-        const map = new Map();
+      function aggregateChartSeries(rows, valKey, mode = 'monthly') {
+        const dayMap = new Map();
         rows.forEach((r) => {
-          const day = (r.recorded_at || '').slice(0, 10);
+          const day = toLocalDayKey(r.recorded_at);
           if (!day) return;
-          map.set(day, (map.get(day) || 0) + Number(r[valKey] || 0));
+          const v = Number(typeof valKey === 'function' ? valKey(r) : r[valKey]);
+          if (!Number.isFinite(v)) return;
+          dayMap.set(day, (dayMap.get(day) || 0) + v);
         });
-        const sorted = [...map.entries()].sort((a, b) => a[0].localeCompare(b[0]));
+        const sortedDays = [...dayMap.entries()].sort((a, b) => a[0].localeCompare(b[0]));
+        if (sortedDays.length === 0) return { labels: [], values: [], dayCounts: [], effectiveMode: 'daily' };
+
+        const distinctMonths = new Set(sortedDays.map(([d]) => d.slice(0, 7)));
+
+        // If user chose '30d' OR there is only 1 month of data in 'monthly' mode -> show crisp daily bars/line
+        if (mode === '30d' || (mode === 'monthly' && distinctMonths.size <= 1)) {
+          const slice = sortedDays.slice(-30);
+          return {
+            labels: slice.map(([d]) => {
+              const dt = new Date(`${d}T00:00:00`);
+              return `${dt.getDate()} ${THAI_MONTHS_SHORT[dt.getMonth()]}`;
+            }),
+            values: slice.map(([, v]) => Number(v.toFixed(2))),
+            dayCounts: slice.map(() => 1),
+            effectiveMode: 'daily',
+          };
+        }
+
+        if (mode === 'yearly') {
+          const yrMap = new Map();
+          const yrDays = new Map();
+          sortedDays.forEach(([d, v]) => {
+            const yr = Number(d.slice(0, 4)) + 543;
+            yrMap.set(yr, (yrMap.get(yr) || 0) + v);
+            yrDays.set(yr, (yrDays.get(yr) || 0) + 1);
+          });
+          const sortedYrs = [...yrMap.entries()].sort((a, b) => a[0] - b[0]);
+          return {
+            labels: sortedYrs.map(([y]) => `พ.ศ. ${y}`),
+            values: sortedYrs.map(([, v]) => Number(v.toFixed(2))),
+            dayCounts: sortedYrs.map(([y]) => yrDays.get(y) || 1),
+            effectiveMode: 'yearly',
+          };
+        }
+
+        // Default 'monthly': aggregate by YYYY-MM -> clean "ต.ค. 66" labels
+        const mMap = new Map();
+        const mDays = new Map();
+        sortedDays.forEach(([d, v]) => {
+          const ym = d.slice(0, 7);
+          mMap.set(ym, (mMap.get(ym) || 0) + v);
+          mDays.set(ym, (mDays.get(ym) || 0) + 1);
+        });
+        const sortedMonths = [...mMap.entries()].sort((a, b) => a[0].localeCompare(b[0]));
         return {
-          labels: sorted.map(([d]) => formatDateOnly(d)),
-          values: sorted.map(([, v]) => Number(v.toFixed(2))),
+          labels: sortedMonths.map(([ym]) => {
+            const [y, m] = ym.split('-').map(Number);
+            return `${THAI_MONTHS_SHORT[m - 1]} ${String(y + 543).slice(-2)}`;
+          }),
+          values: sortedMonths.map(([, v]) => Number(v.toFixed(2))),
+          dayCounts: sortedMonths.map(([ym]) => mDays.get(ym) || 1),
+          effectiveMode: 'monthly',
         };
       }
 
       function getChartColors() {
         const dark = document.documentElement.getAttribute('data-theme') === 'dark';
         return {
-          text: dark ? '#BDD0E5' : '#425874',
-          grid: dark ? 'rgba(139, 163, 191, 0.14)' : 'rgba(21, 37, 59, 0.07)',
+          text: dark ? '#CBD5E1' : '#334155',
+          muted: dark ? '#94A3B8' : '#64748B',
+          grid: dark ? 'rgba(148, 163, 184, 0.12)' : 'rgba(15, 23, 42, 0.08)',
+          tooltipBg: dark ? 'rgba(9, 15, 29, 0.96)' : 'rgba(15, 23, 42, 0.94)',
+          tooltipBorder: dark ? 'rgba(56, 189, 248, 0.35)' : 'rgba(148, 163, 184, 0.35)',
         };
       }
 
       function renderDashboardCharts(wm, em, wq, qStats) {
         if (!window.Chart) return;
         const c = getChartColors();
-        const baseOpts = {
-          responsive: true,
-          maintainAspectRatio: false,
-          plugins: { legend: { labels: { color: c.text, font: { family: 'Sarabun' } } } },
-          scales: {
-            x: { ticks: { color: c.text }, grid: { display: false } },
-            y: { beginAtZero: true, ticks: { color: c.text }, grid: { color: c.grid } },
-          },
+        const mode = state.dashboardChartMode || 'monthly';
+        const waterRate = Number(state.settings.water_unit_rate || 15);
+        const elecRate = Number(state.settings.electric_unit_rate || 4.5);
+
+        const sharedTooltip = {
+          backgroundColor: c.tooltipBg,
+          borderColor: c.tooltipBorder,
+          borderWidth: 1,
+          titleColor: '#F8FAFC',
+          bodyColor: '#E2E8F0',
+          padding: 11,
+          cornerRadius: 10,
+          titleFont: { family: 'Prompt, Sarabun', size: 12.5, weight: 'bold' },
+          bodyFont: { family: 'Sarabun', size: 12.5 },
         };
 
-        const wGrouped = groupSumByDate(wm, 'usage_m3');
-        state.charts.water = new Chart(document.getElementById('chartWater'), {
-          type: 'line',
+        // 1. WATER SUPPLY CHART (Smart Monthly / 30d / Yearly + Dashed Average Reference Line)
+        const wSeries = aggregateChartSeries(wm, 'usage_m3', mode);
+        const wSubEl = document.getElementById('chartWaterSubtitle');
+        if (wSubEl) {
+          const modeTxt = wSeries.effectiveMode === 'monthly'
+            ? `สรุปรวมรายเดือน (${wSeries.labels.length} เดือน) • เส้นประสีส้ม = ค่าเฉลี่ยต่อเดือน`
+            : (wSeries.effectiveMode === 'yearly'
+              ? `เปรียบเทียบปริมาณการใช้น้ำรวมรายปี พ.ศ. (${wSeries.labels.length} ปี)`
+              : `แสดงรายละเอียดรายวันล่าสุด (${wSeries.labels.length} วัน) • เส้นประสีส้ม = ค่าเฉลี่ยต่อวัน`);
+          wSubEl.textContent = wSeries.labels.length ? modeTxt : 'ยังไม่มีข้อมูลมิเตอร์น้ำในช่วงเวลานี้';
+        }
+        const wAvg = wSeries.values.length ? wSeries.values.reduce((s, v) => s + v, 0) / wSeries.values.length : 0;
+        const wCanvas = document.getElementById('chartWater');
+        const wCtx = wCanvas.getContext('2d');
+        const wGrad = wCtx.createLinearGradient(0, 0, 0, 280);
+        wGrad.addColorStop(0, 'rgba(34, 211, 238, 0.36)');
+        wGrad.addColorStop(1, 'rgba(34, 211, 238, 0.01)');
+
+        const isWaterBar = wSeries.effectiveMode === 'yearly' || wSeries.values.length <= 5;
+        state.charts.water = new Chart(wCanvas, {
+          type: isWaterBar ? 'bar' : 'line',
           data: {
-            labels: wGrouped.labels.length ? wGrouped.labels : ['ยังไม่มีข้อมูล'],
-            datasets: [{
-              label: 'ปริมาณใช้น้ำ (ลบ.ม.)',
-              data: wGrouped.values.length ? wGrouped.values : [0],
-              borderColor: '#0EA5E9',
-              backgroundColor: 'rgba(14, 165, 233, 0.18)',
-              fill: true,
-              tension: 0.35,
-              borderWidth: 2.5,
-              pointRadius: 3.5,
-            }],
+            labels: wSeries.labels.length ? wSeries.labels : ['ยังไม่มีข้อมูล'],
+            datasets: [
+              {
+                label: wSeries.effectiveMode === 'monthly' ? 'น้ำใช้รวมรายเดือน (ลบ.ม.)' : (wSeries.effectiveMode === 'yearly' ? 'น้ำใช้รวมรายปี (ลบ.ม.)' : 'น้ำใช้รายวัน (ลบ.ม.)'),
+                data: wSeries.values.length ? wSeries.values : [0],
+                borderColor: '#22D3EE',
+                backgroundColor: isWaterBar ? 'rgba(34, 211, 238, 0.78)' : wGrad,
+                borderRadius: isWaterBar ? 10 : 0,
+                maxBarThickness: 54,
+                fill: !isWaterBar,
+                tension: 0.32,
+                borderWidth: isWaterBar ? 0 : 2.6,
+                pointRadius: wSeries.values.length > 26 ? 2 : 3.5,
+                pointHoverRadius: 6,
+                pointBackgroundColor: '#22D3EE',
+                pointBorderColor: '#0B1221',
+                pointBorderWidth: 1.5,
+              },
+              ...(wSeries.values.length > 1 ? [{
+                type: 'line',
+                label: `ค่าเฉลี่ย (${formatNumber(wAvg, 0)} ลบ.ม.)`,
+                data: wSeries.labels.map(() => Number(wAvg.toFixed(2))),
+                borderColor: '#F59E0B',
+                borderDash: [6, 5],
+                borderWidth: 1.6,
+                pointRadius: 0,
+                fill: false,
+              }] : []),
+            ],
           },
-          options: baseOpts,
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: { mode: 'index', intersect: false },
+            plugins: {
+              legend: { position: 'top', align: 'end', labels: { color: c.text, boxWidth: 12, usePointStyle: true, font: { family: 'Sarabun', size: 12 } } },
+              tooltip: {
+                ...sharedTooltip,
+                callbacks: {
+                  label: (ctx) => {
+                    const v = Number(ctx.parsed.y || 0);
+                    if (ctx.datasetIndex === 1) return ` ค่าเฉลี่ย: ${formatNumber(v, 2)} ลบ.ม.`;
+                    const days = wSeries.dayCounts[ctx.dataIndex] || 1;
+                    const lines = [` ปริมาณน้ำ: ${formatNumber(v, 2)} ลบ.ม.`, ` ค่าน้ำประมาณการ: ฿${formatNumber(v * waterRate, 0)}`];
+                    if (days > 1) lines.push(` เฉลี่ยวันละ: ${formatNumber(v / days, 1)} ลบ.ม./วัน (${days} วัน)`);
+                    return lines;
+                  },
+                },
+              },
+            },
+            scales: {
+              x: { ticks: { color: c.muted, maxTicksLimit: 11, maxRotation: 0, font: { family: 'Sarabun', size: 11.5 } }, grid: { display: false } },
+              y: {
+                beginAtZero: true,
+                grace: '12%',
+                ticks: { color: c.muted, font: { family: 'Sarabun', size: 11.5 }, callback: (v) => formatInt(v) },
+                grid: { color: c.grid },
+              },
+            },
+          },
         });
 
-        const eGrouped = groupSumByDate(em, 'usage_kwh');
-        const barColors = ['#10B981', '#38BDF8', '#F59E0B', '#A855F7', '#EC4899', '#6366F1', '#14B8A6'];
-        state.charts.electric = new Chart(document.getElementById('chartElectric'), {
+        // 2. ELECTRICITY CHART (Clean Proportional Gradient Bars + Dashed Average Line)
+        const effElecRate = Number(qStats?.effectiveElecRate || elecRate);
+        const eSeries = aggregateChartSeries(em, 'usage_kwh', mode);
+        const eCostSeries = aggregateChartSeries(em, (r) => {
+          const est = Number(r.estimated_cost);
+          return (r.estimated_cost !== null && r.estimated_cost !== undefined && r.estimated_cost !== '' && Number.isFinite(est) && est > 0)
+            ? est
+            : (Number(r.usage_kwh || 0) * Number(r.unit_rate || elecRate));
+        }, mode);
+        const eAvg = eSeries.values.length ? eSeries.values.reduce((s, v) => s + v, 0) / eSeries.values.length : 0;
+        const eSubEl = document.getElementById('chartElectricSubtitle');
+        if (eSubEl) {
+          const eModeTxt = eSeries.effectiveMode === 'monthly'
+            ? `สรุปรวมรายเดือน (${eSeries.labels.length} เดือน) • อัตราเฉลี่ย ฿${formatNumber(effElecRate, 2)}/kWh`
+            : (eSeries.effectiveMode === 'yearly'
+              ? `เปรียบเทียบหน่วยไฟฟ้ารายปี พ.ศ. (${eSeries.labels.length} ปี) • อัตรา ฿${formatNumber(effElecRate, 2)}/kWh`
+              : `แสดงรายละเอียดรายวันล่าสุด (${eSeries.labels.length} วัน) • อัตรา ฿${formatNumber(effElecRate, 2)}/kWh`);
+          eSubEl.textContent = eSeries.labels.length ? eModeTxt : 'ยังไม่มีข้อมูลมิเตอร์ไฟฟ้าในช่วงเวลานี้';
+        }
+        const eCanvas = document.getElementById('chartElectric');
+        const eCtx = eCanvas.getContext('2d');
+        const eGrad = eCtx.createLinearGradient(0, 0, 0, 280);
+        eGrad.addColorStop(0, '#FBBF24');
+        eGrad.addColorStop(1, '#EA580C');
+
+        state.charts.electric = new Chart(eCanvas, {
           type: 'bar',
           data: {
-            labels: eGrouped.labels.length ? eGrouped.labels : ['ยังไม่มีข้อมูล'],
-            datasets: [{
-              label: 'หน่วยไฟฟ้า (kWh)',
-              data: eGrouped.values.length ? eGrouped.values : [0],
-              backgroundColor: (eGrouped.values.length ? eGrouped.values : [0]).map((_, i) => barColors[i % barColors.length]),
-              borderWidth: 0,
-              borderRadius: 8,
-            }],
+            labels: eSeries.labels.length ? eSeries.labels : ['ยังไม่มีข้อมูล'],
+            datasets: [
+              {
+                label: 'หน่วยไฟฟ้า (kWh)',
+                data: eSeries.values.length ? eSeries.values : [0],
+                backgroundColor: eSeries.values.length ? eGrad : 'rgba(148, 163, 184, 0.25)',
+                borderRadius: 9,
+                maxBarThickness: 44,
+                borderSkipped: false,
+              },
+              ...(eSeries.values.length > 1 ? [{
+                type: 'line',
+                label: `ค่าเฉลี่ย (${formatNumber(eAvg, 1)} kWh)`,
+                data: eSeries.labels.map(() => Number(eAvg.toFixed(2))),
+                borderColor: '#38BDF8',
+                borderDash: [6, 5],
+                borderWidth: 1.6,
+                pointRadius: 0,
+                fill: false,
+              }] : []),
+            ],
           },
-          options: baseOpts,
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: { mode: 'index', intersect: false },
+            plugins: {
+              legend: { position: 'top', align: 'end', labels: { color: c.text, boxWidth: 12, usePointStyle: true, font: { family: 'Sarabun', size: 12 } } },
+              tooltip: {
+                ...sharedTooltip,
+                callbacks: {
+                  label: (ctx) => {
+                    const kwh = Number(ctx.parsed.y || 0);
+                    if (ctx.datasetIndex === 1) return ` ค่าเฉลี่ย: ${formatNumber(kwh, 2)} kWh`;
+                    const costVal = eCostSeries.values[ctx.dataIndex] ?? (kwh * effElecRate);
+                    const days = eSeries.dayCounts[ctx.dataIndex] || 1;
+                    const lines = [` พลังงานไฟฟ้า: ${formatNumber(kwh, 2)} kWh`, ` ค่าไฟจริง/ประมาณการ: ฿${formatNumber(costVal, 2)}`];
+                    if (days > 1) lines.push(` เฉลี่ยวันละ: ${formatNumber(kwh / days, 2)} kWh/วัน (${days} วัน)`);
+                    return lines;
+                  },
+                },
+              },
+            },
+            scales: {
+              x: { ticks: { color: c.muted, maxTicksLimit: 9, maxRotation: 0, font: { family: 'Sarabun', size: 11.5 } }, grid: { display: false } },
+              y: {
+                beginAtZero: true,
+                grace: '18%',
+                ticks: { color: c.muted, font: { family: 'Sarabun', size: 11.5 }, callback: (v) => `${formatInt(v)}` },
+                grid: { color: c.grid },
+              },
+            },
+          },
         });
 
-        const wqLast = wq.slice(-20);
-        const clLabels = wqLast.map((r) => `${formatDateOnly(r.recorded_at)} (${r.sampling_point.slice(0, 10)})`);
+        // 3. RESIDUAL CHLORINE CHART (Shaded Safe Standard Zone + Local Thai Dates + Non-Null Only)
+        const wqLast = wq
+          .filter((r) => r.residual_chlorine_mgl !== null && r.residual_chlorine_mgl !== undefined && r.residual_chlorine_mgl !== '' && Number.isFinite(Number(r.residual_chlorine_mgl)))
+          .slice(-24);
+        const clMinVal = Number(state.settings.cl_min_mgl || 0.2);
+        const clMaxVal = Number(state.settings.cl_max_mgl || 0.5);
+        const clLabels = wqLast.map((r) => {
+          const d = toLocalDayKey(r.recorded_at);
+          if (!d) return '-';
+          const dt = new Date(`${d}T00:00:00`);
+          return `${dt.getDate()} ${THAI_MONTHS_SHORT[dt.getMonth()]}`;
+        });
         const clVals = wqLast.map((r) => Number(r.residual_chlorine_mgl || 0));
-        const clMinArr = clLabels.map(() => Number(state.settings.cl_min_mgl || 0.2));
-        const clMaxArr = clLabels.map(() => Number(state.settings.cl_max_mgl || 0.5));
+        const clPointColors = wqLast.map((r) => (r.overall_status === 'fail' ? '#F43F5E' : (r.overall_status === 'warning' ? '#F59E0B' : '#10B981')));
+        const clMinArr = (clLabels.length ? clLabels : ['']).map(() => clMinVal);
+        const clMaxArr = (clLabels.length ? clLabels : ['']).map(() => clMaxVal);
+
         state.charts.chlorine = new Chart(document.getElementById('chartChlorine'), {
           type: 'line',
           data: {
             labels: clLabels.length ? clLabels : ['ยังไม่มีข้อมูล'],
             datasets: [
               {
-                label: 'คลอรีนอิสระ (mg/L)',
+                label: `เกณฑ์สูงสุด (${clMaxVal} mg/L)`,
+                data: clMaxArr,
+                borderColor: 'rgba(16, 185, 129, 0.55)',
+                borderDash: [5, 5],
+                borderWidth: 1.4,
+                pointRadius: 0,
+                fill: '+1',
+                backgroundColor: 'rgba(16, 185, 129, 0.13)',
+              },
+              {
+                label: `เกณฑ์ต่ำสุด (${clMinVal} mg/L)`,
+                data: clMinArr,
+                borderColor: 'rgba(245, 158, 11, 0.65)',
+                borderDash: [5, 5],
+                borderWidth: 1.4,
+                pointRadius: 0,
+                fill: false,
+              },
+              {
+                label: 'คลอรีนอิสระที่ตรวจได้ (mg/L)',
                 data: clVals.length ? clVals : [0],
-                borderColor: '#10B981',
-                backgroundColor: 'rgba(16, 185, 129, 0.16)',
-                fill: true,
-                tension: 0.3,
+                borderColor: '#34D399',
+                backgroundColor: '#34D399',
+                fill: false,
+                tension: 0.28,
                 borderWidth: 2.5,
-              },
-              {
-                label: `เกณฑ์ต่ำสุด (${state.settings.cl_min_mgl})`,
-                data: clLabels.length ? clMinArr : [Number(state.settings.cl_min_mgl || 0.2)],
-                borderColor: '#F59E0B',
-                borderDash: [5, 5],
-                borderWidth: 1.5,
-                pointRadius: 0,
-              },
-              {
-                label: `เกณฑ์สูงสุด (${state.settings.cl_max_mgl})`,
-                data: clLabels.length ? clMaxArr : [Number(state.settings.cl_max_mgl || 0.5)],
-                borderColor: '#A855F7',
-                borderDash: [5, 5],
-                borderWidth: 1.5,
-                pointRadius: 0,
+                pointRadius: 4.2,
+                pointHoverRadius: 6.5,
+                pointBackgroundColor: clPointColors.length ? clPointColors : ['#10B981'],
+                pointBorderColor: '#0B1221',
+                pointBorderWidth: 1.5,
               },
             ],
           },
-          options: baseOpts,
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: { mode: 'index', intersect: false },
+            plugins: {
+              legend: { position: 'top', align: 'end', labels: { color: c.text, boxWidth: 12, usePointStyle: true, font: { family: 'Sarabun', size: 11.5 } } },
+              tooltip: {
+                ...sharedTooltip,
+                callbacks: {
+                  title: (items) => {
+                    const row = wqLast[items[0]?.dataIndex];
+                    return row ? `${row.sampling_point} (${formatDateTime(row.recorded_at)})` : items[0]?.label || '';
+                  },
+                  label: (ctx) => {
+                    if (ctx.datasetIndex !== 2) return null;
+                    const row = wqLast[ctx.dataIndex];
+                    if (!row) return ` Cl: ${ctx.parsed.y} mg/L`;
+                    const st = row.overall_status === 'pass' ? '✓ ผ่านเกณฑ์' : (row.overall_status === 'warning' ? '⚠ เฝ้าระวัง' : '✕ ไม่ผ่านเกณฑ์');
+                    return [
+                      ` คลอรีนอิสระ: ${formatNumber(row.residual_chlorine_mgl, 2)} mg/L (${st})`,
+                      ` pH: ${formatNumber(row.ph_value, 2)} | ความขุ่น: ${row.turbidity_ntu ?? '-'} NTU`,
+                    ];
+                  },
+                },
+              },
+            },
+            scales: {
+              x: { ticks: { color: c.muted, maxTicksLimit: 10, maxRotation: 0, font: { family: 'Sarabun', size: 11.5 } }, grid: { display: false } },
+              y: {
+                beginAtZero: true,
+                suggestedMax: Math.max(0.8, clMaxVal + 0.3),
+                ticks: { color: c.muted, font: { family: 'Sarabun', size: 11.5 }, callback: (v) => Number(v).toFixed(2) },
+                grid: { color: c.grid },
+              },
+            },
+          },
         });
 
+        // 4. QUALITY COMPLIANCE DOUGHNUT (Thin Modern Ring with Center Pass Rate %)
         const hasQ = (qStats.passCount + qStats.warnCount + qStats.failCount) > 0;
         state.charts.pie = new Chart(document.getElementById('chartQualityPie'), {
           type: 'doughnut',
           data: {
-            labels: hasQ ? ['ผ่านเกณฑ์มาตรฐาน', 'เฝ้าระวัง', 'ไม่ผ่านเกณฑ์'] : ['ยังไม่มีข้อมูลการตรวจ'],
+            labels: hasQ ? ['ผ่านเกณฑ์มาตรฐาน', 'เฝ้าระวัง', 'ไม่ผ่านเกณฑ์'] : ['ยังไม่มีข้อมูล'],
             datasets: [{
               data: hasQ ? [qStats.passCount, qStats.warnCount, qStats.failCount] : [1],
               backgroundColor: hasQ ? ['#10B981', '#F59E0B', '#F43F5E'] : ['#334155'],
-              borderWidth: 0,
+              hoverOffset: 6,
+              borderWidth: 2,
+              borderColor: document.documentElement.getAttribute('data-theme') === 'dark' ? '#0C1424' : '#FFFFFF',
             }],
           },
           options: {
             responsive: true,
             maintainAspectRatio: false,
-            cutout: '64%',
-            plugins: { legend: { position: 'bottom', labels: { color: c.text, font: { family: 'Sarabun' } } } },
+            cutout: '72%',
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                ...sharedTooltip,
+                callbacks: {
+                  label: (ctx) => hasQ ? ` ${ctx.label}: ${formatInt(ctx.parsed)} ครั้ง` : ' ยังไม่มีข้อมูลการตรวจ',
+                },
+              },
+            },
           },
         });
       }
@@ -9006,20 +10032,28 @@
             rows: (state.currentRows || []).map((r) => [formatDateTime(r.recorded_at), ...cols.map((c) => r.data?.[c.key] ?? ''), r.created_by_name || '']),
           };
         }
-        // Default: Dashboard Summary
-        const ds = state.dashboardSnapshot || { wm: [], em: [], cm: [], cd: [], wq: [], dw: [], mi: [], totalWater: 0, estWaterCost: 0, totalKwh: 0, totalElecCost: 0, totalDosingL: 0 };
+        // Default: Dashboard Summary (100% Full-Database Exact Averages Matrix)
+        const ds = state.dashboardSnapshot || { wm: [], em: [], cm: [], cd: [], wq: [], dw: [], mi: [], totalWater: 0, estWaterCost: 0, totalKwh: 0, totalElecCost: 0, totalDosingL: 0, analyticsMatrix: [] };
+        const matrixRows = Array.isArray(ds.analyticsMatrix) && ds.analyticsMatrix.length
+          ? ds.analyticsMatrix.map((row) => [
+            row.name,
+            row.records,
+            row.days,
+            row.totalDisplay,
+            row.avgPrimary,
+            row.paramAvg,
+            row.rangeDisplay,
+            row.rateLabel,
+            row.costThb !== null && row.costThb !== undefined ? Number(row.costThb).toFixed(2) : '-',
+          ])
+          : [
+            ['มิเตอร์น้ำประปา & แยกอาคาร', ds.wm.length, ds.waterDays || 0, `${Number(ds.totalWater || 0).toFixed(2)} ลบ.ม.`, `${Number(ds.avgWaterDay || 0).toFixed(2)} ลบ.ม./วัน`, '-', '-', '-', Number(ds.estWaterCost || 0).toFixed(2)],
+          ];
         return {
-          sheetTitle: 'สรุปภาพรวมระบบบริหารจัดการน้ำประปาโรงพยาบาล',
+          sheetTitle: 'สรุปผลวิเคราะห์และค่าเฉลี่ยจริง 100% ระบบบริหารจัดการน้ำประปาโรงพยาบาล',
           filenameBase: `hwms_dashboard_${state.dashboardPeriod}_${toLocalDateInput()}`,
-          headers: ['ระบบงาน', 'จำนวนรายการ', 'ผลรวม / ผ่านเกณฑ์', 'หน่วย', 'มูลค่าประมาณการ (บาท)'],
-          rows: [
-            ['ระบบมิเตอร์น้ำ', ds.wm.length, Number(ds.totalWater || 0).toFixed(2), 'ลบ.ม.', Number(ds.estWaterCost || 0).toFixed(2)],
-            ['การใช้พลังงานไฟฟ้า รพ.', ds.em.length, Number(ds.totalKwh || 0).toFixed(2), 'kWh', Number(ds.totalElecCost || 0).toFixed(2)],
-            ['ระบบผสม & เติมคลอรีน', ds.cm.length + ds.cd.length, Number(ds.totalDosingL || 0).toFixed(2), 'ลิตรที่เติม', '-'],
-            ['ตรวจคุณภาพน้ำ & คลอรีน', ds.wq.length, ds.wq.filter((r) => r.overall_status === 'pass').length, 'ผ่านเกณฑ์ (ครั้ง)', '-'],
-            ['ตรวจคุณภาพน้ำประปาดื่มได้ 2563', ds.dw.length, ds.dw.filter((r) => r.overall_status === 'pass').length, 'ผ่านเกณฑ์ (ครั้ง)', '-'],
-            ['ตรวจเช็คเครื่องจักร', ds.mi.length, ds.mi.filter((r) => r.machine_status === 'ทำงานปกติ').length, 'ทำงานปกติ (ครั้ง)', '-'],
-          ],
+          headers: ['ส่วนงาน / ตารางฐานข้อมูล', 'จำนวนรายการ', 'จำนวนวัน', 'ผลรวมสะสม', 'ค่าเฉลี่ยจริง 100%', 'ค่าเฉลี่ยพารามิเตอร์หลัก', 'ช่วงต่ำสุด–สูงสุด', 'อัตราผ่านเกณฑ์/ปกติ', 'มูลค่าประมาณการ (บาท)'],
+          rows: matrixRows,
         };
       }
 
@@ -9126,6 +10160,22 @@
               { title: 'จำนวนบันทึกพลังงานไฟฟ้า:', body: `<strong style="color:#4338CA;">${formatInt(rows.length)} รายการ</strong><br/>ตู้ควบคุมปั๊มสูบน้ำหลักและอาคารโรงพยาบาล` },
               { title: 'รายการตรวจวัดพลังงาน:', body: 'เลขมิเตอร์ kWh, หน่วยไฟฟ้าที่ใช้, ค่าไฟประมาณการ, แรงดันไฟฟ้า (V) และกระแสไฟฟ้า (A)' },
               { title: 'มาตรฐานอ้างอิง:', body: 'แผนอนุรักษ์พลังงานและบริหารต้นทุนสาธารณูปโภคโรงพยาบาล' },
+            ],
+          };
+        }
+        if (route === 'dashboard' && state.dashboardSnapshot) {
+          const ds = state.dashboardSnapshot;
+          return {
+            kpis: [
+              { cls: 'k-sky', label: 'ปริมาณน้ำประปารวม / เฉลี่ยวัน', val: `${formatNumber(ds.totalWater || 0, 2)} ลบ.ม.`, sub: `เฉลี่ย ${formatNumber(ds.avgWaterDay || 0, 2)} ลบ.ม./วัน (${formatInt(ds.waterDays || 0)} วัน)` },
+              { cls: 'k-indigo', label: 'พลังงานไฟฟ้า & ต้นทุนรวม', val: `฿${formatNumber(ds.totalUtilityCost || 0, 0)}`, sub: `ไฟฟ้า ${formatNumber(ds.totalKwh || 0, 1)} kWh • เฉลี่ย ฿${formatNumber(ds.avgUtilityCostDay || 0, 0)}/วัน` },
+              { cls: 'k-emerald', label: 'คลอรีนเฉลี่ย & ผ่านเกณฑ์', val: `${ds.avgCl !== null && ds.avgCl !== undefined ? formatNumber(ds.avgCl, 3) : '-'} mg/L`, sub: `ผ่านเกณฑ์ ${ds.passRate !== null && ds.passRate !== undefined ? `${formatNumber(ds.passRate, 1)}%` : '-'} • น้ำดื่ม ${ds.dwRate !== null && ds.dwRate !== undefined ? `${formatNumber(ds.dwRate, 1)}%` : '-'}` },
+              { cls: 'k-teal', label: 'ข้อมูลวิเคราะห์จริงทั้งหมด', val: `${formatInt(ds.totalRecords || 0)} รายการ`, sub: `ครบ ${ds.activeModulesCount || 0}/6 ระบบหลัก • SEC ${ds.secInfo?.value !== null && ds.secInfo?.value !== undefined ? formatNumber(ds.secInfo.value, 3) : '-'}` },
+            ],
+            infos: [
+              { title: 'ความครอบคลุมการวิเคราะห์ข้อมูล:', body: `<strong style="color:#047857;">ดึงข้อมูลจริงจากฐานข้อมูล Supabase ครบ 100% (${formatInt(ds.totalRecords || 0)} รายการ)</strong><br/>ไม่จำกัดจำนวนแถว ไม่นับซ้ำมิเตอร์หลัก-ย่อย และไม่นำค่าว่างมาเฉลี่ยเป็นศูนย์` },
+              { title: 'ความพร้อมระบบน้ำดื่มและเครื่องจักร:', body: `น้ำดื่ม 2563 ผ่านเกณฑ์ ${ds.dwRate !== null && ds.dwRate !== undefined ? `${formatNumber(ds.dwRate, 1)}%` : '-'} • เครื่องจักรปกติ ${ds.miRate !== null && ds.miRate !== undefined ? `${formatNumber(ds.miRate, 1)}%` : '-'}` },
+              { title: 'ผู้จัดทำและมาตรฐานอ้างอิง:', body: `${escapeHtml(state.profile?.full_name || '-')} (${escapeHtml(ROLE_META[myRole()]?.label || myRole())})<br/>มาตรฐาน GREEN & CLEAN Hospital กรมอนามัย พ.ศ. 2563` },
             ],
           };
         }
@@ -11349,7 +12399,7 @@
 
       const AUTOGEN_META = {
         water_meters: {
-          title: 'ระบบบันทึกมิเตอร์น้ำ / น้ำเข้า-แยกอาคารอัตโนมัติ',
+          title: 'ระบบบันทึกมิเตอร์น้ำประปา & แยกอาคารอัตโนมัติ',
           subtitle: 'คำนวณปริมาณการใช้น้ำ (ลบ.ม.) จากค่าเฉลี่ยจริงในฐานข้อมูล พร้อมต่อเลขมิเตอร์อัตโนมัติทุกอาคาร',
           scopes: [
             { value: 'main_only', label: '💧 เฉพาะน้ำเข้าระบบหลัก (WM-01)' },
@@ -11523,8 +12573,9 @@
 
       async function fetchAllActiveRows(tableName, opts = {}) {
         const pageSize = 1000;
-        const maxRows = opts.maxRows || 4000;
-        let all = [];
+        const maxRows = opts.maxRows || 100000;
+        const all = [];
+        const seenIds = new Set();
         const fromIso = opts.dateFrom ? new Date(`${opts.dateFrom}T00:00:00`).toISOString() : '';
         const toIso = opts.dateTo ? new Date(`${opts.dateTo}T23:59:59.999`).toISOString() : '';
         for (let offset = 0; offset < maxRows; offset += pageSize) {
@@ -11533,6 +12584,7 @@
             .select(opts.select || '*')
             .is('deleted_at', null)
             .order('recorded_at', { ascending: opts.ascending ?? false })
+            .order('id', { ascending: true })
             .range(offset, offset + pageSize - 1);
           if (fromIso) q = q.gte('recorded_at', fromIso);
           if (toIso) q = q.lte('recorded_at', toIso);
@@ -11540,7 +12592,14 @@
           const { data, error } = await q;
           if (error) throw error;
           const chunk = data || [];
-          all = all.concat(chunk);
+          for (let i = 0; i < chunk.length; i += 1) {
+            const row = chunk[i];
+            if (row && row.id !== undefined && row.id !== null) {
+              if (seenIds.has(row.id)) continue;
+              seenIds.add(row.id);
+            }
+            all.push(row);
+          }
           if (chunk.length < pageSize) break;
         }
         return all;
@@ -13471,6 +14530,10 @@
             await renderDashboard();
             break;
           }
+          case 'set-dash-chart-mode':
+            state.dashboardChartMode = btn.getAttribute('data-mode') || 'monthly';
+            await renderDashboard();
+            break;
           case 'nav-prev':
             navigatePrevNext(-1);
             break;
