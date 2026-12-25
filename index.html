@@ -3403,6 +3403,385 @@
       body.printing-doc-modal dialog.modal .modal-body { padding: 0 !important; background: #FFFFFF !important; overflow: visible !important; }
       body.printing-doc-modal .doc-paper-sheet { box-shadow: none !important; padding: 0 !important; }
     }
+
+    /* ========================================================================
+       MULTI-THEME GALLERY & DYNAMIC ACCENT / LIGHT-SIDEBAR HARMONIZATION
+       (Top 10 Most Popular Online Themes + 6 Hospital Portal Themes)
+       ======================================================================== */
+    :root {
+      --accent-main: #10B981;
+      --accent-glow: #34D399;
+      --accent-soft: rgba(16, 185, 129, 0.16);
+      --accent-border: rgba(16, 185, 129, 0.42);
+    }
+
+    /* Dynamic Sidebar & Interactive Accent Harmonization */
+    .sidebar-logo {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--accent-main) 100%);
+      box-shadow: 0 6px 16px var(--accent-soft);
+    }
+    .sidebar-user-card {
+      border-color: var(--accent-border);
+    }
+    .sidebar-user-card:hover {
+      border-color: var(--accent-glow);
+      background: var(--accent-soft);
+    }
+    .sidebar-user-card .avatar {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent-glow);
+      box-shadow: 0 0 12px var(--accent-soft);
+    }
+    .sidebar-role-dot { color: var(--accent-glow) !important; }
+    .sidebar-role-dot::before {
+      background: var(--accent-main);
+      box-shadow: 0 0 8px var(--accent-main);
+    }
+    [data-theme="dark"] .nav-item.active .nav-icon-box {
+      color: var(--accent-glow);
+      background: var(--accent-soft) !important;
+    }
+    [data-theme="dark"] .nav-item.active::before {
+      background: var(--accent-main);
+      box-shadow: 0 0 10px var(--accent-main);
+    }
+    .gc-period-btn.active {
+      background: linear-gradient(135deg, var(--accent-main), var(--primary));
+      box-shadow: 0 2px 10px var(--accent-soft);
+    }
+    .topbar-nav-pill {
+      border-color: var(--accent-border);
+      background: var(--accent-soft);
+      color: var(--accent-glow);
+    }
+    [data-theme="light"] .topbar-nav-pill {
+      color: var(--accent-main);
+      background: var(--accent-soft);
+    }
+    .sidebar-credit strong { color: var(--primary); }
+
+    /* Light-Sidebar Tone Overrides (Apple Minimal Light, Catppuccin Latte, Eco Mint Nature) */
+    [data-sidebar-tone="light"] .sidebar-title strong,
+    [data-sidebar-tone="light"] .sidebar-user-info strong {
+      color: var(--text) !important;
+    }
+    [data-sidebar-tone="light"] .nav-item:hover {
+      color: var(--text) !important;
+    }
+    [data-sidebar-tone="light"] .sidebar-user-card {
+      background: rgba(255, 255, 255, 0.78);
+      border-color: var(--border-strong);
+    }
+    [data-sidebar-tone="light"] .sidebar-user-card:hover {
+      background: #FFFFFF;
+      border-color: var(--accent-main);
+    }
+    [data-sidebar-tone="light"] .sidebar-user-card .avatar {
+      color: var(--accent-main);
+      border-color: var(--accent-main);
+    }
+    [data-sidebar-tone="light"] .sidebar-role-dot {
+      color: var(--accent-main) !important;
+    }
+    [data-sidebar-tone="light"] .sb-pill-green {
+      background: var(--accent-soft);
+      color: var(--accent-main);
+      border-color: var(--accent-border);
+    }
+    [data-sidebar-tone="light"] .sb-pill-online {
+      background: rgba(255, 255, 255, 0.85);
+      color: #047857;
+      border-color: rgba(16, 185, 129, 0.45);
+    }
+    [data-sidebar-tone="light"] .sidebar .topbar-search {
+      background: rgba(255, 255, 255, 0.85);
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+    [data-sidebar-tone="light"] .sidebar .topbar-search input {
+      color: var(--text);
+    }
+    [data-sidebar-tone="light"] .sidebar-logout-btn {
+      background: rgba(244, 63, 94, 0.08);
+      color: #BE123C;
+      border-color: rgba(244, 63, 94, 0.35);
+    }
+    [data-sidebar-tone="light"] .sidebar-logout-btn:hover {
+      background: #F43F5E;
+      color: #FFFFFF;
+    }
+
+    /* Visual Theme Picker Modal (Reference Screenshot Style) */
+    .theme-modal-head-hero {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+    }
+    .theme-modal-emblem {
+      width: 42px;
+      height: 42px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, #22D3EE 0%, #3B82F6 52%, #8B5CF6 100%);
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 6px 20px rgba(56, 189, 248, 0.38);
+    }
+    .theme-modal-emblem svg { width: 21px; height: 21px; }
+    .theme-filter-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+      padding: 8px 10px;
+      border-radius: 13px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+    .theme-filter-pills {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .theme-filter-pill {
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: var(--font-display);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+    .theme-filter-pill:hover {
+      color: var(--text);
+      background: var(--surface-hover);
+    }
+    .theme-filter-pill.active {
+      background: linear-gradient(135deg, var(--accent-main), var(--primary));
+      color: #FFFFFF;
+      box-shadow: 0 3px 12px var(--accent-soft);
+    }
+    .theme-gallery-section-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin: 6px 0 11px;
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+    .theme-gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .theme-gallery-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 12px;
+      border-radius: 16px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-2);
+      text-align: left;
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+    .theme-gallery-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--primary);
+      box-shadow: var(--shadow-md);
+      background: var(--surface);
+    }
+    .theme-gallery-card.active {
+      border: 2px solid var(--accent-main);
+      background: var(--surface);
+      box-shadow: 0 0 0 3px var(--accent-soft), var(--shadow-md);
+    }
+    .theme-mockup {
+      position: relative;
+      height: 112px;
+      border-radius: 11px;
+      overflow: hidden;
+      display: flex;
+      border: 1px solid rgba(148, 163, 184, 0.26);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+    .theme-mockup-sb {
+      width: 24%;
+      padding: 9px 7px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .theme-mockup-logo {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      margin-bottom: 3px;
+    }
+    .theme-mockup-bar {
+      height: 5px;
+      border-radius: 99px;
+      opacity: 0.9;
+    }
+    .theme-mockup-main {
+      flex: 1;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      min-width: 0;
+    }
+    .theme-mockup-hero {
+      height: 30px;
+      border-radius: 7px;
+      padding: 0 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .theme-mockup-hero-pill {
+      height: 7px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.88);
+    }
+    .theme-mockup-kpis {
+      flex: 1;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 5px;
+    }
+    .theme-mockup-kpi {
+      border-radius: 7px;
+      padding: 6px;
+      border-top: 2.5px solid transparent;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-left: 1px solid rgba(148, 163, 184, 0.16);
+      border-right: 1px solid rgba(148, 163, 184, 0.16);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+    }
+    .theme-mockup-kpi-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 3.5px;
+    }
+    .theme-mockup-kpi-line {
+      height: 4px;
+      width: 72%;
+      border-radius: 99px;
+      opacity: 0.35;
+    }
+    .theme-rank-badge {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-family: var(--font-display);
+      font-size: 10px;
+      font-weight: 700;
+      background: rgba(15, 23, 42, 0.82);
+      color: #FDE047;
+      border: 1px solid rgba(250, 204, 21, 0.45);
+      backdrop-filter: blur(6px);
+      z-index: 2;
+    }
+    .theme-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .theme-card-name {
+      font-family: var(--font-display);
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .theme-card-pill {
+      font-family: var(--font-display);
+      font-size: 10px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      color: var(--text-secondary);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .theme-card-desc {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      line-height: 1.45;
+      min-height: 32px;
+    }
+    .theme-card-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: auto;
+    }
+    .theme-swatch-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .theme-swatch-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255, 255, 255, 0.25);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.22);
+    }
+    .theme-active-check {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--accent-main);
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 3px 10px var(--accent-soft);
+      flex-shrink: 0;
+    }
+    .theme-active-check svg { width: 14px; height: 14px; }
+    .theme-picker-foot-bar {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    @media (max-width: 960px) {
+      .theme-gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 600px) {
+      .theme-gallery-grid { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
@@ -3469,10 +3848,15 @@
           <span class="status-dot warn" id="authConnDot"></span>
           <span id="authConnLabel">กำลังตรวจสอบฐานข้อมูล...</span>
         </button>
-        <button type="button" class="theme-switch-pill" data-action="toggle-theme" title="สลับระหว่างธีมสว่าง (Emerald Portal) และธีมมืด (Midnight Emerald)" aria-label="สลับโหมดธีม">
-          <span class="theme-icon-slot"></span>
-          <span class="theme-label-text">ธีมมืด</span>
-        </button>
+        <div style="display:flex;align-items:center;gap:6px;">
+          <button type="button" class="theme-switch-pill" data-action="open-theme-picker" title="เลือกธีมยอดนิยม 16 สไตล์ (Top 10 ออนไลน์ + 6 ธีม รพ.)" aria-label="เลือกธีมสี">
+            <span class="theme-palette-icon-slot"></span>
+            <span class="theme-palette-name-text">เลือกธีม (16)</span>
+          </button>
+          <button type="button" class="btn btn-outline btn-icon" data-action="toggle-theme" title="สลับด่วน โหมดมืด / โหมดสว่าง" aria-label="สลับโหมดมืด-สว่าง" style="width:34px;height:34px;">
+            <span class="theme-icon-slot" style="display:inline-flex;"></span>
+          </button>
+        </div>
       </div>
 
       <!-- Auth Card Container (dynamically switches between Login / Register / Forgot / Reset / Pending) -->
@@ -3604,9 +3988,13 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
           </button>
 
-          <button type="button" class="theme-switch-pill" data-action="toggle-theme" title="สลับระหว่างธีมมืด (GREEN & CLEAN) และธีมสว่าง" aria-label="สลับโหมดธีม">
-            <span class="theme-icon-slot"></span>
-            <span class="theme-label-text">ธีมสว่าง</span>
+          <button type="button" class="theme-switch-pill" data-action="open-theme-picker" title="เลือกธีมและสีสันหน้าต่าง 16 สไตล์ (Top 10 ยอดนิยมออนไลน์ + 6 ธีม รพ.)" aria-label="เลือกธีมสี">
+            <span class="theme-palette-icon-slot"></span>
+            <span class="theme-palette-name-text">ธีมสี</span>
+          </button>
+
+          <button type="button" class="btn btn-outline btn-icon" data-action="toggle-theme" title="สลับด่วน โหมดมืด / โหมดสว่าง" aria-label="สลับโหมดมืด-สว่าง">
+            <span class="theme-icon-slot" style="display:inline-flex;"></span>
           </button>
 
           <button type="button" class="topbar-user-chip" data-action="open-profile-modal" title="ข้อมูลบัญชีผู้ใช้">
@@ -3673,6 +4061,9 @@
 
       const CONFIG_STORAGE_KEY = 'hwms_supabase_config_v1';
       const THEME_STORAGE_KEY = 'hwms_theme_v2';
+      const PALETTE_STORAGE_KEY = 'hwms_palette_v1';
+      const LAST_DARK_PALETTE_KEY = 'hwms_last_dark_palette_v1';
+      const LAST_LIGHT_PALETTE_KEY = 'hwms_last_light_palette_v1';
 
       /* ----------------------------------------------------------------------
          2. GLOBAL APPLICATION STATE
@@ -3795,6 +4186,8 @@
         arrowLeft: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>',
         arrowRight: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>',
         fileSheet: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/><line x1="12" y1="11" x2="12" y2="19"/></svg>',
+        palette: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>',
+        sparkles: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>',
       };
 
       /* ----------------------------------------------------------------------
@@ -3990,28 +4383,747 @@
       }
 
       /* ----------------------------------------------------------------------
-         5. THEME MANAGEMENT (Emerald Portal Light <-> Midnight Emerald Dark)
+         5. MULTI-THEME MANAGEMENT (Top 10 Most Popular Online Themes + 6 Hospital Portal Themes)
          ---------------------------------------------------------------------- */
-      function applyTheme(theme) {
-        document.documentElement.setAttribute('data-theme', theme);
-        localStorage.setItem(THEME_STORAGE_KEY, theme);
+      const THEME_CATALOG = [
+        // ===== TOP 10 MOST POPULAR ONLINE THEMES (#1 - #10) =====
+        {
+          id: 'tokyo-night',
+          rank: 1,
+          group: 'top10',
+          mode: 'dark',
+          sidebarTone: 'dark',
+          name: 'Tokyo Night',
+          shortName: 'Tokyo Night',
+          badge: '#1 ยอดนิยม • มืด',
+          desc: 'โทนน้ำเงินคราม-ม่วง-ไซแอน สไตล์โตเกียวยามค่ำคืน ธีมยอดฮิตอันดับ 1 ของนักพัฒนาและผู้ใช้ทั่วโลก',
+          vars: {
+            '--bg': '#13141E', '--surface': '#1A1B26', '--surface-2': '#161722', '--surface-hover': '#24283B',
+            '--text': '#E0E7FF', '--text-secondary': '#A9B1D6', '--text-muted': '#7882A8',
+            '--border': 'rgba(122, 162, 247, 0.16)', '--border-strong': 'rgba(122, 162, 247, 0.28)',
+            '--primary': '#7AA2F7', '--primary-dark': '#5D87E8', '--primary-soft': 'rgba(122, 162, 247, 0.16)',
+            '--mint': '#73DACA', '--mint-dark': '#41A6B5', '--mint-soft': 'rgba(115, 218, 202, 0.16)',
+            '--royal': '#7AA2F7', '--purple': '#BB9AF7', '--purple-dark': '#9D7CD8', '--purple-soft': 'rgba(187, 154, 247, 0.16)',
+            '--orange': '#E0AF68', '--orange-dark': '#CF9645', '--orange-soft': 'rgba(224, 175, 104, 0.16)',
+            '--indigo': '#7AA2F7', '--danger': '#F7768E',
+            '--accent-main': '#7AA2F7', '--accent-glow': '#7DCFFF', '--accent-soft': 'rgba(122, 162, 247, 0.18)', '--accent-border': 'rgba(122, 162, 247, 0.45)',
+            '--sidebar-bg': 'linear-gradient(180deg, #16161E 0%, #1A1B26 100%)', '--sidebar-border': 'rgba(122, 162, 247, 0.14)',
+            '--sidebar-text': '#A9B1D6', '--sidebar-muted': '#687096', '--sidebar-hover-bg': 'rgba(122, 162, 247, 0.12)',
+            '--sidebar-active-bg': 'linear-gradient(90deg, rgba(122, 162, 247, 0.24) 0%, rgba(187, 154, 247, 0.08) 100%)',
+            '--sidebar-active-text': '#7DCFFF', '--sidebar-active-shadow': 'inset 0 0 0 1px rgba(122, 162, 247, 0.42)',
+            '--sidebar-footer-bg': 'rgba(15, 16, 24, 0.92)',
+            '--grad-blue': 'linear-gradient(135deg, #7AA2F7 0%, #BB9AF7 100%)', '--grad-mint': 'linear-gradient(135deg, #73DACA 0%, #2AC3DE 100%)',
+            '--grad-hero': 'linear-gradient(110deg, #1F2335 0%, #292E42 45%, #3B4261 100%)',
+          },
+          preview: { sb: '#16161E', sbDot1: '#7AA2F7', sbDot2: '#BB9AF7', sbDot3: '#73DACA', canvas: '#1A1B26', heroFrom: '#3D59A1', heroTo: '#7AA2F7', cardBg: '#24283B', c1: '#7DCFFF', c2: '#BB9AF7', c3: '#9ECE6A', swatches: ['#1A1B26', '#7AA2F7', '#BB9AF7', '#73DACA'] },
+          chart: { water: '#7DCFFF', waterFill: 'rgba(125, 207, 255, 0.34)', electricFrom: '#E0AF68', electricTo: '#F7768E', chlorine: '#73DACA', avgLine: '#BB9AF7', pass: '#9ECE6A', warn: '#E0AF68', fail: '#F7768E' },
+        },
+        {
+          id: 'catppuccin-mocha',
+          rank: 2,
+          group: 'top10',
+          mode: 'dark',
+          sidebarTone: 'dark',
+          name: 'Catppuccin Mocha',
+          shortName: 'Catppuccin',
+          badge: '#2 ยอดนิยม • พาสเทลมืด',
+          desc: 'โทนมืดพาสเทลอบอุ่น นุ่มสบายตาที่สุดในวงการออนไลน์ ลดอาการล้าสายตาเมื่อทำงานต่อเนื่องนานๆ',
+          vars: {
+            '--bg': '#181825', '--surface': '#1E1E2E', '--surface-2': '#1B1B29', '--surface-hover': '#2B2B40',
+            '--text': '#CDD6F4', '--text-secondary': '#BAC2DE', '--text-muted': '#8C93B0',
+            '--border': 'rgba(203, 166, 247, 0.16)', '--border-strong': 'rgba(203, 166, 247, 0.28)',
+            '--primary': '#89B4FA', '--primary-dark': '#74C7EC', '--primary-soft': 'rgba(137, 180, 250, 0.16)',
+            '--mint': '#A6E3A1', '--mint-dark': '#94E2D5', '--mint-soft': 'rgba(166, 227, 161, 0.16)',
+            '--royal': '#89B4FA', '--purple': '#CBA6F7', '--purple-dark': '#B48EF0', '--purple-soft': 'rgba(203, 166, 247, 0.18)',
+            '--orange': '#FAB387', '--orange-dark': '#F9E2AF', '--orange-soft': 'rgba(250, 179, 135, 0.17)',
+            '--indigo': '#B4BEFE', '--danger': '#F38BA8',
+            '--accent-main': '#CBA6F7', '--accent-glow': '#F5C2E7', '--accent-soft': 'rgba(203, 166, 247, 0.18)', '--accent-border': 'rgba(203, 166, 247, 0.45)',
+            '--sidebar-bg': 'linear-gradient(180deg, #11111B 0%, #181825 100%)', '--sidebar-border': 'rgba(203, 166, 247, 0.14)',
+            '--sidebar-text': '#BAC2DE', '--sidebar-muted': '#7F849C', '--sidebar-hover-bg': 'rgba(203, 166, 247, 0.12)',
+            '--sidebar-active-bg': 'linear-gradient(90deg, rgba(203, 166, 247, 0.24) 0%, rgba(137, 180, 250, 0.08) 100%)',
+            '--sidebar-active-text': '#CBA6F7', '--sidebar-active-shadow': 'inset 0 0 0 1px rgba(203, 166, 247, 0.42)',
+            '--sidebar-footer-bg': 'rgba(17, 17, 27, 0.92)',
+            '--grad-blue': 'linear-gradient(135deg, #89B4FA 0%, #CBA6F7 100%)', '--grad-mint': 'linear-gradient(135deg, #94E2D5 0%, #A6E3A1 100%)',
+            '--grad-hero': 'linear-gradient(110deg, #313244 0%, #45475A 52%, #585B70 100%)',
+          },
+          preview: { sb: '#11111B', sbDot1: '#CBA6F7', sbDot2: '#89B4FA', sbDot3: '#F5C2E7', canvas: '#1E1E2E', heroFrom: '#7C5AC2', heroTo: '#89B4FA', cardBg: '#27273A', c1: '#89DCEB', c2: '#CBA6F7', c3: '#FAB387', swatches: ['#1E1E2E', '#CBA6F7', '#89B4FA', '#A6E3A1'] },
+          chart: { water: '#89DCEB', waterFill: 'rgba(137, 220, 235, 0.34)', electricFrom: '#FAB387', electricTo: '#F38BA8', chlorine: '#A6E3A1', avgLine: '#CBA6F7', pass: '#A6E3A1', warn: '#F9E2AF', fail: '#F38BA8' },
+        },
+        {
+          id: 'dracula',
+          rank: 3,
+          group: 'top10',
+          mode: 'dark',
+          sidebarTone: 'dark',
+          name: 'Dracula Official',
+          shortName: 'Dracula',
+          badge: '#3 ยอดนิยม • คลาสสิก',
+          desc: 'ธีมมืดระดับตำนาน ม่วง-ชมพู-เขียวมินต์ คอนทราสต์คมชัด อ่านตารางตัวเลขและกราฟได้ง่ายสุดๆ',
+          vars: {
+            '--bg': '#21222C', '--surface': '#282A36', '--surface-2': '#242632', '--surface-hover': '#343746',
+            '--text': '#F8F8F2', '--text-secondary': '#D6D8E8', '--text-muted': '#8E97C2',
+            '--border': 'rgba(189, 147, 249, 0.18)', '--border-strong': 'rgba(189, 147, 249, 0.32)',
+            '--primary': '#8BE9FD', '--primary-dark': '#62D6EE', '--primary-soft': 'rgba(139, 233, 253, 0.16)',
+            '--mint': '#50FA7B', '--mint-dark': '#32D861', '--mint-soft': 'rgba(80, 250, 123, 0.16)',
+            '--royal': '#BD93F9', '--purple': '#BD93F9', '--purple-dark': '#A270F6', '--purple-soft': 'rgba(189, 147, 249, 0.18)',
+            '--orange': '#FFB86C', '--orange-dark': '#F29D49', '--orange-soft': 'rgba(255, 184, 108, 0.18)',
+            '--indigo': '#BD93F9', '--danger': '#FF5555',
+            '--accent-main': '#BD93F9', '--accent-glow': '#FF79C6', '--accent-soft': 'rgba(189, 147, 249, 0.18)', '--accent-border': 'rgba(189, 147, 249, 0.45)',
+            '--sidebar-bg': 'linear-gradient(180deg, #191A21 0%, #21222C 100%)', '--sidebar-border': 'rgba(189, 147, 249, 0.16)',
+            '--sidebar-text': '#D6D8E8', '--sidebar-muted': '#7B84AC', '--sidebar-hover-bg': 'rgba(189, 147, 249, 0.13)',
+            '--sidebar-active-bg': 'linear-gradient(90deg, rgba(189, 147, 249, 0.26) 0%, rgba(255, 121, 198, 0.08) 100%)',
+            '--sidebar-active-text': '#FF79C6', '--sidebar-active-shadow': 'inset 0 0 0 1px rgba(189, 147, 249, 0.45)',
+            '--sidebar-footer-bg': 'rgba(25, 26, 33, 0.94)',
+            '--grad-blue': 'linear-gradient(135deg, #BD93F9 0%, #FF79C6 100%)', '--grad-mint': 'linear-gradient(135deg, #50FA7B 0%, #8BE9FD 100%)',
+            '--grad-hero': 'linear-gradient(110deg, #3B2860 0%, #573689 55%, #7C3AED 100%)',
+          },
+          preview: { sb: '#191A21', sbDot1: '#BD93F9', sbDot2: '#FF79C6', sbDot3: '#50FA7B', canvas: '#282A36', heroFrom: '#6D28D9', heroTo: '#EC4899', cardBg: '#343746', c1: '#8BE9FD', c2: '#FF79C6', c3: '#50FA7B', swatches: ['#282A36', '#BD93F9', '#FF79C6', '#50FA7B'] },
+          chart: { water: '#8BE9FD', waterFill: 'rgba(139, 233, 253, 0.34)', electricFrom: '#FFB86C', electricTo: '#FF79C6', chlorine: '#50FA7B', avgLine: '#BD93F9', pass: '#50FA7B', warn: '#F1FA8C', fail: '#FF5555' },
+        },
+        {
+          id: 'nord',
+          rank: 4,
+          group: 'top10',
+          mode: 'dark',
+          sidebarTone: 'dark',
+          name: 'Nord Arctic',
+          shortName: 'Nord Arctic',
+          badge: '#4 ยอดนิยม • มินิมอลเย็น',
+          desc: 'โทนฟ้าหิมะสแกนดิเนเวีย เย็นตา สงบ เรียบหรู เหมาะกับแดชบอร์ดข้อมูลโรงพยาบาลและระบบน้ำอย่างลงตัว',
+          vars: {
+            '--bg': '#242933', '--surface': '#2E3440', '--surface-2': '#292E39', '--surface-hover': '#3B4252',
+            '--text': '#ECEFF4', '--text-secondary': '#D8DEE9', '--text-muted': '#9AA5B8',
+            '--border': 'rgba(136, 192, 208, 0.18)', '--border-strong': 'rgba(136, 192, 208, 0.30)',
+            '--primary': '#88C0D0', '--primary-dark': '#5E81AC', '--primary-soft': 'rgba(136, 192, 208, 0.18)',
+            '--mint': '#8FBCBB', '--mint-dark': '#6EA3A2', '--mint-soft': 'rgba(143, 188, 187, 0.18)',
+            '--royal': '#81A1C1', '--purple': '#B48EAD', '--purple-dark': '#997192', '--purple-soft': 'rgba(180, 142, 173, 0.18)',
+            '--orange': '#EBCB8B', '--orange-dark': '#D08770', '--orange-soft': 'rgba(235, 203, 139, 0.18)',
+            '--indigo': '#81A1C1', '--danger': '#BF616A',
+            '--accent-main': '#88C0D0', '--accent-glow': '#8FBCBB', '--accent-soft': 'rgba(136, 192, 208, 0.18)', '--accent-border': 'rgba(136, 192, 208, 0.45)',
+            '--sidebar-bg': 'linear-gradient(180deg, #1F242D 0%, #262C36 100%)', '--sidebar-border': 'rgba(136, 192, 208, 0.15)',
+            '--sidebar-text': '#D8DEE9', '--sidebar-muted': '#8792A6', '--sidebar-hover-bg': 'rgba(136, 192, 208, 0.12)',
+            '--sidebar-active-bg': 'linear-gradient(90deg, rgba(136, 192, 208, 0.24) 0%, rgba(129, 161, 193, 0.08) 100%)',
+            '--sidebar-active-text': '#88C0D0', '--sidebar-active-shadow': 'inset 0 0 0 1px rgba(136, 192, 208, 0.44)',
+            '--sidebar-footer-bg': 'rgba(31, 36, 45, 0.92)',
+            '--grad-blue': 'linear-gradient(135deg, #5E81AC 0%, #88C0D0 100%)', '--grad-mint': 'linear-gradient(135deg, #8FBCBB 0%, #A3BE8C 100%)',
+            '--grad-hero': 'linear-gradient(110deg, #2E3440 0%, #434C5E 52%, #5E81AC 100%)',
+          },
+          preview: { sb: '#1F242D', sbDot1: '#88C0D0', sbDot2: '#81A1C1', sbDot3: '#A3BE8C', canvas: '#2E3440', heroFrom: '#4C566A', heroTo: '#5E81AC', cardBg: '#3B4252', c1: '#88C0D0', c2: '#A3BE8C', c3: '#EBCB8B', swatches: ['#2E3440', '#88C0D0', '#81A1C1', '#A3BE8C'] },
+          chart: { water: '#88C0D0', waterFill: 'rgba(136, 192, 208, 0.34)', electricFrom: '#EBCB8B', electricTo: '#D08770', chlorine: '#A3BE8C', avgLine: '#81A1C1', pass: '#A3BE8C', warn: '#EBCB8B', fail: '#BF616A' },
+        },
+        {
+          id: 'github-dark',
+          rank: 5,
+          group: 'top10',
+          mode: 'dark',
+          sidebarTone: 'dark',
+          name: 'GitHub Dark Pro',
+          shortName: 'GitHub Dark',
+          badge: '#5 ยอดนิยม • มืออาชีพ',
+          desc: 'โทนดำ-เทา-น้ำเงินสไตล์ GitHub & Linear ยุคใหม่ คมกริบเป็นระเบียบ ดูข้อมูลขนาดใหญ่ได้สบายตา',
+          vars: {
+            '--bg': '#0D1117', '--surface': '#161B22', '--surface-2': '#11161D', '--surface-hover': '#21262D',
+            '--text': '#F0F6FC', '--text-secondary': '#C9D1D9', '--text-muted': '#8B949E',
+            '--border': 'rgba(240, 246, 252, 0.12)', '--border-strong': 'rgba(240, 246, 252, 0.22)',
+            '--primary': '#58A6FF', '--primary-dark': '#1F6FEB', '--primary-soft': 'rgba(88, 166, 255, 0.16)',
+            '--mint': '#3FB950', '--mint-dark': '#238636', '--mint-soft': 'rgba(63, 185, 80, 0.16)',
+            '--royal': '#58A6FF', '--purple': '#A371F7', '--purple-dark': '#8957E5', '--purple-soft': 'rgba(163, 113, 247, 0.16)',
+            '--orange': '#D29922', '--orange-dark': '#BB8009', '--orange-soft': 'rgba(210, 153, 34, 0.16)',
+            '--indigo': '#58A6FF', '--danger': '#F85149',
+            '--accent-main': '#58A6FF', '--accent-glow': '#79C0FF', '--accent-soft': 'rgba(88, 166, 255, 0.16)', '--accent-border': 'rgba(88, 166, 255, 0.42)',
+            '--sidebar-bg': 'linear-gradient(180deg, #010409 0%, #0D1117 100%)', '--sidebar-border': 'rgba(240, 246, 252, 0.10)',
+            '--sidebar-text': '#C9D1D9', '--sidebar-muted': '#7D8590', '--sidebar-hover-bg': 'rgba(88, 166, 255, 0.10)',
+            '--sidebar-active-bg': 'linear-gradient(90deg, rgba(88, 166, 255, 0.22) 0%, rgba(88, 166, 255, 0.05) 100%)',
+            '--sidebar-active-text': '#79C0FF', '--sidebar-active-shadow': 'inset 0 0 0 1px rgba(88, 166, 255, 0.40)',
+            '--sidebar-footer-bg': 'rgba(1, 4, 9, 0.94)',
+            '--grad-blue': 'linear-gradient(135deg, #1F6FEB 0%, #58A6FF 100%)', '--grad-mint': 'linear-gradient(135deg, #238636 0%, #3FB950 100%)',
+            '--grad-hero': 'linear-gradient(110deg, #0D1117 0%, #1F6FEB 65%, #388BFD 100%)',
+          },
+          preview: { sb: '#010409', sbDot1: '#58A6FF', sbDot2: '#3FB950', sbDot3: '#A371F7', canvas: '#0D1117', heroFrom: '#1F6FEB', heroTo: '#388BFD', cardBg: '#161B22', c1: '#58A6FF', c2: '#3FB950', c3: '#D29922', swatches: ['#0D1117', '#58A6FF', '#3FB950', '#A371F7'] },
+          chart: { water: '#58A6FF', waterFill: 'rgba(88, 166, 255, 0.34)', electricFrom: '#D29922', electricTo: '#F0883E', chlorine: '#3FB950', avgLine: '#A371F7', pass: '#3FB950', warn: '#D29922', fail: '#F85149' },
+        },
+        {
+          id: 'one-dark-pro',
+          rank: 6,
+          group: 'top10',
+          mode: 'dark',
+          sidebarTone: 'dark',
+          name: 'One Dark Pro',
+          shortName: 'One Dark Pro',
+          badge: '#6 ยอดนิยม • สมดุล',
+          desc: 'โทนเทาถ่าน-ฟ้าน้ำทะเล-เขียวมะกอก-ทอง ธีมมียอดดาวน์โหลดสูงสุดตลอดกาล สมดุลและสบายตาทุกหน้า',
+          vars: {
+            '--bg': '#1E2228', '--surface': '#282C34', '--surface-2': '#23272E', '--surface-hover': '#323842',
+            '--text': '#EBEEF5', '--text-secondary': '#ABB2BF', '--text-muted': '#7F8899',
+            '--border': 'rgba(171, 178, 191, 0.16)', '--border-strong': 'rgba(171, 178, 191, 0.28)',
+            '--primary': '#61AFEF', '--primary-dark': '#4097DF', '--primary-soft': 'rgba(97, 175, 239, 0.16)',
+            '--mint': '#98C379', '--mint-dark': '#7BA85D', '--mint-soft': 'rgba(152, 195, 121, 0.16)',
+            '--royal': '#61AFEF', '--purple': '#C678DD', '--purple-dark': '#AA5BC2', '--purple-soft': 'rgba(198, 120, 221, 0.16)',
+            '--orange': '#E5C07B', '--orange-dark': '#D19A66', '--orange-soft': 'rgba(229, 192, 123, 0.17)',
+            '--indigo': '#61AFEF', '--danger': '#E06C75',
+            '--accent-main': '#61AFEF', '--accent-glow': '#56B6C2', '--accent-soft': 'rgba(97, 175, 239, 0.18)', '--accent-border': 'rgba(97, 175, 239, 0.44)',
+            '--sidebar-bg': 'linear-gradient(180deg, #181B20 0%, #21252B 100%)', '--sidebar-border': 'rgba(171, 178, 191, 0.12)',
+            '--sidebar-text': '#ABB2BF', '--sidebar-muted': '#6B7382', '--sidebar-hover-bg': 'rgba(97, 175, 239, 0.12)',
+            '--sidebar-active-bg': 'linear-gradient(90deg, rgba(97, 175, 239, 0.24) 0%, rgba(198, 120, 221, 0.08) 100%)',
+            '--sidebar-active-text': '#61AFEF', '--sidebar-active-shadow': 'inset 0 0 0 1px rgba(97, 175, 239, 0.42)',
+            '--sidebar-footer-bg': 'rgba(24, 27, 32, 0.94)',
+            '--grad-blue': 'linear-gradient(135deg, #61AFEF 0%, #56B6C2 100%)', '--grad-mint': 'linear-gradient(135deg, #56B6C2 0%, #98C379 100%)',
+            '--grad-hero': 'linear-gradient(110deg, #21252B 0%, #2C3A4E 55%, #3B5272 100%)',
+          },
+          preview: { sb: '#181B20', sbDot1: '#61AFEF', sbDot2: '#98C379', sbDot3: '#E5C07B', canvas: '#282C34', heroFrom: '#3B5998', heroTo: '#56B6C2', cardBg: '#323842', c1: '#61AFEF', c2: '#98C379', c3: '#E5C07B', swatches: ['#282C34', '#61AFEF', '#98C379', '#C678DD'] },
+          chart: { water: '#61AFEF', waterFill: 'rgba(97, 175, 239, 0.34)', electricFrom: '#E5C07B', electricTo: '#D19A66', chlorine: '#98C379', avgLine: '#C678DD', pass: '#98C379', warn: '#E5C07B', fail: '#E06C75' },
+        },
+        {
+          id: 'rose-pine',
+          rank: 7,
+          group: 'top10',
+          mode: 'dark',
+          sidebarTone: 'dark',
+          name: 'Rosé Pine Moon',
+          shortName: 'Rosé Pine',
+          badge: '#7 ยอดนิยม • ละมุนหรู',
+          desc: 'โทนกุหลาบหม่น-ทองอ่อน-ฟ้าน้ำทะเล-ลาเวนเดอร์ สุดละมุนสาย Aesthetic ที่กำลังมาแรงทั่วโลก',
+          vars: {
+            '--bg': '#1E1C2E', '--surface': '#26233A', '--surface-2': '#221F34', '--surface-hover': '#312E4B',
+            '--text': '#E0DEF4', '--text-secondary': '#C4C0DF', '--text-muted': '#908CAA',
+            '--border': 'rgba(234, 154, 151, 0.18)', '--border-strong': 'rgba(234, 154, 151, 0.30)',
+            '--primary': '#9CCFD8', '--primary-dark': '#3E8FB0', '--primary-soft': 'rgba(156, 207, 216, 0.16)',
+            '--mint': '#9CCFD8', '--mint-dark': '#6BB3C1', '--mint-soft': 'rgba(156, 207, 216, 0.16)',
+            '--royal': '#C4A7E7', '--purple': '#C4A7E7', '--purple-dark': '#A684D5', '--purple-soft': 'rgba(196, 167, 231, 0.18)',
+            '--orange': '#F6C177', '--orange-dark': '#E6A755', '--orange-soft': 'rgba(246, 193, 119, 0.17)',
+            '--indigo': '#C4A7E7', '--danger': '#EB6F92',
+            '--accent-main': '#EA9A97', '--accent-glow': '#F6C177', '--accent-soft': 'rgba(234, 154, 151, 0.18)', '--accent-border': 'rgba(234, 154, 151, 0.45)',
+            '--sidebar-bg': 'linear-gradient(180deg, #191724 0%, #232136 100%)', '--sidebar-border': 'rgba(234, 154, 151, 0.15)',
+            '--sidebar-text': '#C4C0DF', '--sidebar-muted': '#817C9C', '--sidebar-hover-bg': 'rgba(234, 154, 151, 0.12)',
+            '--sidebar-active-bg': 'linear-gradient(90deg, rgba(234, 154, 151, 0.24) 0%, rgba(196, 167, 231, 0.08) 100%)',
+            '--sidebar-active-text': '#EA9A97', '--sidebar-active-shadow': 'inset 0 0 0 1px rgba(234, 154, 151, 0.44)',
+            '--sidebar-footer-bg': 'rgba(25, 23, 36, 0.94)',
+            '--grad-blue': 'linear-gradient(135deg, #3E8FB0 0%, #9CCFD8 100%)', '--grad-mint': 'linear-gradient(135deg, #EA9A97 0%, #F6C177 100%)',
+            '--grad-hero': 'linear-gradient(110deg, #2A273F 0%, #4E3B63 55%, #8A536C 100%)',
+          },
+          preview: { sb: '#191724', sbDot1: '#EA9A97', sbDot2: '#9CCFD8', sbDot3: '#C4A7E7', canvas: '#232136', heroFrom: '#6D4573', heroTo: '#EA9A97', cardBg: '#2F2C47', c1: '#9CCFD8', c2: '#EA9A97', c3: '#F6C177', swatches: ['#232136', '#EA9A97', '#9CCFD8', '#C4A7E7'] },
+          chart: { water: '#9CCFD8', waterFill: 'rgba(156, 207, 216, 0.34)', electricFrom: '#F6C177', electricTo: '#EA9A97', chlorine: '#9CCFD8', avgLine: '#C4A7E7', pass: '#9CCFD8', warn: '#F6C177', fail: '#EB6F92' },
+        },
+        {
+          id: 'cyberpunk-synth',
+          rank: 8,
+          group: 'top10',
+          mode: 'dark',
+          sidebarTone: 'dark',
+          name: 'Cyberpunk Synthwave',
+          shortName: 'Synthwave',
+          badge: '#8 ยอดนิยม • นีออนล้ำ',
+          desc: 'โทนมืดนีออนเรืองแสง ชมพูมาเจนต้า-ฟ้านีออน-เหลืองไซเบอร์ สไตล์แห่งอนาคต โดดเด่นมีพลังสุดๆ',
+          vars: {
+            '--bg': '#100920', '--surface': '#191030', '--surface-2': '#140C27', '--surface-hover': '#251845',
+            '--text': '#F5F3FF', '--text-secondary': '#D8CCF8', '--text-muted': '#9A8CC4',
+            '--border': 'rgba(0, 240, 255, 0.18)', '--border-strong': 'rgba(255, 46, 151, 0.34)',
+            '--primary': '#00F0FF', '--primary-dark': '#00C2D1', '--primary-soft': 'rgba(0, 240, 255, 0.16)',
+            '--mint': '#00F5A0', '--mint-dark': '#00C982', '--mint-soft': 'rgba(0, 245, 160, 0.16)',
+            '--royal': '#00D9F5', '--purple': '#C06CFF', '--purple-dark': '#9D4EDD', '--purple-soft': 'rgba(192, 108, 255, 0.18)',
+            '--orange': '#FFE600', '--orange-dark': '#FFB800', '--orange-soft': 'rgba(255, 230, 0, 0.16)',
+            '--indigo': '#B84DFF', '--danger': '#FF2E97',
+            '--accent-main': '#FF2E97', '--accent-glow': '#00F0FF', '--accent-soft': 'rgba(255, 46, 151, 0.20)', '--accent-border': 'rgba(255, 46, 151, 0.48)',
+            '--sidebar-bg': 'linear-gradient(180deg, #0B0617 0%, #160D2B 100%)', '--sidebar-border': 'rgba(255, 46, 151, 0.20)',
+            '--sidebar-text': '#D8CCF8', '--sidebar-muted': '#8474B0', '--sidebar-hover-bg': 'rgba(255, 46, 151, 0.14)',
+            '--sidebar-active-bg': 'linear-gradient(90deg, rgba(255, 46, 151, 0.26) 0%, rgba(0, 240, 255, 0.10) 100%)',
+            '--sidebar-active-text': '#00F0FF', '--sidebar-active-shadow': 'inset 0 0 0 1px rgba(0, 240, 255, 0.46)',
+            '--sidebar-footer-bg': 'rgba(11, 6, 23, 0.94)',
+            '--grad-blue': 'linear-gradient(135deg, #00F0FF 0%, #B84DFF 100%)', '--grad-mint': 'linear-gradient(135deg, #FF2E97 0%, #B84DFF 100%)',
+            '--grad-hero': 'linear-gradient(110deg, #3A0CA3 0%, #7209B7 52%, #F72585 100%)',
+          },
+          preview: { sb: '#0B0617', sbDot1: '#FF2E97', sbDot2: '#00F0FF', sbDot3: '#FFE600', canvas: '#140C27', heroFrom: '#7209B7', heroTo: '#FF2E97', cardBg: '#221540', c1: '#00F0FF', c2: '#FF2E97', c3: '#FFE600', swatches: ['#140C27', '#FF2E97', '#00F0FF', '#FFE600'] },
+          chart: { water: '#00F0FF', waterFill: 'rgba(0, 240, 255, 0.34)', electricFrom: '#FFE600', electricTo: '#FF2E97', chlorine: '#00F5A0', avgLine: '#FF2E97', pass: '#00F5A0', warn: '#FFE600', fail: '#FF2E97' },
+        },
+        {
+          id: 'apple-light',
+          rank: 9,
+          group: 'top10',
+          mode: 'light',
+          sidebarTone: 'light',
+          name: 'Apple Minimal Light',
+          shortName: 'Apple Light',
+          badge: '#9 ยอดนิยม • คลีนหรู',
+          desc: 'โทนสว่างคลีนระดับพรีเมียมสไตล์ macOS / Apple ขาวนวล-ฟ้าซาฟไฟร์ สะอาดตาและทันสมัยมาก',
+          vars: {
+            '--bg': '#F5F5F7', '--surface': '#FFFFFF', '--surface-2': '#FBFBFD', '--surface-hover': '#EFEFF4',
+            '--text': '#1D1D1F', '--text-secondary': '#424245', '--text-muted': '#6E6E73',
+            '--border': '#E5E5EA', '--border-strong': '#D1D1D6',
+            '--primary': '#0071E3', '--primary-dark': '#005BB5', '--primary-soft': 'rgba(0, 113, 227, 0.12)',
+            '--mint': '#28A745', '--mint-dark': '#1E8738', '--mint-soft': 'rgba(40, 167, 69, 0.12)',
+            '--royal': '#0071E3', '--purple': '#5856D6', '--purple-dark': '#4341B8', '--purple-soft': 'rgba(88, 86, 214, 0.12)',
+            '--orange': '#FF9500', '--orange-dark': '#D97B00', '--orange-soft': 'rgba(255, 149, 0, 0.14)',
+            '--indigo': '#5856D6', '--danger': '#FF3B30',
+            '--accent-main': '#0071E3', '--accent-glow': '#0071E3', '--accent-soft': 'rgba(0, 113, 227, 0.12)', '--accent-border': 'rgba(0, 113, 227, 0.35)',
+            '--sidebar-bg': 'linear-gradient(180deg, #FBFBFD 0%, #F2F2F7 100%)', '--sidebar-border': '#E5E5EA',
+            '--sidebar-text': '#3A3A3C', '--sidebar-muted': '#8E8E93', '--sidebar-hover-bg': 'rgba(0, 113, 227, 0.08)',
+            '--sidebar-active-bg': 'rgba(0, 113, 227, 0.13)',
+            '--sidebar-active-text': '#0071E3', '--sidebar-active-shadow': 'inset 0 0 0 1px rgba(0, 113, 227, 0.25)',
+            '--sidebar-footer-bg': 'rgba(242, 242, 247, 0.92)',
+            '--grad-blue': 'linear-gradient(135deg, #0071E3 0%, #34AADC 100%)', '--grad-mint': 'linear-gradient(135deg, #34C759 0%, #28A745 100%)',
+            '--grad-hero': 'linear-gradient(110deg, #0071E3 0%, #3B82F6 55%, #5856D6 100%)',
+          },
+          preview: { sb: '#F2F2F7', sbDot1: '#0071E3', sbDot2: '#34C759', sbDot3: '#5856D6', canvas: '#F5F5F7', heroFrom: '#0071E3', heroTo: '#5856D6', cardBg: '#FFFFFF', c1: '#0071E3', c2: '#34C759', c3: '#FF9500', swatches: ['#F5F5F7', '#0071E3', '#34C759', '#5856D6'] },
+          chart: { water: '#0071E3', waterFill: 'rgba(0, 113, 227, 0.24)', electricFrom: '#FF9500', electricTo: '#FF5E3A', chlorine: '#28A745', avgLine: '#5856D6', pass: '#34C759', warn: '#FF9500', fail: '#FF3B30' },
+        },
+        {
+          id: 'catppuccin-latte',
+          rank: 10,
+          group: 'top10',
+          mode: 'light',
+          sidebarTone: 'light',
+          name: 'Catppuccin Latte',
+          shortName: 'Latte Light',
+          badge: '#10 ยอดนิยม • สว่างนุ่ม',
+          desc: 'โทนสว่างครีมลาเต้ พาสเทลนุ่มละมุนไม่จ้าตา ธีมสว่างยอดนิยมสูงสุดสำหรับทำงานช่วงกลางวัน',
+          vars: {
+            '--bg': '#EFF1F5', '--surface': '#FFFFFF', '--surface-2': '#F7F8FB', '--surface-hover': '#E6E9EF',
+            '--text': '#4C4F69', '--text-secondary': '#5C5F77', '--text-muted': '#7C7F93',
+            '--border': '#DCE0E8', '--border-strong': '#CCD0DA',
+            '--primary': '#1E66F5', '--primary-dark': '#1554D1', '--primary-soft': 'rgba(30, 102, 245, 0.12)',
+            '--mint': '#40A02B', '--mint-dark': '#328220', '--mint-soft': 'rgba(64, 160, 43, 0.13)',
+            '--royal': '#1E66F5', '--purple': '#8839EF', '--purple-dark': '#7224DB', '--purple-soft': 'rgba(136, 57, 239, 0.13)',
+            '--orange': '#FE640B', '--orange-dark': '#DF5300', '--orange-soft': 'rgba(254, 100, 11, 0.14)',
+            '--indigo': '#7287FD', '--danger': '#D20F39',
+            '--accent-main': '#8839EF', '--accent-glow': '#8839EF', '--accent-soft': 'rgba(136, 57, 239, 0.12)', '--accent-border': 'rgba(136, 57, 239, 0.36)',
+            '--sidebar-bg': 'linear-gradient(180deg, #E6E9EF 0%, #DCE0E8 100%)', '--sidebar-border': '#CCD0DA',
+            '--sidebar-text': '#4C4F69', '--sidebar-muted': '#7C7F93', '--sidebar-hover-bg': 'rgba(136, 57, 239, 0.09)',
+            '--sidebar-active-bg': 'rgba(136, 57, 239, 0.14)',
+            '--sidebar-active-text': '#8839EF', '--sidebar-active-shadow': 'inset 0 0 0 1px rgba(136, 57, 239, 0.28)',
+            '--sidebar-footer-bg': 'rgba(220, 224, 232, 0.85)',
+            '--grad-blue': 'linear-gradient(135deg, #1E66F5 0%, #8839EF 100%)', '--grad-mint': 'linear-gradient(135deg, #179299 0%, #40A02B 100%)',
+            '--grad-hero': 'linear-gradient(110deg, #8839EF 0%, #7287FD 52%, #1E66F5 100%)',
+          },
+          preview: { sb: '#E6E9EF', sbDot1: '#8839EF', sbDot2: '#1E66F5', sbDot3: '#40A02B', canvas: '#EFF1F5', heroFrom: '#8839EF', heroTo: '#1E66F5', cardBg: '#FFFFFF', c1: '#1E66F5', c2: '#8839EF', c3: '#FE640B', swatches: ['#EFF1F5', '#8839EF', '#1E66F5', '#40A02B'] },
+          chart: { water: '#1E66F5', waterFill: 'rgba(30, 102, 245, 0.24)', electricFrom: '#FE640B', electricTo: '#E64553', chlorine: '#40A02B', avgLine: '#8839EF', pass: '#40A02B', warn: '#DF8E1D', fail: '#D20F39' },
+        },
+
+        // ===== 6 SIGNATURE HOSPITAL & PORTAL THEMES (Matching Uploaded Screenshot) =====
+        {
+          id: 'midnight-emerald',
+          rank: null,
+          group: 'portal',
+          mode: 'dark',
+          sidebarTone: 'dark',
+          name: 'Midnight Emerald',
+          shortName: 'Emerald Dark',
+          badge: 'ค่าเริ่มต้น รพ.',
+          desc: 'ธีมมืดเขียวมรกตดั้งเดิมมาตรฐาน GREEN & CLEAN Hospital ถนอมสายตายามค่ำคืน',
+          vars: {
+            '--bg': '#070C17', '--surface': '#0C1424', '--surface-2': '#0A1120', '--surface-hover': '#132038',
+            '--text': '#F1F5F9', '--text-secondary': '#CBD5E1', '--text-muted': '#7F95B5',
+            '--border': 'rgba(148, 163, 184, 0.14)', '--border-strong': 'rgba(148, 163, 184, 0.24)',
+            '--primary': '#0EA5E9', '--primary-dark': '#0284C7', '--primary-soft': 'rgba(34, 211, 238, 0.15)',
+            '--mint': '#10B981', '--mint-dark': '#059669', '--mint-soft': 'rgba(16, 185, 129, 0.16)',
+            '--royal': '#2563EB', '--purple': '#8B5CF6', '--purple-dark': '#7C3AED', '--purple-soft': 'rgba(192, 132, 252, 0.16)',
+            '--orange': '#F97316', '--orange-dark': '#EA580C', '--orange-soft': 'rgba(245, 158, 11, 0.17)',
+            '--indigo': '#4F46E5', '--danger': '#F43F5E',
+            '--accent-main': '#10B981', '--accent-glow': '#34D399', '--accent-soft': 'rgba(16, 185, 129, 0.18)', '--accent-border': 'rgba(16, 185, 129, 0.42)',
+            '--sidebar-bg': 'linear-gradient(180deg, #08101E 0%, #070D19 100%)', '--sidebar-border': 'rgba(56, 189, 248, 0.12)',
+            '--sidebar-text': '#94A8C4', '--sidebar-muted': '#607592', '--sidebar-hover-bg': 'rgba(16, 185, 129, 0.09)',
+            '--sidebar-active-bg': 'linear-gradient(90deg, rgba(16, 185, 129, 0.24) 0%, rgba(16, 185, 129, 0.06) 100%)',
+            '--sidebar-active-text': '#34D399', '--sidebar-active-shadow': 'inset 0 0 0 1px rgba(16, 185, 129, 0.42), 0 4px 18px rgba(16, 185, 129, 0.14)',
+            '--sidebar-footer-bg': 'rgba(7, 12, 23, 0.92)',
+            '--grad-blue': 'linear-gradient(135deg, #0EA5E9 0%, #2563EB 100%)', '--grad-mint': 'linear-gradient(135deg, #10B981 0%, #059669 100%)',
+            '--grad-hero': 'linear-gradient(108deg, #065F46 0%, #0A6C63 36%, #0D598A 72%, #1E3A8A 100%)',
+          },
+          preview: { sb: '#08101E', sbDot1: '#10B981', sbDot2: '#0EA5E9', sbDot3: '#F59E0B', canvas: '#070C17', heroFrom: '#059669', heroTo: '#1D4ED8', cardBg: '#0C1424', c1: '#10B981', c2: '#22D3EE', c3: '#F59E0B', swatches: ['#0C1424', '#10B981', '#22D3EE', '#F59E0B'] },
+          chart: { water: '#22D3EE', waterFill: 'rgba(34, 211, 238, 0.36)', electricFrom: '#FBBF24', electricTo: '#EA580C', chlorine: '#34D399', avgLine: '#F59E0B', pass: '#10B981', warn: '#F59E0B', fail: '#F43F5E' },
+        },
+        {
+          id: 'env-portal',
+          rank: null,
+          group: 'portal',
+          mode: 'light',
+          sidebarTone: 'dark',
+          name: 'Env & Safety Portal',
+          shortName: 'Env Portal',
+          badge: 'แนะนำ (ต้นแบบ)',
+          desc: 'ต้นแบบตามภาพ • แถบข้างเข้มเขียวมรกต-น้ำเงิน พื้นหลังสว่างสะอาดตา อ่านข้อมูลชัดเจน',
+          vars: {
+            '--bg': '#F3F7FB', '--surface': '#FFFFFF', '--surface-2': '#F8FAFD', '--surface-hover': '#EDF4FC',
+            '--text': '#0F172A', '--text-secondary': '#334155', '--text-muted': '#64748B',
+            '--border': '#E2EAF4', '--border-strong': '#CBD5E1',
+            '--primary': '#0EA5E9', '--primary-dark': '#0284C7', '--primary-soft': 'rgba(14, 165, 233, 0.13)',
+            '--mint': '#10B981', '--mint-dark': '#059669', '--mint-soft': 'rgba(16, 185, 129, 0.14)',
+            '--royal': '#2563EB', '--purple': '#8B5CF6', '--purple-dark': '#7C3AED', '--purple-soft': 'rgba(139, 92, 246, 0.14)',
+            '--orange': '#F97316', '--orange-dark': '#EA580C', '--orange-soft': 'rgba(249, 115, 22, 0.15)',
+            '--indigo': '#4F46E5', '--danger': '#F43F5E',
+            '--accent-main': '#10B981', '--accent-glow': '#34D399', '--accent-soft': 'rgba(16, 185, 129, 0.14)', '--accent-border': 'rgba(16, 185, 129, 0.36)',
+            '--sidebar-bg': 'linear-gradient(180deg, #07332C 0%, #092638 48%, #0E1733 100%)', '--sidebar-border': 'rgba(255, 255, 255, 0.08)',
+            '--sidebar-text': '#CBD5E1', '--sidebar-muted': '#7DA0B6', '--sidebar-hover-bg': 'rgba(255, 255, 255, 0.09)',
+            '--sidebar-active-bg': 'rgba(255, 255, 255, 0.14)',
+            '--sidebar-active-text': '#FFFFFF', '--sidebar-active-shadow': 'inset 0 0 0 1px rgba(255, 255, 255, 0.14)',
+            '--sidebar-footer-bg': 'rgba(0, 0, 0, 0.22)',
+            '--grad-blue': 'linear-gradient(135deg, #0EA5E9 0%, #2563EB 100%)', '--grad-mint': 'linear-gradient(135deg, #10B981 0%, #059669 100%)',
+            '--grad-hero': 'linear-gradient(108deg, #065F46 0%, #0A6C63 36%, #0D598A 72%, #1E3A8A 100%)',
+          },
+          preview: { sb: '#072E2B', sbDot1: '#10B981', sbDot2: '#F97316', sbDot3: '#0EA5E9', canvas: '#F3F7FB', heroFrom: '#065F46', heroTo: '#1E40AF', cardBg: '#FFFFFF', c1: '#10B981', c2: '#06B6D4', c3: '#F97316', swatches: ['#07332C', '#10B981', '#0EA5E9', '#F3F7FB'] },
+          chart: { water: '#0284C7', waterFill: 'rgba(14, 165, 233, 0.26)', electricFrom: '#F59E0B', electricTo: '#EA580C', chlorine: '#059669', avgLine: '#F97316', pass: '#10B981', warn: '#F59E0B', fail: '#F43F5E' },
+        },
+        {
+          id: 'ocean-sky',
+          rank: null,
+          group: 'portal',
+          mode: 'light',
+          sidebarTone: 'dark',
+          name: 'Ocean Sky Portal',
+          shortName: 'Ocean Sky',
+          badge: 'สว่าง • ฟ้าสดใส',
+          desc: 'โทนฟ้า-น้ำเงินคลีน หรูหราทันสมัยสบายตา สะท้อนภาพลักษณ์ระบบบริหารจัดการน้ำประปาโดยตรง',
+          vars: {
+            '--bg': '#F0F7FF', '--surface': '#FFFFFF', '--surface-2': '#F6FAFF', '--surface-hover': '#E5F1FF',
+            '--text': '#0C1E35', '--text-secondary': '#2B4566', '--text-muted': '#5C7799',
+            '--border': '#D9E8F8', '--border-strong': '#BAD4F0',
+            '--primary': '#0284C7', '--primary-dark': '#0369A1', '--primary-soft': 'rgba(2, 132, 199, 0.13)',
+            '--mint': '#06B6D4', '--mint-dark': '#0891B2', '--mint-soft': 'rgba(6, 182, 212, 0.14)',
+            '--royal': '#2563EB', '--purple': '#6366F1', '--purple-dark': '#4F46E5', '--purple-soft': 'rgba(99, 102, 241, 0.14)',
+            '--orange': '#F59E0B', '--orange-dark': '#D97706', '--orange-soft': 'rgba(245, 158, 11, 0.15)',
+            '--indigo': '#2563EB', '--danger': '#E11D48',
+            '--accent-main': '#0284C7', '--accent-glow': '#38BDF8', '--accent-soft': 'rgba(2, 132, 199, 0.15)', '--accent-border': 'rgba(56, 189, 248, 0.40)',
+            '--sidebar-bg': 'linear-gradient(180deg, #0C254A 0%, #0A1B38 100%)', '--sidebar-border': 'rgba(56, 189, 248, 0.14)',
+            '--sidebar-text': '#C7DDF5', '--sidebar-muted': '#7BA1C7', '--sidebar-hover-bg': 'rgba(56, 189, 248, 0.12)',
+            '--sidebar-active-bg': 'linear-gradient(90deg, rgba(14, 165, 233, 0.28) 0%, rgba(37, 99, 235, 0.10) 100%)',
+            '--sidebar-active-text': '#FFFFFF', '--sidebar-active-shadow': 'inset 0 0 0 1px rgba(56, 189, 248, 0.35)',
+            '--sidebar-footer-bg': 'rgba(7, 19, 38, 0.45)',
+            '--grad-blue': 'linear-gradient(135deg, #0284C7 0%, #2563EB 100%)', '--grad-mint': 'linear-gradient(135deg, #06B6D4 0%, #0284C7 100%)',
+            '--grad-hero': 'linear-gradient(108deg, #1E3A8A 0%, #0284C7 55%, #06B6D4 100%)',
+          },
+          preview: { sb: '#0C254A', sbDot1: '#0EA5E9', sbDot2: '#38BDF8', sbDot3: '#6366F1', canvas: '#F0F7FF', heroFrom: '#1D4ED8', heroTo: '#06B6D4', cardBg: '#FFFFFF', c1: '#0284C7', c2: '#3B82F6', c3: '#06B6D4', swatches: ['#0C254A', '#0284C7', '#06B6D4', '#F0F7FF'] },
+          chart: { water: '#0284C7', waterFill: 'rgba(2, 132, 199, 0.26)', electricFrom: '#3B82F6', electricTo: '#06B6D4', chlorine: '#0891B2', avgLine: '#F59E0B', pass: '#0EA5E9', warn: '#F59E0B', fail: '#E11D48' },
+        },
+        {
+          id: 'sunset-blossom',
+          rank: null,
+          group: 'portal',
+          mode: 'light',
+          sidebarTone: 'dark',
+          name: 'Sunset Blossom',
+          shortName: 'Sunset',
+          badge: 'สว่าง • สีสันสดใส',
+          desc: 'สีสันสดใส ม่วง-ชมพู-ส้มพีช มีชีวิตชีวา ช่วยให้หน้าจอรายงานดูโดดเด่นไม่น่าเบื่อ',
+          vars: {
+            '--bg': '#FDF7FA', '--surface': '#FFFFFF', '--surface-2': '#FFF9FC', '--surface-hover': '#FCEBF3',
+            '--text': '#251329', '--text-secondary': '#4F3256', '--text-muted': '#84658C',
+            '--border': '#F3DCE8', '--border-strong': '#E5BED4',
+            '--primary': '#EC4899', '--primary-dark': '#DB2777', '--primary-soft': 'rgba(236, 72, 153, 0.13)',
+            '--mint': '#10B981', '--mint-dark': '#059669', '--mint-soft': 'rgba(16, 185, 129, 0.13)',
+            '--royal': '#9333EA', '--purple': '#9333EA', '--purple-dark': '#7E22CE', '--purple-soft': 'rgba(147, 51, 234, 0.14)',
+            '--orange': '#F97316', '--orange-dark': '#EA580C', '--orange-soft': 'rgba(249, 115, 22, 0.15)',
+            '--indigo': '#9333EA', '--danger': '#E11D48',
+            '--accent-main': '#EC4899', '--accent-glow': '#F472B6', '--accent-soft': 'rgba(236, 72, 153, 0.15)', '--accent-border': 'rgba(236, 72, 153, 0.40)',
+            '--sidebar-bg': 'linear-gradient(180deg, #271038 0%, #1D0B2B 100%)', '--sidebar-border': 'rgba(244, 114, 182, 0.16)',
+            '--sidebar-text': '#E5D1EE', '--sidebar-muted': '#A688B5', '--sidebar-hover-bg': 'rgba(236, 72, 153, 0.14)',
+            '--sidebar-active-bg': 'linear-gradient(90deg, rgba(236, 72, 153, 0.28) 0%, rgba(249, 115, 22, 0.10) 100%)',
+            '--sidebar-active-text': '#FFFFFF', '--sidebar-active-shadow': 'inset 0 0 0 1px rgba(244, 114, 182, 0.36)',
+            '--sidebar-footer-bg': 'rgba(22, 7, 34, 0.5)',
+            '--grad-blue': 'linear-gradient(135deg, #9333EA 0%, #EC4899 100%)', '--grad-mint': 'linear-gradient(135deg, #EC4899 0%, #F97316 100%)',
+            '--grad-hero': 'linear-gradient(108deg, #7E22CE 0%, #EC4899 52%, #F97316 100%)',
+          },
+          preview: { sb: '#271038', sbDot1: '#A855F7', sbDot2: '#EC4899', sbDot3: '#F97316', canvas: '#FDF7FA', heroFrom: '#7E22CE', heroTo: '#F97316', cardBg: '#FFFFFF', c1: '#A855F7', c2: '#EC4899', c3: '#F97316', swatches: ['#271038', '#A855F7', '#EC4899', '#F97316'] },
+          chart: { water: '#9333EA', waterFill: 'rgba(147, 51, 234, 0.24)', electricFrom: '#EC4899', electricTo: '#F97316', chlorine: '#10B981', avgLine: '#F97316', pass: '#10B981', warn: '#F59E0B', fail: '#E11D48' },
+        },
+        {
+          id: 'eco-mint',
+          rank: null,
+          group: 'portal',
+          mode: 'light',
+          sidebarTone: 'light',
+          name: 'Eco Mint Nature',
+          shortName: 'Eco Mint',
+          badge: 'สว่างทั้งหมด',
+          desc: 'สว่างสดชื่นทั้งหน้าจอ โทนเขียวมิ้นต์รักษ์โลก อ่อนโยนเป็นธรรมชาติ เหมาะกับงานสิ่งแวดล้อม รพ.',
+          vars: {
+            '--bg': '#F1FBF6', '--surface': '#FFFFFF', '--surface-2': '#F6FDF9', '--surface-hover': '#E4F7EE',
+            '--text': '#0B2B22', '--text-secondary': '#245245', '--text-muted': '#578074',
+            '--border': '#D4EFE3', '--border-strong': '#B2DFCC',
+            '--primary': '#0D9488', '--primary-dark': '#0F766E', '--primary-soft': 'rgba(13, 148, 136, 0.13)',
+            '--mint': '#10B981', '--mint-dark': '#059669', '--mint-soft': 'rgba(16, 185, 129, 0.14)',
+            '--royal': '#0EA5E9', '--purple': '#14B8A6', '--purple-dark': '#0D9488', '--purple-soft': 'rgba(20, 184, 166, 0.14)',
+            '--orange': '#84CC16', '--orange-dark': '#65A30D', '--orange-soft': 'rgba(132, 204, 22, 0.16)',
+            '--indigo': '#0D9488', '--danger': '#E11D48',
+            '--accent-main': '#059669', '--accent-glow': '#10B981', '--accent-soft': 'rgba(16, 185, 129, 0.14)', '--accent-border': 'rgba(16, 185, 129, 0.36)',
+            '--sidebar-bg': 'linear-gradient(180deg, #E6F8F0 0%, #D7F2E6 100%)', '--sidebar-border': '#BDE5D4',
+            '--sidebar-text': '#1C4D3E', '--sidebar-muted': '#568576', '--sidebar-hover-bg': 'rgba(16, 185, 129, 0.12)',
+            '--sidebar-active-bg': 'rgba(16, 185, 129, 0.18)',
+            '--sidebar-active-text': '#047857', '--sidebar-active-shadow': 'inset 0 0 0 1px rgba(16, 185, 129, 0.35)',
+            '--sidebar-footer-bg': 'rgba(215, 242, 230, 0.85)',
+            '--grad-blue': 'linear-gradient(135deg, #10B981 0%, #0D9488 100%)', '--grad-mint': 'linear-gradient(135deg, #10B981 0%, #84CC16 100%)',
+            '--grad-hero': 'linear-gradient(108deg, #047857 0%, #10B981 55%, #14B8A6 100%)',
+          },
+          preview: { sb: '#E2F7EE', sbDot1: '#10B981', sbDot2: '#84CC16', sbDot3: '#06B6D4', canvas: '#F1FBF6', heroFrom: '#047857', heroTo: '#14B8A6', cardBg: '#FFFFFF', c1: '#10B981', c2: '#0D9488', c3: '#84CC16', swatches: ['#E6F8F0', '#10B981', '#0D9488', '#84CC16'] },
+          chart: { water: '#0D9488', waterFill: 'rgba(13, 148, 136, 0.25)', electricFrom: '#84CC16', electricTo: '#10B981', chlorine: '#059669', avgLine: '#F59E0B', pass: '#10B981', warn: '#F59E0B', fail: '#E11D48' },
+        },
+        {
+          id: 'royal-aurora',
+          rank: null,
+          group: 'portal',
+          mode: 'dark',
+          sidebarTone: 'dark',
+          name: 'Royal Aurora Dark',
+          shortName: 'Royal Aurora',
+          badge: 'โหมดมืด • นีออน',
+          desc: 'ธีมมืดพรีเมียม ม่วงอินดิโก้-ฟ้านีออนสุดล้ำ สไตล์แสงเหนือออโรร่า หรูหราน่าใช้งาน',
+          vars: {
+            '--bg': '#0B0B1E', '--surface': '#13132E', '--surface-2': '#0F0F26', '--surface-hover': '#1E1E42',
+            '--text': '#F1F5FF', '--text-secondary': '#C7CEEA', '--text-muted': '#8690BA',
+            '--border': 'rgba(139, 92, 246, 0.20)', '--border-strong': 'rgba(139, 92, 246, 0.34)',
+            '--primary': '#38BDF8', '--primary-dark': '#0284C7', '--primary-soft': 'rgba(56, 189, 248, 0.16)',
+            '--mint': '#2DD4BF', '--mint-dark': '#0D9488', '--mint-soft': 'rgba(45, 212, 191, 0.16)',
+            '--royal': '#6366F1', '--purple': '#A855F7', '--purple-dark': '#7C3AED', '--purple-soft': 'rgba(168, 85, 247, 0.18)',
+            '--orange': '#F59E0B', '--orange-dark': '#D97706', '--orange-soft': 'rgba(245, 158, 11, 0.17)',
+            '--indigo': '#818CF8', '--danger': '#FB7185',
+            '--accent-main': '#A855F7', '--accent-glow': '#38BDF8', '--accent-soft': 'rgba(168, 85, 247, 0.20)', '--accent-border': 'rgba(168, 85, 247, 0.45)',
+            '--sidebar-bg': 'linear-gradient(180deg, #0D0B24 0%, #09081A 100%)', '--sidebar-border': 'rgba(139, 92, 246, 0.18)',
+            '--sidebar-text': '#C7CEEA', '--sidebar-muted': '#7B84B0', '--sidebar-hover-bg': 'rgba(139, 92, 246, 0.14)',
+            '--sidebar-active-bg': 'linear-gradient(90deg, rgba(139, 92, 246, 0.28) 0%, rgba(56, 189, 248, 0.10) 100%)',
+            '--sidebar-active-text': '#C084FC', '--sidebar-active-shadow': 'inset 0 0 0 1px rgba(168, 85, 247, 0.44)',
+            '--sidebar-footer-bg': 'rgba(9, 8, 26, 0.94)',
+            '--grad-blue': 'linear-gradient(135deg, #6366F1 0%, #06B6D4 100%)', '--grad-mint': 'linear-gradient(135deg, #A855F7 0%, #38BDF8 100%)',
+            '--grad-hero': 'linear-gradient(108deg, #4C1D95 0%, #3B82F6 55%, #06B6D4 100%)',
+          },
+          preview: { sb: '#0D0B24', sbDot1: '#A855F7', sbDot2: '#3B82F6', sbDot3: '#06B6D4', canvas: '#0B0B1E', heroFrom: '#6D28D9', heroTo: '#06B6D4', cardBg: '#161636', c1: '#A855F7', c2: '#3B82F6', c3: '#06B6D4', swatches: ['#13132E', '#A855F7', '#3B82F6', '#06B6D4'] },
+          chart: { water: '#38BDF8', waterFill: 'rgba(56, 189, 248, 0.34)', electricFrom: '#A855F7', electricTo: '#3B82F6', chlorine: '#2DD4BF', avgLine: '#F59E0B', pass: '#2DD4BF', warn: '#F59E0B', fail: '#FB7185' },
+        },
+      ];
+
+      let activePaletteId = 'midnight-emerald';
+      let activeThemeGalleryFilter = 'all';
+
+      function getActivePalette() {
+        return THEME_CATALOG.find((t) => t.id === activePaletteId)
+          || THEME_CATALOG.find((t) => t.id === 'midnight-emerald')
+          || THEME_CATALOG[0];
+      }
+
+      function applyThemePalette(paletteId, opts = {}) {
+        const pal = THEME_CATALOG.find((t) => t.id === paletteId)
+          || THEME_CATALOG.find((t) => t.id === 'midnight-emerald');
+        if (!pal) return;
+        activePaletteId = pal.id;
+        const root = document.documentElement;
+        root.setAttribute('data-theme', pal.mode);
+        root.setAttribute('data-palette', pal.id);
+        root.setAttribute('data-sidebar-tone', pal.sidebarTone || (pal.mode === 'dark' ? 'dark' : 'light'));
+        Object.entries(pal.vars).forEach(([k, v]) => root.style.setProperty(k, v));
+
+        localStorage.setItem(THEME_STORAGE_KEY, pal.mode);
+        localStorage.setItem(PALETTE_STORAGE_KEY, pal.id);
+        if (pal.mode === 'dark') localStorage.setItem(LAST_DARK_PALETTE_KEY, pal.id);
+        else localStorage.setItem(LAST_LIGHT_PALETTE_KEY, pal.id);
+
         document.querySelectorAll('.theme-icon-slot').forEach((slot) => {
-          slot.innerHTML = theme === 'dark' ? ICONS.sun : ICONS.moon;
+          slot.innerHTML = pal.mode === 'dark' ? ICONS.sun : ICONS.moon;
         });
         document.querySelectorAll('.theme-label-text').forEach((lbl) => {
-          lbl.textContent = theme === 'dark' ? 'ธีมสว่าง' : 'ธีมมืด';
+          lbl.textContent = pal.mode === 'dark' ? 'ธีมสว่าง' : 'ธีมมืด';
         });
-        // Re-theme existing charts
-        if (Object.keys(state.charts).length > 0 && state.profile?.status === 'approved') {
-          if (state.activeRoute === 'dashboard') renderDashboard();
-          if (state.activeRoute === 'reports') renderReports();
+        document.querySelectorAll('.theme-palette-icon-slot').forEach((slot) => {
+          slot.innerHTML = ICONS.palette;
+        });
+        document.querySelectorAll('.theme-palette-name-text').forEach((lbl) => {
+          lbl.textContent = pal.shortName || pal.name;
+        });
+
+        // Re-theme live charts instantaneously without unnecessary DB refetches
+        if (!opts.skipChartRedraw && Object.keys(state.charts).length > 0 && state.profile?.status === 'approved') {
+          if (state.activeRoute === 'dashboard' && state.dashboardSnapshot) {
+            const ds = state.dashboardSnapshot;
+            destroyCharts();
+            renderDashboardCharts(ds.wm || [], ds.em || [], ds.wq || [], {
+              passCount: (ds.wq || []).filter((r) => r.overall_status === 'pass').length,
+              warnCount: (ds.wq || []).filter((r) => r.overall_status === 'warning').length,
+              failCount: (ds.wq || []).filter((r) => r.overall_status === 'fail').length,
+              effectiveElecRate: ds.effectiveElecRate,
+            });
+          } else if (state.activeRoute === 'dashboard') {
+            renderDashboard();
+          } else if (state.activeRoute === 'reports') {
+            renderReports();
+          }
+        }
+      }
+
+      function applyTheme(theme) {
+        if (theme === 'dark') {
+          const lastDark = localStorage.getItem(LAST_DARK_PALETTE_KEY) || 'midnight-emerald';
+          applyThemePalette(lastDark);
+        } else {
+          const lastLight = localStorage.getItem(LAST_LIGHT_PALETTE_KEY) || 'env-portal';
+          applyThemePalette(lastLight);
         }
       }
 
       function initTheme() {
-        const saved = localStorage.getItem(THEME_STORAGE_KEY);
-        const preferred = saved === 'dark' || saved === 'light' ? saved : 'dark';
-        applyTheme(preferred);
+        const savedPal = localStorage.getItem(PALETTE_STORAGE_KEY);
+        if (savedPal && THEME_CATALOG.some((t) => t.id === savedPal)) {
+          applyThemePalette(savedPal, { skipChartRedraw: true });
+          return;
+        }
+        const savedMode = localStorage.getItem(THEME_STORAGE_KEY);
+        const fallbackPal = savedMode === 'light' ? 'env-portal' : 'midnight-emerald';
+        applyThemePalette(fallbackPal, { skipChartRedraw: true });
+      }
+
+      function renderThemeCardHtml(t) {
+        const isActive = t.id === activePaletteId;
+        const p = t.preview;
+        return `
+          <button type="button" class="theme-gallery-card ${isActive ? 'active' : ''}" data-action="select-theme-palette" data-palette-id="${escapeHtml(t.id)}">
+            <div class="theme-mockup" style="background:${p.canvas};">
+              ${t.rank ? `<span class="theme-rank-badge">TOP #${t.rank}</span>` : ''}
+              <div class="theme-mockup-sb" style="background:${p.sb};">
+                <div class="theme-mockup-logo" style="background:${p.sbDot1};box-shadow:0 2px 8px ${p.sbDot1}66;"></div>
+                <div class="theme-mockup-bar" style="width:86%;background:${p.sbDot1};"></div>
+                <div class="theme-mockup-bar" style="width:72%;background:${p.sbDot2};"></div>
+                <div class="theme-mockup-bar" style="width:64%;background:${p.sbDot3};"></div>
+              </div>
+              <div class="theme-mockup-main" style="background:${p.canvas};">
+                <div class="theme-mockup-hero" style="background:linear-gradient(95deg, ${p.heroFrom} 0%, ${p.heroTo} 100%);">
+                  <span class="theme-mockup-hero-pill" style="width:48%;"></span>
+                  <span class="theme-mockup-hero-pill" style="width:18%;opacity:0.95;"></span>
+                </div>
+                <div class="theme-mockup-kpis">
+                  <div class="theme-mockup-kpi" style="background:${p.cardBg};border-top-color:${p.c1};">
+                    <span class="theme-mockup-kpi-dot" style="background:${p.c1};"></span>
+                    <span class="theme-mockup-kpi-line" style="background:${t.mode === 'dark' ? '#CBD5E1' : '#64748B'};"></span>
+                  </div>
+                  <div class="theme-mockup-kpi" style="background:${p.cardBg};border-top-color:${p.c2};">
+                    <span class="theme-mockup-kpi-dot" style="background:${p.c2};"></span>
+                    <span class="theme-mockup-kpi-line" style="background:${t.mode === 'dark' ? '#CBD5E1' : '#64748B'};"></span>
+                  </div>
+                  <div class="theme-mockup-kpi" style="background:${p.cardBg};border-top-color:${p.c3};">
+                    <span class="theme-mockup-kpi-dot" style="background:${p.c3};"></span>
+                    <span class="theme-mockup-kpi-line" style="background:${t.mode === 'dark' ? '#CBD5E1' : '#64748B'};"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="theme-card-head">
+              <span class="theme-card-name">${escapeHtml(t.name)}</span>
+              <span class="theme-card-pill">${escapeHtml(t.badge)}</span>
+            </div>
+            <div class="theme-card-desc">${escapeHtml(t.desc)}</div>
+            <div class="theme-card-foot">
+              <span class="theme-swatch-row">
+                ${p.swatches.map((hex) => `<span class="theme-swatch-dot" style="background:${hex};" title="${hex}"></span>`).join('')}
+              </span>
+              ${isActive
+                ? `<span class="theme-active-check" title="ธีมที่กำลังใช้งานอยู่">${ICONS.check}</span>`
+                : `<span style="font-size:11px;color:var(--text-muted);font-family:var(--font-display);">คลิกเพื่อใช้</span>`}
+            </div>
+          </button>
+        `;
+      }
+
+      function openThemePickerModal(filterMode = activeThemeGalleryFilter) {
+        activeThemeGalleryFilter = filterMode || 'all';
+        const darkCount = THEME_CATALOG.filter((t) => t.mode === 'dark').length;
+        const lightCount = THEME_CATALOG.filter((t) => t.mode === 'light').length;
+        const top10List = THEME_CATALOG.filter((t) => t.group === 'top10');
+        const portalList = THEME_CATALOG.filter((t) => t.group === 'portal');
+
+        const filterArr = (arr) => {
+          if (activeThemeGalleryFilter === 'dark') return arr.filter((t) => t.mode === 'dark');
+          if (activeThemeGalleryFilter === 'light') return arr.filter((t) => t.mode === 'light');
+          return arr;
+        };
+
+        let sectionsHtml = '';
+        if (activeThemeGalleryFilter === 'all') {
+          sectionsHtml = `
+            <div class="theme-gallery-section-title">
+              <span>🏆 10 อันดับธีมยอดนิยมออนไลน์ที่คนชอบมากที่สุด (Top 10 Trending UI Themes)</span>
+              <span class="badge badge-blue">10 ธีมฮิตทั่วโลก</span>
+            </div>
+            <div class="theme-gallery-grid">
+              ${top10List.map(renderThemeCardHtml).join('')}
+            </div>
+            <div class="theme-gallery-section-title">
+              <span>🏥 6 ธีมมาตรฐานโรงพยาบาล &amp; พอร์ทัล (Hospital Signature Themes)</span>
+              <span class="badge badge-mint">6 ธีมต้นแบบ</span>
+            </div>
+            <div class="theme-gallery-grid" style="margin-bottom:4px;">
+              ${portalList.map(renderThemeCardHtml).join('')}
+            </div>
+          `;
+        } else if (activeThemeGalleryFilter === 'top10') {
+          sectionsHtml = `
+            <div class="theme-gallery-section-title">
+              <span>🏆 10 อันดับธีมยอดนิยมออนไลน์ที่คนชอบมากที่สุด</span>
+              <span class="badge badge-blue">${top10List.length} ธีม</span>
+            </div>
+            <div class="theme-gallery-grid" style="margin-bottom:4px;">
+              ${top10List.map(renderThemeCardHtml).join('')}
+            </div>
+          `;
+        } else if (activeThemeGalleryFilter === 'portal') {
+          sectionsHtml = `
+            <div class="theme-gallery-section-title">
+              <span>🏥 6 ธีมมาตรฐานโรงพยาบาล &amp; พอร์ทัล</span>
+              <span class="badge badge-mint">${portalList.length} ธีม</span>
+            </div>
+            <div class="theme-gallery-grid" style="margin-bottom:4px;">
+              ${portalList.map(renderThemeCardHtml).join('')}
+            </div>
+          `;
+        } else {
+          const filtered = filterArr(THEME_CATALOG);
+          sectionsHtml = `
+            <div class="theme-gallery-section-title">
+              <span>${activeThemeGalleryFilter === 'dark' ? '🌙 ธีมโหมดมืดถนอมสายตาทั้งหมด' : '☀️ ธีมโหมดสว่างคลีนสะอาดตาทั้งหมด'}</span>
+              <span class="badge badge-purple">${filtered.length} ธีม</span>
+            </div>
+            <div class="theme-gallery-grid" style="margin-bottom:4px;">
+              ${filtered.map(renderThemeCardHtml).join('')}
+            </div>
+          `;
+        }
+
+        const curPal = getActivePalette();
+        const bodyHtml = `
+          <div class="theme-modal-head-hero" style="margin-bottom:14px;">
+            <span class="theme-modal-emblem">${ICONS.palette}</span>
+            <div style="min-width:0;flex:1;">
+              <div style="font-family:var(--font-display);font-size:15.5px;font-weight:700;color:var(--text);">
+                เลือกธีมและสีสันหน้าต่างได้อย่างอิสระ (Top 10 ยอดนิยมออนไลน์ + 6 ธีม รพ.)
+              </div>
+              <div style="font-size:12.5px;color:var(--text-muted);margin-top:2px;">
+                เปลี่ยนโทนสีได้ทันทีแบบเรียลไทม์ พร้อมจดจำธีมที่คุณเลือกไว้อัตโนมัติ • กำลังใช้งาน: <strong style="color:var(--accent-glow);">${escapeHtml(curPal.name)}</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="theme-filter-bar">
+            <div class="theme-filter-pills">
+              <button type="button" class="theme-filter-pill ${activeThemeGalleryFilter === 'all' ? 'active' : ''}" data-action="filter-theme-gallery" data-filter="all">✨ ทั้งหมด (${THEME_CATALOG.length})</button>
+              <button type="button" class="theme-filter-pill ${activeThemeGalleryFilter === 'top10' ? 'active' : ''}" data-action="filter-theme-gallery" data-filter="top10">🏆 Top 10 ยอดนิยม (${top10List.length})</button>
+              <button type="button" class="theme-filter-pill ${activeThemeGalleryFilter === 'portal' ? 'active' : ''}" data-action="filter-theme-gallery" data-filter="portal">🏥 ธีม รพ. (${portalList.length})</button>
+              <button type="button" class="theme-filter-pill ${activeThemeGalleryFilter === 'dark' ? 'active' : ''}" data-action="filter-theme-gallery" data-filter="dark">🌙 โหมดมืด (${darkCount})</button>
+              <button type="button" class="theme-filter-pill ${activeThemeGalleryFilter === 'light' ? 'active' : ''}" data-action="filter-theme-gallery" data-filter="light">☀️ โหมดสว่าง (${lightCount})</button>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" data-action="random-theme-palette" title="ลองสุ่มธีมสีใหม่แบบเรียลไทม์">
+              ${ICONS.sparkles} สุ่มธีม
+            </button>
+          </div>
+
+          ${sectionsHtml}
+        `;
+
+        const footHtml = `
+          <div class="theme-picker-foot-bar">
+            <span style="display:inline-flex;align-items:center;gap:7px;font-size:12.5px;color:var(--text-muted);">
+              <span style="color:var(--accent-glow);display:inline-flex;">${ICONS.sparkles}</span>
+              ทุกธีมปรับสีกราฟ ปุ่ม แถบข้าง และรายการค้นหาให้คมชัดอัตโนมัติ
+            </span>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <button type="button" class="btn btn-outline btn-sm" data-action="reset-theme-palette">คืนค่าเริ่มต้น</button>
+              <button type="button" class="btn btn-mint" data-action="close-modal" data-target="mainModal">${ICONS.check} เสร็จสิ้น</button>
+            </div>
+          </div>
+        `;
+
+        openModal('เลือกธีมและสีสันหน้าต่าง (16 ธีมยอดนิยม)', bodyHtml, footHtml, 'xl');
       }
 
       function startLiveClock() {
@@ -7697,13 +8809,25 @@
       }
 
       function getChartColors() {
-        const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+        const pal = getActivePalette();
+        const dark = pal.mode === 'dark';
+        const ch = pal.chart || {};
         return {
-          text: dark ? '#CBD5E1' : '#334155',
-          muted: dark ? '#94A3B8' : '#64748B',
-          grid: dark ? 'rgba(148, 163, 184, 0.12)' : 'rgba(15, 23, 42, 0.08)',
+          text: dark ? (pal.vars['--text-secondary'] || '#CBD5E1') : (pal.vars['--text-secondary'] || '#334155'),
+          muted: dark ? (pal.vars['--text-muted'] || '#94A3B8') : (pal.vars['--text-muted'] || '#64748B'),
+          grid: dark ? 'rgba(148, 163, 184, 0.13)' : 'rgba(15, 23, 42, 0.08)',
           tooltipBg: dark ? 'rgba(9, 15, 29, 0.96)' : 'rgba(15, 23, 42, 0.94)',
-          tooltipBorder: dark ? 'rgba(56, 189, 248, 0.35)' : 'rgba(148, 163, 184, 0.35)',
+          tooltipBorder: pal.vars['--accent-border'] || 'rgba(56, 189, 248, 0.35)',
+          water: ch.water || '#22D3EE',
+          waterFill: ch.waterFill || 'rgba(34, 211, 238, 0.34)',
+          electricFrom: ch.electricFrom || '#FBBF24',
+          electricTo: ch.electricTo || '#EA580C',
+          chlorine: ch.chlorine || '#34D399',
+          avgLine: ch.avgLine || '#F59E0B',
+          pass: ch.pass || '#10B981',
+          warn: ch.warn || '#F59E0B',
+          fail: ch.fail || '#F43F5E',
+          surface: pal.vars['--surface'] || (dark ? '#0C1424' : '#FFFFFF'),
         };
       }
 
@@ -7731,17 +8855,17 @@
         const wSubEl = document.getElementById('chartWaterSubtitle');
         if (wSubEl) {
           const modeTxt = wSeries.effectiveMode === 'monthly'
-            ? `สรุปรวมรายเดือน (${wSeries.labels.length} เดือน) • เส้นประสีส้ม = ค่าเฉลี่ยต่อเดือน`
+            ? `สรุปรวมรายเดือน (${wSeries.labels.length} เดือน) • เส้นประ = ค่าเฉลี่ยต่อเดือน`
             : (wSeries.effectiveMode === 'yearly'
               ? `เปรียบเทียบปริมาณการใช้น้ำรวมรายปี พ.ศ. (${wSeries.labels.length} ปี)`
-              : `แสดงรายละเอียดรายวันล่าสุด (${wSeries.labels.length} วัน) • เส้นประสีส้ม = ค่าเฉลี่ยต่อวัน`);
+              : `แสดงรายละเอียดรายวันล่าสุด (${wSeries.labels.length} วัน) • เส้นประ = ค่าเฉลี่ยต่อวัน`);
           wSubEl.textContent = wSeries.labels.length ? modeTxt : 'ยังไม่มีข้อมูลมิเตอร์น้ำในช่วงเวลานี้';
         }
         const wAvg = wSeries.values.length ? wSeries.values.reduce((s, v) => s + v, 0) / wSeries.values.length : 0;
         const wCanvas = document.getElementById('chartWater');
         const wCtx = wCanvas.getContext('2d');
         const wGrad = wCtx.createLinearGradient(0, 0, 0, 280);
-        wGrad.addColorStop(0, 'rgba(34, 211, 238, 0.36)');
+        wGrad.addColorStop(0, c.waterFill);
         wGrad.addColorStop(1, 'rgba(34, 211, 238, 0.01)');
 
         const isWaterBar = wSeries.effectiveMode === 'yearly' || wSeries.values.length <= 5;
@@ -7753,8 +8877,8 @@
               {
                 label: wSeries.effectiveMode === 'monthly' ? 'น้ำใช้รวมรายเดือน (ลบ.ม.)' : (wSeries.effectiveMode === 'yearly' ? 'น้ำใช้รวมรายปี (ลบ.ม.)' : 'น้ำใช้รายวัน (ลบ.ม.)'),
                 data: wSeries.values.length ? wSeries.values : [0],
-                borderColor: '#22D3EE',
-                backgroundColor: isWaterBar ? 'rgba(34, 211, 238, 0.78)' : wGrad,
+                borderColor: c.water,
+                backgroundColor: isWaterBar ? c.water : wGrad,
                 borderRadius: isWaterBar ? 10 : 0,
                 maxBarThickness: 54,
                 fill: !isWaterBar,
@@ -7762,15 +8886,15 @@
                 borderWidth: isWaterBar ? 0 : 2.6,
                 pointRadius: wSeries.values.length > 26 ? 2 : 3.5,
                 pointHoverRadius: 6,
-                pointBackgroundColor: '#22D3EE',
-                pointBorderColor: '#0B1221',
+                pointBackgroundColor: c.water,
+                pointBorderColor: c.surface,
                 pointBorderWidth: 1.5,
               },
               ...(wSeries.values.length > 1 ? [{
                 type: 'line',
                 label: `ค่าเฉลี่ย (${formatNumber(wAvg, 0)} ลบ.ม.)`,
                 data: wSeries.labels.map(() => Number(wAvg.toFixed(2))),
-                borderColor: '#F59E0B',
+                borderColor: c.avgLine,
                 borderDash: [6, 5],
                 borderWidth: 1.6,
                 pointRadius: 0,
@@ -7832,8 +8956,8 @@
         const eCanvas = document.getElementById('chartElectric');
         const eCtx = eCanvas.getContext('2d');
         const eGrad = eCtx.createLinearGradient(0, 0, 0, 280);
-        eGrad.addColorStop(0, '#FBBF24');
-        eGrad.addColorStop(1, '#EA580C');
+        eGrad.addColorStop(0, c.electricFrom);
+        eGrad.addColorStop(1, c.electricTo);
 
         state.charts.electric = new Chart(eCanvas, {
           type: 'bar',
@@ -7852,7 +8976,7 @@
                 type: 'line',
                 label: `ค่าเฉลี่ย (${formatNumber(eAvg, 1)} kWh)`,
                 data: eSeries.labels.map(() => Number(eAvg.toFixed(2))),
-                borderColor: '#38BDF8',
+                borderColor: c.water,
                 borderDash: [6, 5],
                 borderWidth: 1.6,
                 pointRadius: 0,
@@ -7906,7 +9030,7 @@
           return `${dt.getDate()} ${THAI_MONTHS_SHORT[dt.getMonth()]}`;
         });
         const clVals = wqLast.map((r) => Number(r.residual_chlorine_mgl || 0));
-        const clPointColors = wqLast.map((r) => (r.overall_status === 'fail' ? '#F43F5E' : (r.overall_status === 'warning' ? '#F59E0B' : '#10B981')));
+        const clPointColors = wqLast.map((r) => (r.overall_status === 'fail' ? c.fail : (r.overall_status === 'warning' ? c.warn : c.pass)));
         const clMinArr = (clLabels.length ? clLabels : ['']).map(() => clMinVal);
         const clMaxArr = (clLabels.length ? clLabels : ['']).map(() => clMaxVal);
 
@@ -7937,15 +9061,15 @@
               {
                 label: 'คลอรีนอิสระที่ตรวจได้ (mg/L)',
                 data: clVals.length ? clVals : [0],
-                borderColor: '#34D399',
-                backgroundColor: '#34D399',
+                borderColor: c.chlorine,
+                backgroundColor: c.chlorine,
                 fill: false,
                 tension: 0.28,
                 borderWidth: 2.5,
                 pointRadius: 4.2,
                 pointHoverRadius: 6.5,
-                pointBackgroundColor: clPointColors.length ? clPointColors : ['#10B981'],
-                pointBorderColor: '#0B1221',
+                pointBackgroundColor: clPointColors.length ? clPointColors : [c.pass],
+                pointBorderColor: c.surface,
                 pointBorderWidth: 1.5,
               },
             ],
@@ -7996,10 +9120,10 @@
             labels: hasQ ? ['ผ่านเกณฑ์มาตรฐาน', 'เฝ้าระวัง', 'ไม่ผ่านเกณฑ์'] : ['ยังไม่มีข้อมูล'],
             datasets: [{
               data: hasQ ? [qStats.passCount, qStats.warnCount, qStats.failCount] : [1],
-              backgroundColor: hasQ ? ['#10B981', '#F59E0B', '#F43F5E'] : ['#334155'],
+              backgroundColor: hasQ ? [c.pass, c.warn, c.fail] : ['#334155'],
               hoverOffset: 6,
               borderWidth: 2,
-              borderColor: document.documentElement.getAttribute('data-theme') === 'dark' ? '#0C1424' : '#FFFFFF',
+              borderColor: c.surface,
             }],
           },
           options: {
@@ -14451,6 +15575,37 @@
 
         const action = btn.getAttribute('data-action');
         switch (action) {
+          case 'open-theme-picker':
+            openThemePickerModal(activeThemeGalleryFilter);
+            break;
+          case 'filter-theme-gallery': {
+            const f = btn.getAttribute('data-filter') || 'all';
+            openThemePickerModal(f);
+            break;
+          }
+          case 'select-theme-palette': {
+            const palId = btn.getAttribute('data-palette-id');
+            if (palId) {
+              applyThemePalette(palId);
+              const pal = getActivePalette();
+              openThemePickerModal(activeThemeGalleryFilter);
+              showToast(`เปลี่ยนเป็นธีม "${pal.name}" เรียบร้อยแล้ว`, 'success');
+            }
+            break;
+          }
+          case 'random-theme-palette': {
+            const others = THEME_CATALOG.filter((t) => t.id !== activePaletteId);
+            const pick = others[Math.floor(Math.random() * others.length)] || THEME_CATALOG[0];
+            applyThemePalette(pick.id);
+            openThemePickerModal(activeThemeGalleryFilter);
+            showToast(`สุ่มเปลี่ยนเป็นธีม "${pick.name}" แล้ว`, 'info');
+            break;
+          }
+          case 'reset-theme-palette':
+            applyThemePalette('midnight-emerald');
+            openThemePickerModal(activeThemeGalleryFilter);
+            showToast('คืนค่าธีมเริ่มต้น "Midnight Emerald" แล้ว', 'info');
+            break;
           case 'toggle-theme': {
             const cur = document.documentElement.getAttribute('data-theme');
             applyTheme(cur === 'dark' ? 'light' : 'dark');
